@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
 
-// Static export: the whole site is plain HTML/JSON, so it can be hosted for free
-// (GitHub Pages, Vercel, Netlify, Cloudflare Pages) and rebuilt after each data refresh.
+// Public pages are still pre-rendered at build time. Professional accounts and the
+// admin page run on the server (Vercel functions) and talk to Supabase.
 const nextConfig: NextConfig = {
-  output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  async redirects() {
+    return [{ source: "/", destination: "/fa/", permanent: false }];
+  },
 };
 
 export default nextConfig;

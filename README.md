@@ -10,11 +10,12 @@ The research and plan behind it: https://claude.ai/artifact/9CTVHuWEN1WJdfL1qGYw
 | `/fa/`, `/en/` | Monthly IRCC figures for Iranian citizens: new permanent residents (total and by program), new study permit holders, applications received and finalized | IRCC open data on open.canada.ca (Open Government Licence – Canada) |
 | `/directory/` | Licensed consultants and lawyers with licence status and discipline records. No ratings or approval rates | CICC register and provincial law societies (CSV you maintain, see below) |
 | `/screening/` | Explainer on the IRGC and regime designations, extra screening and special measures | IRCC briefing to the SECU committee, April 30, 2026 |
+| `/professionals/`, `/pro/`, `/admin/`, `/verify/` | Consultants and lawyers sign up, the admin approves them, they submit case outcomes with redacted decision letters, the admin verifies each case (file deleted after review), and verified counts appear publicly. Each verified case gets a code clients can check | Supabase (accounts, database, private storage). Setup: [`supabase/SETUP.md`](supabase/SETUP.md) |
 | `/news/` | Official IRCC news with editor-reviewed Persian summaries | Government of Canada news API |
 
 ## How data gets in
 
-All data lives as JSON in `data/` and is built into a static site.
+Official data lives as JSON in `data/` and is pre-rendered. Professional accounts live in Supabase.
 
 - **Monthly refresh:** `.github/workflows/refresh-data.yml` runs on the 20th of each month (or from the Actions tab with "Run workflow"). It downloads IRCC files, keeps only Iran rows and commits the result.
 - **Parsers:** `scripts/ingest/`. They find columns by name and fail loudly if IRCC changes a layout. Tests: `python -m pytest tests`.
@@ -32,10 +33,11 @@ python scripts/ingest/ingest_csv.py   # needs internet access to ircc.canada.ca
 
 ## Deploy
 
-`npm run build` writes a static site to `out/`. Free options: Vercel or Netlify (connect this repository; both work with private repositories), or Cloudflare Pages.
+Deployed on Vercel from `main`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel for the professional accounts (see `supabase/SETUP.md`). Without them the rest of the site still works.
 
 ## Ground rules
 
 - Information only, not legal or immigration advice.
 - No per-person approval rates or star ratings (defamation risk, and no official source publishes them).
-- No collection of users' personal case data.
+- No client documents kept: evidence is deleted as soon as a case is reviewed.
+- Database access rules are tested in CI (`tests/sql/run.sh`).
