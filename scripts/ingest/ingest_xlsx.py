@@ -1,9 +1,8 @@
 """Download IRCC 'Operational Processing' monthly XLSX files and extract the Iran row.
 
-These workbooks are pivot tables: countries down the side, months across the top,
-with one or more header rows (year, quarter, month, sometimes a status such as
-Approved / Refused). The parser forward-fills the header rows, finds the Iran row
-and turns every month column into a data point.
+These workbooks are tables with countries down the side and months across the top:
+a year row, a month row (with a "Total" column after each December), then one row per
+country. The parser finds the month row, carries each year forward, and reads the Iran row.
 
 Writes data/ircc/ops_<key>.json. Run: python scripts/ingest/ingest_xlsx.py [--from-dir DIR]
 """
@@ -11,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import io
-import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -33,67 +31,50 @@ DATASETS = {
     "visitor_visas": ("Open Data - OPS TRV V-1 Approved en.xlsx", "Visitor visas approved"),
 }
 
-SKIP_WORDS = ("total", "grand")
-QUARTER = re.compile(r"^\s*(q[1-4]|quarter\s*[1-4]|t[1-4]|trimestre\s*[1-4])\s*$", re.IGNORECASE)
+
+
+def _is_month_label(c) -> bool:
+    return isinstance(c, str) and month_number(c) is not None and year_number(c) is None
 
 
 def parse_sheet(ws) -> dict | None:
+    """Layout (checked against the real files, Dec 2026):
+
+        row k:    None | 2023 | None ... | 2024 | ...      (year, first month column only)
+        row k+1:  None | January | February ... | Total | January ...
+        row k+2:  Total | ...
+        rows:     Afghanistan | ... ; Iran | ...
+    Values '--' are suppressed (0 to 5) and figures are rounded to 5.
+    """
     rows = [list(r) for r in ws.iter_rows(values_only=True)]
-    iran_idx = label_col = None
-    for i, row in enumerate(rows):
-        for j, cell in enumerate(row[:4]):
-            if is_iran(cell):
-                iran_idx, label_col = i, j
-                break
-        if iran_idx is not None:
-            break
-    if iran_idx is None:
+    month_row = next((i for i, r in enumerate(rows[:30]) if sum(_is_month_label(c) for c in r) >= 3), None)
+    if month_row is None:
         return None
-
-    # Header rows: rows above the first data row that contain a year or a month label.
-    first_data = iran_idx
-    for i in range(iran_idx - 1, -1, -1):
-        cells = [c for c in rows[i][label_col + 1 :] if c not in (None, "")]
-        if cells and all(isinstance(c, (int, float)) for c in cells) and not any(
-            year_number(c) and 1990 < (year_number(c) or 0) < 2100 for c in cells[:2]
-        ):
-            first_data = i
-        else:
-            break
-    header_rows = [r for r in rows[max(0, first_data - 8) : first_data] if any(c not in (None, "") for c in r[label_col + 1 :])]
-
-    width = max(len(r) for r in rows)
-    filled: list[list[str]] = []
-    for hr in header_rows:
-        hr = list(hr) + [None] * (width - len(hr))
-        last = None
-        line = []
-        for j in range(width):
-            v = hr[j]
-            if v not in (None, ""):
-                last = v
-            line.append("" if j <= label_col else str(last if last is not None else ""))
-        filled.append(line)
-
-    iran_row = list(rows[iran_idx]) + [None] * width
+    year_row = next(
+        (i for i in range(month_row - 1, -1, -1) if any(isinstance(c, (int, float)) and 1990 < c < 2100 for c in rows[i] if c is not None)),
+        None,
+    )
+    iran = next((r for r in rows[month_row + 1 :] if r and is_iran(r[0])), None)
+    if year_row is None or iran is None:
+        return None
+    years = rows[year_row]
+    months = rows[month_row]
     points = []
-    for j in range(label_col + 1, width):
-        labels = [line[j] for line in filled if line[j]]
-        joined = " ".join(labels).lower()
-        if not labels or any(w in joined for w in SKIP_WORDS):
+    year = None
+    for j in range(1, len(months)):
+        y = years[j] if j < len(years) else None
+        if isinstance(y, (int, float)) and 1990 < y < 2100:
+            year = int(y)
+        m = month_number(months[j]) if _is_month_label(months[j]) else None
+        if year is None or m is None or j >= len(iran):
+            continue  # "Total" columns and blanks
+        n = parse_count(iran[j])
+        if n is None:
             continue
-        y = next((year_number(l) for l in labels if year_number(l)), None)
-        m = next((month_number(l) for l in labels if not year_number(l) and month_number(l)), None)
-        if m is None:  # combined labels such as "2024-03"
-            m = next((month_number(l) for l in labels if year_number(l) and month_number(l)), None)
-        n = parse_count(iran_row[j])
-        if y is None or m is None or n is None:
-            continue
-        group = [l for l in labels if not year_number(l) and not month_number(l) and not QUARTER.match(l)]
-        points.append({"month": f"{y:04d}-{m:02d}", "group": " / ".join(group) or None, "count": n})
+        points.append({"month": f"{year:04d}-{m:02d}", "count": n})
     if not points:
         return None
-    return {"sheet": ws.title, "row_label": str(rows[iran_idx][label_col]), "points": points}
+    return {"sheet": ws.title, "row_label": str(iran[0]).strip(), "points": points}
 
 
 def parse(raw: bytes) -> dict:
