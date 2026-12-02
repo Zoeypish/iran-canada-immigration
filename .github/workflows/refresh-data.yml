@@ -1,0 +1,40 @@
+name: Refresh data
+
+# Pulls IRCC open data and news, keeps only Iran rows, and commits the JSON in data/.
+# IRCC publishes its monthly files mid-month, so this runs on the 20th and on demand.
+on:
+  schedule:
+    - cron: "0 12 20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: IRCC CSV files (permanent residents, study permits)
+        run: python scripts/ingest/ingest_csv.py
+        continue-on-error: true
+      - name: IRCC operational processing workbooks
+        run: python scripts/ingest/ingest_xlsx.py
+        continue-on-error: true
+      - name: IRCC news
+        run: python scripts/ingest/ingest_news.py
+        continue-on-error: true
+      - name: Directory
+        run: python scripts/ingest/import_directory.py
+      - name: Commit changes
+        run: |
+          git config user.name "data-refresh-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Refresh data $(date -u +%Y-%m-%d)"
+          git push

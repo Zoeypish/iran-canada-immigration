@@ -1,3 +1,41 @@
-# Iran Canada Immigration
+# Iranian Immigration Status in Canada
 
-Information platform on the immigration status of Iranian nationals in Canada.
+A Persian and English information site about the immigration status of Iranian nationals in Canada.
+The research and plan behind it: https://claude.ai/artifact/9CTVHuWEN1WJdfL1qGYwR7
+
+## What is in it
+
+| Page | Content | Data source |
+| --- | --- | --- |
+| `/fa/`, `/en/` | Monthly IRCC figures for Iranian citizens: new permanent residents (total and by program), new study permit holders, applications received and finalized | IRCC open data on open.canada.ca (Open Government Licence – Canada) |
+| `/directory/` | Licensed consultants and lawyers with licence status and discipline records. No ratings or approval rates | CICC register and provincial law societies (CSV you maintain, see below) |
+| `/screening/` | Explainer on the IRGC and regime designations, extra screening and special measures | IRCC briefing to the SECU committee, April 30, 2026 |
+| `/news/` | Official IRCC news with editor-reviewed Persian summaries | Government of Canada news API |
+
+## How data gets in
+
+All data lives as JSON in `data/` and is built into a static site.
+
+- **Monthly refresh:** `.github/workflows/refresh-data.yml` runs on the 20th of each month (or from the Actions tab with "Run workflow"). It downloads IRCC files, keeps only Iran rows and commits the result.
+- **Parsers:** `scripts/ingest/`. They find columns by name and fail loudly if IRCC changes a layout. Tests: `python -m pytest tests`.
+- **Directory:** add rows to `data/directory/sources/representatives.csv` (column guide at the top of `scripts/ingest/import_directory.py`), then run `python scripts/ingest/import_directory.py`. Only copy facts from the official registers, and get permission from the CICC and law societies before bulk reuse.
+- **Persian news summaries:** in `data/news/ircc.json`, fill `title_fa` and `summary_fa` and set `reviewed: true`. Unreviewed items show in English.
+
+## Run locally
+
+```bash
+npm install
+npm run dev          # http://localhost:3000/fa/
+pip install -r requirements.txt
+python scripts/ingest/ingest_csv.py   # needs internet access to ircc.canada.ca
+```
+
+## Deploy
+
+`npm run build` writes a static site to `out/`. Free options: Vercel or Netlify (connect this repository; both work with private repositories), or Cloudflare Pages.
+
+## Ground rules
+
+- Information only, not legal or immigration advice.
+- No per-person approval rates or star ratings (defamation risk, and no official source publishes them).
+- No collection of users' personal case data.
