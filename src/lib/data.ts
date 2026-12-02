@@ -28,7 +28,7 @@ export type OpsDataset = {
   source_url: string;
   dataset_page: string;
   fetched_at: string;
-  points: { month: string; group: string | null; count: number }[];
+  points: MonthlyPoint[];
 };
 
 export type Person = {
@@ -61,16 +61,7 @@ export type NewsItem = {
 
 export const loadCsv = (key: string) => readJson<CsvDataset>(`ircc/${key}.json`);
 
-export function loadOps(): OpsDataset[] {
-  const dir = path.join(DATA, "ircc");
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.startsWith("ops_") && f.endsWith(".json"))
-    .sort()
-    .map((f) => readJson<OpsDataset>(`ircc/${f}`)!)
-    .filter(Boolean);
-}
+export const loadOps = (key: string) => readJson<OpsDataset>(`ircc/ops_${key}.json`);
 
 export const loadPeople = () => readJson<{ generated_at: string; people: Person[] }>("directory/representatives.json")?.people ?? [];
 

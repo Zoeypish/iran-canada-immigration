@@ -50,32 +50,25 @@ def _workbook(rows):
     return buf.getvalue()
 
 
-def test_xlsx_pivot_with_status_groups():
+def test_xlsx_real_layout():
+    # Same shape as the IRCC operational workbooks (title, year row, month row, Total row, countries).
     raw = _workbook([
-        ["Source Countries - Applications Finalized"],
-        [None, 2024, None, None, None, None],
-        [None, "Q1", None, None, None, "Q1 Total"],
-        [None, "Jan", None, "Feb", None, None],
-        ["Country of Citizenship", "Approved", "Refused", "Approved", "Refused", None],
-        ["India", 10, 5, 12, 6, 33],
-        ["Iran", 100, 40, "--", 30, 170],
+        [None],
+        ["Source Countries - Applications Received (in Persons) by Month"],
+        [None],
+        [None, 2025, None, None, 2026, None],
+        [None, "November ", "December ", "Total", "January  ", "February "],
+        ["Total", 1000, 1100, 2100, 900, 950],
+        ["India", 10, 12, 22, 5, 6],
+        ["Iran", 100, "--", 100, 120, 130],
+        ["Iraq", 1, 2, 3, 4, 5],
     ])
     out = ingest_xlsx.parse(raw)
-    assert {"month": "2024-01", "group": "Approved", "count": 100} in out["points"]
-    assert {"month": "2024-01", "group": "Refused", "count": 40} in out["points"]
-    assert {"month": "2024-02", "group": "Refused", "count": 30} in out["points"]
-    assert len(out["points"]) == 3  # suppressed '--' and the total column are dropped
-
-
-def test_xlsx_simple_months():
-    raw = _workbook([
-        [None, "2025-01", "2025-02", "Total"],
-        ["Iran", 7, 9, 16],
-    ])
-    out = ingest_xlsx.parse(raw)
+    assert out["row_label"] == "Iran"
     assert out["points"] == [
-        {"month": "2025-01", "group": None, "count": 7},
-        {"month": "2025-02", "group": None, "count": 9},
+        {"month": "2025-11", "count": 100},
+        {"month": "2026-01", "count": 120},
+        {"month": "2026-02", "count": 130},
     ]
 
 

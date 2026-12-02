@@ -11,4 +11,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: cd scripts/ingest && python inspect_xlsx.py
+      - run: python scripts/ingest/ingest_xlsx.py
+      - run: for f in data/ircc/ops_*.json; do python -c "import json,sys;d=json.load(open('$f'));p=d['points'];print('$f',len(p),p[:2],p[-2:])"; done

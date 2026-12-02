@@ -10,16 +10,6 @@ const CATEGORY_FA: [RegExp, string][] = [
   [/other|humanitarian/i, "سایر و بشردوستانه"],
 ];
 
-const OPS_FA: Record<string, string> = {
-  ops_pr_intake: "درخواست‌های اقامت دائم دریافت‌شده",
-  ops_pr_issued: "ویزا و تأییدیه‌های اقامت دائم صادرشده",
-  ops_sp_finalized: "درخواست‌های جدید مجوز تحصیل نهایی‌شده",
-  ops_tr_finalized: "درخواست‌های اقامت موقت نهایی‌شده",
-  ops_tr_intake: "درخواست‌های اقامت موقت دریافت‌شده",
-  ops_tr_approved: "درخواست‌ها و تمدیدهای اقامت موقت تأییدشده",
-  ops_visitor_visas: "ویزای توریستی تأییدشده",
-};
-
 function categoryLabel(raw: string, l: Locale) {
   if (l === "en") return raw;
   return CATEGORY_FA.find(([re]) => re.test(raw))?.[1] ?? raw;
@@ -41,26 +31,47 @@ function categoryRows(by: { year: number; category: string; count: number }[], l
   return { rows: [...years.values()].sort((a, b) => Number(a.year) - Number(b.year)), series: keys.map((k) => ({ key: k, label: k })) };
 }
 
-function opsRows(ds: OpsDataset, months = 36) {
-  const groups = [...new Set(ds.points.map((p) => p.group ?? "total"))];
+type Series = { key: string; ds: OpsDataset | null; en: string; fa: string };
+
+/** Join several monthly datasets into one row per month, keeping the last `months`. */
+function joinMonthly(series: Series[], months = 36) {
   const byMonth = new Map<string, Row>();
-  ds.points.forEach((p) => {
-    const row = byMonth.get(p.month) ?? { month: p.month };
-    const g = p.group ?? "total";
-    row[g] = Number(row[g] ?? 0) + p.count;
-    byMonth.set(p.month, row);
-  });
-  const rows = [...byMonth.values()].sort((a, b) => String(a.month).localeCompare(String(b.month))).slice(-months);
-  const approved = groups.find((g) => /approv/i.test(g));
-  const refused = groups.find((g) => /refus/i.test(g));
-  const rate =
-    approved && refused
-      ? rows.map((r) => {
-          const a = Number(r[approved] ?? 0), f = Number(r[refused] ?? 0);
-          return { month: r.month, rate: a + f > 0 ? a / (a + f) : null };
-        })
-      : null;
-  return { rows, groups, rate };
+  series.forEach(({ key, ds }) =>
+    ds?.points.forEach((p) => {
+      const row = byMonth.get(p.month) ?? { month: p.month };
+      row[key] = p.count;
+      byMonth.set(p.month, row);
+    }),
+  );
+  return [...byMonth.values()].sort((a, b) => String(a.month).localeCompare(String(b.month))).slice(-months);
+}
+
+function OpsCard({ title, series, l, rate }: { title: string; series: Series[]; l: Locale; rate?: { num: string; den: string } }) {
+  const present = series.filter((s) => s.ds);
+  if (!present.length) return null;
+  const d = t(l);
+  const rows = joinMonthly(present);
+  const first = present[0].ds!;
+  const rateRows = rate
+    ? rows.map((r) => {
+        const n = Number(r[rate.num]), dd = Number(r[rate.den]);
+        return { month: r.month, rate: r[rate.num] != null && r[rate.den] != null && dd > 0 ? Math.min(n / dd, 1) : null };
+      })
+    : null;
+  return (
+    <Card>
+      <h3 className="mb-4 font-semibold">{title}</h3>
+      <MonthlyLines data={rows} series={present.map((s) => ({ key: s.key, label: l === "fa" ? s.fa : s.en }))} locale={l} />
+      {rateRows && (
+        <>
+          <h4 className="mb-2 mt-6 text-sm font-semibold">{d.dashboard.approvalRate}</h4>
+          <MonthlyLines data={rateRows} series={[{ key: "rate", label: d.dashboard.approvalRate }]} locale={l} percent />
+          <p className="text-xs leading-6 text-muted">{d.dashboard.approvalNote}</p>
+        </>
+      )}
+      <SourceLine locale={l} url={first.source_url} page={first.dataset_page} fetchedAt={first.fetched_at} note={d.roundingNote} />
+    </Card>
+  );
 }
 
 export default async function Dashboard({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -69,9 +80,18 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   const prCat = loadCsv("pr_by_category");
   const prTotal = loadCsv("pr_total");
   const study = loadCsv("study_permits");
-  const ops = loadOps();
+  const ops = {
+    prIntake: loadOps("pr_intake"),
+    prIssued: loadOps("pr_issued"),
+    spFinalized: loadOps("sp_finalized"),
+    trIntake: loadOps("tr_intake"),
+    trFinalized: loadOps("tr_finalized"),
+    trApproved: loadOps("tr_approved"),
+    visitor: loadOps("visitor_visas"),
+  };
+  const hasOps = Object.values(ops).some(Boolean);
   const pr = prTotal?.monthly.length ? prTotal : prCat;
-  const hasAny = Boolean(pr || study || ops.length);
+  const hasAny = Boolean(pr || study || hasOps);
   const latest = pr?.monthly.at(-1)?.month;
 
   return (
@@ -102,6 +122,11 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
             const { rows, series } = categoryRows(prCat.by_category!, l);
             return <StackedYears data={rows} series={series} locale={l} />;
           })()}
+          {latest && !latest.endsWith("-12") && (
+            <p className="mt-2 text-xs text-muted">
+              {l === "fa" ? `سال آخر ناقص است و تا ${formatMonth(latest, l)} را شامل می‌شود.` : `The latest year is partial, up to ${formatMonth(latest, l)}.`}
+            </p>
+          )}
           <SourceLine locale={l} url={prCat.source_url} page={prCat.dataset_page} fetchedAt={prCat.fetched_at} note={d.roundingNote} />
         </Card>
       )}
@@ -114,25 +139,36 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
         </Card>
       )}
 
-      {ops.length > 0 && <h2 className="pt-4 text-xl font-bold">{d.dashboard.processing}</h2>}
+      {hasOps && <h2 className="pt-4 text-xl font-bold">{d.dashboard.processing}</h2>}
       <div className="grid gap-6 lg:grid-cols-2">
-        {ops.map((ds) => {
-          const { rows, groups, rate } = opsRows(ds);
-          return (
-            <Card key={ds.key}>
-              <h3 className="mb-4 font-semibold">{l === "fa" ? OPS_FA[ds.key] ?? ds.title : ds.title}</h3>
-              <MonthlyLines data={rows} series={groups.map((g) => ({ key: g, label: g === "total" ? d.dashboard.people : g }))} locale={l} />
-              {rate && (
-                <>
-                  <h4 className="mb-2 mt-6 text-sm font-semibold">{d.dashboard.approvalRate}</h4>
-                  <MonthlyLines data={rate} series={[{ key: "rate", label: d.dashboard.approvalRate }]} locale={l} percent />
-                  <p className="text-xs text-muted">{d.dashboard.approvalNote}</p>
-                </>
-              )}
-              <SourceLine locale={l} url={ds.source_url} page={ds.dataset_page} fetchedAt={ds.fetched_at} />
-            </Card>
-          );
-        })}
+        <OpsCard
+          l={l}
+          title={l === "fa" ? "اقامت موقت: دریافت، رسیدگی و تأیید (درخواست جدید و تمدید)" : "Temporary residence: received, processed and approved (new and extensions)"}
+          series={[
+            { key: "received", ds: ops.trIntake, en: "Received", fa: "دریافت‌شده" },
+            { key: "processed", ds: ops.trFinalized, en: "Processed", fa: "رسیدگی‌شده" },
+            { key: "approved", ds: ops.trApproved, en: "Approved", fa: "تأییدشده" },
+          ]}
+          rate={{ num: "approved", den: "processed" }}
+        />
+        <OpsCard
+          l={l}
+          title={l === "fa" ? "اقامت دائم: درخواست‌های دریافت‌شده و ویزاهای صادرشده" : "Permanent residence: applications received and visas issued"}
+          series={[
+            { key: "received", ds: ops.prIntake, en: "Applications received", fa: "درخواست دریافت‌شده" },
+            { key: "issued", ds: ops.prIssued, en: "Visas and confirmations issued", fa: "ویزا و تأییدیه صادرشده" },
+          ]}
+        />
+        <OpsCard
+          l={l}
+          title={l === "fa" ? "درخواست‌های جدید مجوز تحصیل رسیدگی‌شده" : "New study permit applications processed"}
+          series={[{ key: "processed", ds: ops.spFinalized, en: "Processed", fa: "رسیدگی‌شده" }]}
+        />
+        <OpsCard
+          l={l}
+          title={l === "fa" ? "ویزای توریستی تأییدشده" : "Visitor visas approved"}
+          series={[{ key: "approved", ds: ops.visitor, en: "Approved", fa: "تأییدشده" }]}
+        />
       </div>
     </div>
   );
