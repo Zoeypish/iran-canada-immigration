@@ -1,0 +1,583 @@
+{
+  "key": "pr_total",
+  "title": "Permanent residents admitted",
+  "country": "Iran",
+  "source_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-PR-Citz.csv",
+  "dataset_page": "https://open.canada.ca/data/en/dataset/f7e5498e-0ad8-4417-85c9-9b8aff9b9eda",
+  "licence": "Open Government Licence - Canada",
+  "note": "IRCC rounds these figures to the nearest 5 and hides values from 0 to 5, so totals are approximate.",
+  "fetched_at": "2026-12-02T20:45:37+00:00",
+  "columns_used": {
+    "country": "EN_COUNTRY_OF_CITIZENSHIP",
+    "year": "EN_YEAR",
+    "month": "EN_MONTH",
+    "value": "TOTAL",
+    "category": null
+  },
+  "monthly": [
+    {
+      "month": "2015-01",
+      "count": 1060
+    },
+    {
+      "month": "2015-02",
+      "count": 1050
+    },
+    {
+      "month": "2015-03",
+      "count": 1730
+    },
+    {
+      "month": "2015-04",
+      "count": 930
+    },
+    {
+      "month": "2015-05",
+      "count": 1095
+    },
+    {
+      "month": "2015-06",
+      "count": 1495
+    },
+    {
+      "month": "2015-07",
+      "count": 1235
+    },
+    {
+      "month": "2015-08",
+      "count": 690
+    },
+    {
+      "month": "2015-09",
+      "count": 760
+    },
+    {
+      "month": "2015-10",
+      "count": 700
+    },
+    {
+      "month": "2015-11",
+      "count": 450
+    },
+    {
+      "month": "2015-12",
+      "count": 435
+    },
+    {
+      "month": "2016-01",
+      "count": 425
+    },
+    {
+      "month": "2016-02",
+      "count": 460
+    },
+    {
+      "month": "2016-03",
+      "count": 805
+    },
+    {
+      "month": "2016-04",
+      "count": 670
+    },
+    {
+      "month": "2016-05",
+      "count": 765
+    },
+    {
+      "month": "2016-06",
+      "count": 955
+    },
+    {
+      "month": "2016-07",
+      "count": 625
+    },
+    {
+      "month": "2016-08",
+      "count": 465
+    },
+    {
+      "month": "2016-09",
+      "count": 365
+    },
+    {
+      "month": "2016-10",
+      "count": 390
+    },
+    {
+      "month": "2016-11",
+      "count": 280
+    },
+    {
+      "month": "2016-12",
+      "count": 260
+    },
+    {
+      "month": "2017-01",
+      "count": 265
+    },
+    {
+      "month": "2017-02",
+      "count": 390
+    },
+    {
+      "month": "2017-03",
+      "count": 750
+    },
+    {
+      "month": "2017-04",
+      "count": 425
+    },
+    {
+      "month": "2017-05",
+      "count": 510
+    },
+    {
+      "month": "2017-06",
+      "count": 665
+    },
+    {
+      "month": "2017-07",
+      "count": 540
+    },
+    {
+      "month": "2017-08",
+      "count": 295
+    },
+    {
+      "month": "2017-09",
+      "count": 260
+    },
+    {
+      "month": "2017-10",
+      "count": 250
+    },
+    {
+      "month": "2017-11",
+      "count": 185
+    },
+    {
+      "month": "2017-12",
+      "count": 200
+    },
+    {
+      "month": "2018-01",
+      "count": 170
+    },
+    {
+      "month": "2018-02",
+      "count": 225
+    },
+    {
+      "month": "2018-03",
+      "count": 410
+    },
+    {
+      "month": "2018-04",
+      "count": 420
+    },
+    {
+      "month": "2018-05",
+      "count": 540
+    },
+    {
+      "month": "2018-06",
+      "count": 695
+    },
+    {
+      "month": "2018-07",
+      "count": 630
+    },
+    {
+      "month": "2018-08",
+      "count": 570
+    },
+    {
+      "month": "2018-09",
+      "count": 540
+    },
+    {
+      "month": "2018-10",
+      "count": 560
+    },
+    {
+      "month": "2018-11",
+      "count": 375
+    },
+    {
+      "month": "2018-12",
+      "count": 370
+    },
+    {
+      "month": "2019-01",
+      "count": 240
+    },
+    {
+      "month": "2019-02",
+      "count": 305
+    },
+    {
+      "month": "2019-03",
+      "count": 490
+    },
+    {
+      "month": "2019-04",
+      "count": 500
+    },
+    {
+      "month": "2019-05",
+      "count": 845
+    },
+    {
+      "month": "2019-06",
+      "count": 705
+    },
+    {
+      "month": "2019-07",
+      "count": 640
+    },
+    {
+      "month": "2019-08",
+      "count": 375
+    },
+    {
+      "month": "2019-09",
+      "count": 565
+    },
+    {
+      "month": "2019-10",
+      "count": 515
+    },
+    {
+      "month": "2019-11",
+      "count": 425
+    },
+    {
+      "month": "2019-12",
+      "count": 450
+    },
+    {
+      "month": "2020-01",
+      "count": 495
+    },
+    {
+      "month": "2020-02",
+      "count": 520
+    },
+    {
+      "month": "2020-03",
+      "count": 210
+    },
+    {
+      "month": "2020-04",
+      "count": 230
+    },
+    {
+      "month": "2020-05",
+      "count": 270
+    },
+    {
+      "month": "2020-06",
+      "count": 390
+    },
+    {
+      "month": "2020-07",
+      "count": 410
+    },
+    {
+      "month": "2020-08",
+      "count": 210
+    },
+    {
+      "month": "2020-09",
+      "count": 295
+    },
+    {
+      "month": "2020-10",
+      "count": 280
+    },
+    {
+      "month": "2020-11",
+      "count": 265
+    },
+    {
+      "month": "2020-12",
+      "count": 240
+    },
+    {
+      "month": "2021-01",
+      "count": 645
+    },
+    {
+      "month": "2021-02",
+      "count": 880
+    },
+    {
+      "month": "2021-03",
+      "count": 605
+    },
+    {
+      "month": "2021-04",
+      "count": 690
+    },
+    {
+      "month": "2021-05",
+      "count": 540
+    },
+    {
+      "month": "2021-06",
+      "count": 995
+    },
+    {
+      "month": "2021-07",
+      "count": 1295
+    },
+    {
+      "month": "2021-08",
+      "count": 1055
+    },
+    {
+      "month": "2021-09",
+      "count": 1085
+    },
+    {
+      "month": "2021-10",
+      "count": 1150
+    },
+    {
+      "month": "2021-11",
+      "count": 1110
+    },
+    {
+      "month": "2021-12",
+      "count": 1260
+    },
+    {
+      "month": "2022-01",
+      "count": 890
+    },
+    {
+      "month": "2022-02",
+      "count": 985
+    },
+    {
+      "month": "2022-03",
+      "count": 1330
+    },
+    {
+      "month": "2022-04",
+      "count": 1110
+    },
+    {
+      "month": "2022-05",
+      "count": 1005
+    },
+    {
+      "month": "2022-06",
+      "count": 1120
+    },
+    {
+      "month": "2022-07",
+      "count": 1145
+    },
+    {
+      "month": "2022-08",
+      "count": 960
+    },
+    {
+      "month": "2022-09",
+      "count": 1140
+    },
+    {
+      "month": "2022-10",
+      "count": 790
+    },
+    {
+      "month": "2022-11",
+      "count": 390
+    },
+    {
+      "month": "2022-12",
+      "count": 245
+    },
+    {
+      "month": "2023-01",
+      "count": 955
+    },
+    {
+      "month": "2023-02",
+      "count": 825
+    },
+    {
+      "month": "2023-03",
+      "count": 740
+    },
+    {
+      "month": "2023-04",
+      "count": 465
+    },
+    {
+      "month": "2023-05",
+      "count": 925
+    },
+    {
+      "month": "2023-06",
+      "count": 940
+    },
+    {
+      "month": "2023-07",
+      "count": 1005
+    },
+    {
+      "month": "2023-08",
+      "count": 1185
+    },
+    {
+      "month": "2023-09",
+      "count": 845
+    },
+    {
+      "month": "2023-10",
+      "count": 1005
+    },
+    {
+      "month": "2023-11",
+      "count": 815
+    },
+    {
+      "month": "2023-12",
+      "count": 985
+    },
+    {
+      "month": "2024-01",
+      "count": 1300
+    },
+    {
+      "month": "2024-02",
+      "count": 1020
+    },
+    {
+      "month": "2024-03",
+      "count": 1250
+    },
+    {
+      "month": "2024-04",
+      "count": 1025
+    },
+    {
+      "month": "2024-05",
+      "count": 1280
+    },
+    {
+      "month": "2024-06",
+      "count": 965
+    },
+    {
+      "month": "2024-07",
+      "count": 980
+    },
+    {
+      "month": "2024-08",
+      "count": 760
+    },
+    {
+      "month": "2024-09",
+      "count": 720
+    },
+    {
+      "month": "2024-10",
+      "count": 600
+    },
+    {
+      "month": "2024-11",
+      "count": 725
+    },
+    {
+      "month": "2024-12",
+      "count": 520
+    },
+    {
+      "month": "2025-01",
+      "count": 620
+    },
+    {
+      "month": "2025-02",
+      "count": 625
+    },
+    {
+      "month": "2025-03",
+      "count": 600
+    },
+    {
+      "month": "2025-04",
+      "count": 375
+    },
+    {
+      "month": "2025-05",
+      "count": 605
+    },
+    {
+      "month": "2025-06",
+      "count": 540
+    },
+    {
+      "month": "2025-07",
+      "count": 810
+    },
+    {
+      "month": "2025-08",
+      "count": 760
+    },
+    {
+      "month": "2025-09",
+      "count": 680
+    },
+    {
+      "month": "2025-10",
+      "count": 840
+    },
+    {
+      "month": "2025-11",
+      "count": 500
+    },
+    {
+      "month": "2025-12",
+      "count": 480
+    },
+    {
+      "month": "2026-01",
+      "count": 550
+    },
+    {
+      "month": "2026-02",
+      "count": 575
+    },
+    {
+      "month": "2026-03",
+      "count": 520
+    },
+    {
+      "month": "2026-04",
+      "count": 550
+    },
+    {
+      "month": "2026-05",
+      "count": 790
+    },
+    {
+      "month": "2026-06",
+      "count": 1205
+    },
+    {
+      "month": "2026-07",
+      "count": 1315
+    },
+    {
+      "month": "2026-08",
+      "count": 1745
+    },
+    {
+      "month": "2026-09",
+      "count": 1430
+    }
+  ]
+}

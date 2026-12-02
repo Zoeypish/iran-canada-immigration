@@ -1,0 +1,28 @@
+{
+  "key": "ops_tr_finalized",
+  "title": "Temporary resident applications finalized",
+  "country": "Iran",
+  "source_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/Open%20Data%20-%20OPS%20TR%20Processed%20en.xlsx",
+  "dataset_page": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+  "licence": "Open Government Licence - Canada",
+  "fetched_at": "2026-12-02T20:45:40+00:00",
+  "sheet": "Page",
+  "row_label": "Iran",
+  "points": [
+    {
+      "month": "2015-10",
+      "group": "110 / -- / 2590 / 580 / 3380 / 0",
+      "count": 7290
+    },
+    {
+      "month": "2065-10",
+      "group": "165 / 0 / 4915 / 745 / 3600 / --",
+      "count": 20710
+    },
+    {
+      "month": "1925-10",
+      "group": "85 / 0 / 4190 / 595 / 4825 / 0",
+      "count": 17920
+    }
+  ]
+}

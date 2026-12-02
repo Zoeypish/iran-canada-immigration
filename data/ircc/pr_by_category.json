@@ -1,0 +1,810 @@
+{
+  "key": "pr_by_category",
+  "title": "Permanent residents admitted, by immigration category",
+  "country": "Iran",
+  "source_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-PR-Citz_immcat.csv",
+  "dataset_page": "https://open.canada.ca/data/en/dataset/f7e5498e-0ad8-4417-85c9-9b8aff9b9eda",
+  "licence": "Open Government Licence - Canada",
+  "note": "IRCC rounds these figures to the nearest 5 and hides values from 0 to 5, so totals are approximate.",
+  "fetched_at": "2026-12-02T20:45:36+00:00",
+  "columns_used": {
+    "country": "EN_COUNTRY_OF_CITIZENSHIP",
+    "year": "EN_YEAR",
+    "month": "EN_MONTH",
+    "value": "TOTAL",
+    "category": "EN_IMMIGRATION_CATEGORY-MAIN_CATEGORY"
+  },
+  "monthly": [
+    {
+      "month": "2015-01",
+      "count": 1050
+    },
+    {
+      "month": "2015-02",
+      "count": 1050
+    },
+    {
+      "month": "2015-03",
+      "count": 1715
+    },
+    {
+      "month": "2015-04",
+      "count": 925
+    },
+    {
+      "month": "2015-05",
+      "count": 1090
+    },
+    {
+      "month": "2015-06",
+      "count": 1490
+    },
+    {
+      "month": "2015-07",
+      "count": 1225
+    },
+    {
+      "month": "2015-08",
+      "count": 680
+    },
+    {
+      "month": "2015-09",
+      "count": 740
+    },
+    {
+      "month": "2015-10",
+      "count": 680
+    },
+    {
+      "month": "2015-11",
+      "count": 445
+    },
+    {
+      "month": "2015-12",
+      "count": 425
+    },
+    {
+      "month": "2016-01",
+      "count": 420
+    },
+    {
+      "month": "2016-02",
+      "count": 460
+    },
+    {
+      "month": "2016-03",
+      "count": 795
+    },
+    {
+      "month": "2016-04",
+      "count": 665
+    },
+    {
+      "month": "2016-05",
+      "count": 755
+    },
+    {
+      "month": "2016-06",
+      "count": 930
+    },
+    {
+      "month": "2016-07",
+      "count": 620
+    },
+    {
+      "month": "2016-08",
+      "count": 450
+    },
+    {
+      "month": "2016-09",
+      "count": 350
+    },
+    {
+      "month": "2016-10",
+      "count": 375
+    },
+    {
+      "month": "2016-11",
+      "count": 270
+    },
+    {
+      "month": "2016-12",
+      "count": 255
+    },
+    {
+      "month": "2017-01",
+      "count": 255
+    },
+    {
+      "month": "2017-02",
+      "count": 380
+    },
+    {
+      "month": "2017-03",
+      "count": 745
+    },
+    {
+      "month": "2017-04",
+      "count": 410
+    },
+    {
+      "month": "2017-05",
+      "count": 500
+    },
+    {
+      "month": "2017-06",
+      "count": 650
+    },
+    {
+      "month": "2017-07",
+      "count": 525
+    },
+    {
+      "month": "2017-08",
+      "count": 290
+    },
+    {
+      "month": "2017-09",
+      "count": 245
+    },
+    {
+      "month": "2017-10",
+      "count": 250
+    },
+    {
+      "month": "2017-11",
+      "count": 175
+    },
+    {
+      "month": "2017-12",
+      "count": 190
+    },
+    {
+      "month": "2018-01",
+      "count": 150
+    },
+    {
+      "month": "2018-02",
+      "count": 225
+    },
+    {
+      "month": "2018-03",
+      "count": 400
+    },
+    {
+      "month": "2018-04",
+      "count": 420
+    },
+    {
+      "month": "2018-05",
+      "count": 520
+    },
+    {
+      "month": "2018-06",
+      "count": 685
+    },
+    {
+      "month": "2018-07",
+      "count": 630
+    },
+    {
+      "month": "2018-08",
+      "count": 555
+    },
+    {
+      "month": "2018-09",
+      "count": 530
+    },
+    {
+      "month": "2018-10",
+      "count": 555
+    },
+    {
+      "month": "2018-11",
+      "count": 360
+    },
+    {
+      "month": "2018-12",
+      "count": 360
+    },
+    {
+      "month": "2019-01",
+      "count": 240
+    },
+    {
+      "month": "2019-02",
+      "count": 295
+    },
+    {
+      "month": "2019-03",
+      "count": 485
+    },
+    {
+      "month": "2019-04",
+      "count": 495
+    },
+    {
+      "month": "2019-05",
+      "count": 835
+    },
+    {
+      "month": "2019-06",
+      "count": 685
+    },
+    {
+      "month": "2019-07",
+      "count": 635
+    },
+    {
+      "month": "2019-08",
+      "count": 355
+    },
+    {
+      "month": "2019-09",
+      "count": 570
+    },
+    {
+      "month": "2019-10",
+      "count": 510
+    },
+    {
+      "month": "2019-11",
+      "count": 420
+    },
+    {
+      "month": "2019-12",
+      "count": 440
+    },
+    {
+      "month": "2020-01",
+      "count": 495
+    },
+    {
+      "month": "2020-02",
+      "count": 510
+    },
+    {
+      "month": "2020-03",
+      "count": 205
+    },
+    {
+      "month": "2020-04",
+      "count": 225
+    },
+    {
+      "month": "2020-05",
+      "count": 260
+    },
+    {
+      "month": "2020-06",
+      "count": 385
+    },
+    {
+      "month": "2020-07",
+      "count": 405
+    },
+    {
+      "month": "2020-08",
+      "count": 205
+    },
+    {
+      "month": "2020-09",
+      "count": 280
+    },
+    {
+      "month": "2020-10",
+      "count": 275
+    },
+    {
+      "month": "2020-11",
+      "count": 260
+    },
+    {
+      "month": "2020-12",
+      "count": 245
+    },
+    {
+      "month": "2021-01",
+      "count": 635
+    },
+    {
+      "month": "2021-02",
+      "count": 880
+    },
+    {
+      "month": "2021-03",
+      "count": 595
+    },
+    {
+      "month": "2021-04",
+      "count": 680
+    },
+    {
+      "month": "2021-05",
+      "count": 530
+    },
+    {
+      "month": "2021-06",
+      "count": 990
+    },
+    {
+      "month": "2021-07",
+      "count": 1290
+    },
+    {
+      "month": "2021-08",
+      "count": 1045
+    },
+    {
+      "month": "2021-09",
+      "count": 1075
+    },
+    {
+      "month": "2021-10",
+      "count": 1145
+    },
+    {
+      "month": "2021-11",
+      "count": 1100
+    },
+    {
+      "month": "2021-12",
+      "count": 1240
+    },
+    {
+      "month": "2022-01",
+      "count": 875
+    },
+    {
+      "month": "2022-02",
+      "count": 975
+    },
+    {
+      "month": "2022-03",
+      "count": 1325
+    },
+    {
+      "month": "2022-04",
+      "count": 1105
+    },
+    {
+      "month": "2022-05",
+      "count": 995
+    },
+    {
+      "month": "2022-06",
+      "count": 1110
+    },
+    {
+      "month": "2022-07",
+      "count": 1125
+    },
+    {
+      "month": "2022-08",
+      "count": 950
+    },
+    {
+      "month": "2022-09",
+      "count": 1125
+    },
+    {
+      "month": "2022-10",
+      "count": 775
+    },
+    {
+      "month": "2022-11",
+      "count": 385
+    },
+    {
+      "month": "2022-12",
+      "count": 235
+    },
+    {
+      "month": "2023-01",
+      "count": 945
+    },
+    {
+      "month": "2023-02",
+      "count": 820
+    },
+    {
+      "month": "2023-03",
+      "count": 745
+    },
+    {
+      "month": "2023-04",
+      "count": 450
+    },
+    {
+      "month": "2023-05",
+      "count": 910
+    },
+    {
+      "month": "2023-06",
+      "count": 935
+    },
+    {
+      "month": "2023-07",
+      "count": 995
+    },
+    {
+      "month": "2023-08",
+      "count": 1170
+    },
+    {
+      "month": "2023-09",
+      "count": 835
+    },
+    {
+      "month": "2023-10",
+      "count": 990
+    },
+    {
+      "month": "2023-11",
+      "count": 810
+    },
+    {
+      "month": "2023-12",
+      "count": 985
+    },
+    {
+      "month": "2024-01",
+      "count": 1285
+    },
+    {
+      "month": "2024-02",
+      "count": 1005
+    },
+    {
+      "month": "2024-03",
+      "count": 1250
+    },
+    {
+      "month": "2024-04",
+      "count": 1025
+    },
+    {
+      "month": "2024-05",
+      "count": 1260
+    },
+    {
+      "month": "2024-06",
+      "count": 955
+    },
+    {
+      "month": "2024-07",
+      "count": 970
+    },
+    {
+      "month": "2024-08",
+      "count": 755
+    },
+    {
+      "month": "2024-09",
+      "count": 705
+    },
+    {
+      "month": "2024-10",
+      "count": 590
+    },
+    {
+      "month": "2024-11",
+      "count": 720
+    },
+    {
+      "month": "2024-12",
+      "count": 505
+    },
+    {
+      "month": "2025-01",
+      "count": 615
+    },
+    {
+      "month": "2025-02",
+      "count": 605
+    },
+    {
+      "month": "2025-03",
+      "count": 585
+    },
+    {
+      "month": "2025-04",
+      "count": 365
+    },
+    {
+      "month": "2025-05",
+      "count": 590
+    },
+    {
+      "month": "2025-06",
+      "count": 510
+    },
+    {
+      "month": "2025-07",
+      "count": 790
+    },
+    {
+      "month": "2025-08",
+      "count": 745
+    },
+    {
+      "month": "2025-09",
+      "count": 670
+    },
+    {
+      "month": "2025-10",
+      "count": 825
+    },
+    {
+      "month": "2025-11",
+      "count": 485
+    },
+    {
+      "month": "2025-12",
+      "count": 470
+    },
+    {
+      "month": "2026-01",
+      "count": 535
+    },
+    {
+      "month": "2026-02",
+      "count": 565
+    },
+    {
+      "month": "2026-03",
+      "count": 510
+    },
+    {
+      "month": "2026-04",
+      "count": 545
+    },
+    {
+      "month": "2026-05",
+      "count": 780
+    },
+    {
+      "month": "2026-06",
+      "count": 1210
+    },
+    {
+      "month": "2026-07",
+      "count": 1290
+    },
+    {
+      "month": "2026-08",
+      "count": 1725
+    },
+    {
+      "month": "2026-09",
+      "count": 1420
+    }
+  ],
+  "by_category": [
+    {
+      "year": 2015,
+      "category": "All Other Immigration",
+      "count": 20
+    },
+    {
+      "year": 2015,
+      "category": "Economic",
+      "count": 9430
+    },
+    {
+      "year": 2015,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 645
+    },
+    {
+      "year": 2015,
+      "category": "Sponsored Family",
+      "count": 1420
+    },
+    {
+      "year": 2016,
+      "category": "All Other Immigration",
+      "count": 10
+    },
+    {
+      "year": 2016,
+      "category": "Economic",
+      "count": 4190
+    },
+    {
+      "year": 2016,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 460
+    },
+    {
+      "year": 2016,
+      "category": "Sponsored Family",
+      "count": 1685
+    },
+    {
+      "year": 2017,
+      "category": "All Other Immigration",
+      "count": 10
+    },
+    {
+      "year": 2017,
+      "category": "Economic",
+      "count": 2640
+    },
+    {
+      "year": 2017,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 395
+    },
+    {
+      "year": 2017,
+      "category": "Sponsored Family",
+      "count": 1570
+    },
+    {
+      "year": 2018,
+      "category": "All Other Immigration",
+      "count": 15
+    },
+    {
+      "year": 2018,
+      "category": "Economic",
+      "count": 3260
+    },
+    {
+      "year": 2018,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 595
+    },
+    {
+      "year": 2018,
+      "category": "Sponsored Family",
+      "count": 1520
+    },
+    {
+      "year": 2019,
+      "category": "All Other Immigration",
+      "count": 20
+    },
+    {
+      "year": 2019,
+      "category": "Economic",
+      "count": 3275
+    },
+    {
+      "year": 2019,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 745
+    },
+    {
+      "year": 2019,
+      "category": "Sponsored Family",
+      "count": 1925
+    },
+    {
+      "year": 2020,
+      "category": "All Other Immigration",
+      "count": 15
+    },
+    {
+      "year": 2020,
+      "category": "Economic",
+      "count": 2310
+    },
+    {
+      "year": 2020,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 540
+    },
+    {
+      "year": 2020,
+      "category": "Sponsored Family",
+      "count": 885
+    },
+    {
+      "year": 2021,
+      "category": "All Other Immigration",
+      "count": 120
+    },
+    {
+      "year": 2021,
+      "category": "Economic",
+      "count": 4945
+    },
+    {
+      "year": 2021,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 4350
+    },
+    {
+      "year": 2021,
+      "category": "Sponsored Family",
+      "count": 1790
+    },
+    {
+      "year": 2022,
+      "category": "All Other Immigration",
+      "count": 85
+    },
+    {
+      "year": 2022,
+      "category": "Economic",
+      "count": 5305
+    },
+    {
+      "year": 2022,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 3265
+    },
+    {
+      "year": 2022,
+      "category": "Sponsored Family",
+      "count": 2325
+    },
+    {
+      "year": 2023,
+      "category": "All Other Immigration",
+      "count": 75
+    },
+    {
+      "year": 2023,
+      "category": "Economic",
+      "count": 5465
+    },
+    {
+      "year": 2023,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 2655
+    },
+    {
+      "year": 2023,
+      "category": "Sponsored Family",
+      "count": 2395
+    },
+    {
+      "year": 2024,
+      "category": "Economic",
+      "count": 5850
+    },
+    {
+      "year": 2024,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 2770
+    },
+    {
+      "year": 2024,
+      "category": "Sponsored Family",
+      "count": 2405
+    },
+    {
+      "year": 2025,
+      "category": "Economic",
+      "count": 3765
+    },
+    {
+      "year": 2025,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 1820
+    },
+    {
+      "year": 2025,
+      "category": "Sponsored Family",
+      "count": 1670
+    },
+    {
+      "year": 2026,
+      "category": "Economic",
+      "count": 1885
+    },
+    {
+      "year": 2026,
+      "category": "Resettled Refugee & Protected Person in Canada",
+      "count": 5740
+    },
+    {
+      "year": 2026,
+      "category": "Sponsored Family",
+      "count": 955
+    }
+  ]
+}

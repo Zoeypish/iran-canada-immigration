@@ -1,0 +1,38 @@
+{
+  "key": "ops_tr_approved",
+  "title": "Temporary resident applications and extensions approved",
+  "country": "Iran",
+  "source_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/Open%20Data%20-%20OPS%20TR%20Approved%20en.xlsx",
+  "dataset_page": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+  "licence": "Open Government Licence - Canada",
+  "fetched_at": "2026-12-02T20:45:42+00:00",
+  "sheet": "Page",
+  "row_label": "Iran",
+  "points": [
+    {
+      "month": "2010-10",
+      "group": "835 / 640 / 0 / 475 / 2320 / 125",
+      "count": 8740
+    },
+    {
+      "month": "1910-10",
+      "group": "525 / 885 / 1845 / 0 / 365 / 85",
+      "count": 12645
+    },
+    {
+      "month": "1950-10",
+      "group": "680 / 485 / 1525 / 0 / 335 / 60",
+      "count": 16605
+    },
+    {
+      "month": "1945-10",
+      "group": "855 / 490 / 0 / 245 / 1650 / 110",
+      "count": 8320
+    },
+    {
+      "month": "1980-05",
+      "group": "825 / 630 / 0 / 505 / 1620 / 60",
+      "count": 1745
+    }
+  ]
+}

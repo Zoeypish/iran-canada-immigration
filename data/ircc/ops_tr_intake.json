@@ -1,0 +1,43 @@
+{
+  "key": "ops_tr_intake",
+  "title": "Temporary resident applications received",
+  "country": "Iran",
+  "source_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/Open%20Data%20-%20OPS%20TRV%20Intake%20en.xlsx",
+  "dataset_page": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+  "licence": "Open Government Licence - Canada",
+  "fetched_at": "2026-12-02T20:45:41+00:00",
+  "sheet": "Page",
+  "row_label": "Iran",
+  "points": [
+    {
+      "month": "2045-10",
+      "group": "155 / 0 / 4270 / 900 / 5330 / 0",
+      "count": 15845
+    },
+    {
+      "month": "2045-10",
+      "group": "145 / -- / 895 / 6060 / 0",
+      "count": 6125
+    },
+    {
+      "month": "1995-10",
+      "group": "170 / 0 / 2145 / 765 / 7245 / 0",
+      "count": 7435
+    },
+    {
+      "month": "2050-10",
+      "group": "145 / 0 / 1645 / 560 / 5345 / 0",
+      "count": 8140
+    },
+    {
+      "month": "1925-05",
+      "group": "1630 / -- / 125 / 24645 / 7975 / 71310",
+      "count": 112455
+    },
+    {
+      "month": "1980-10",
+      "group": "190 / 0 / 2805 / 925 / 5260 / --",
+      "count": 5760
+    }
+  ]
+}
