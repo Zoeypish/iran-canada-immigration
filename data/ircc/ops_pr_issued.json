@@ -1,0 +1,193 @@
+{
+  "key": "ops_pr_issued",
+  "title": "Permanent resident visas and confirmations issued",
+  "country": "Iran",
+  "source_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/Open%20Data%20-%20OPS%20COPR%20Issued%20en.xlsx",
+  "dataset_page": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+  "licence": "Open Government Licence - Canada",
+  "fetched_at": "2026-12-02T21:09:12+00:00",
+  "sheet": "Page",
+  "row_label": "Iran",
+  "points": [
+    {
+      "month": "2023-01",
+      "count": 940
+    },
+    {
+      "month": "2023-02",
+      "count": 885
+    },
+    {
+      "month": "2023-03",
+      "count": 840
+    },
+    {
+      "month": "2023-04",
+      "count": 780
+    },
+    {
+      "month": "2023-05",
+      "count": 1080
+    },
+    {
+      "month": "2023-06",
+      "count": 1035
+    },
+    {
+      "month": "2023-07",
+      "count": 925
+    },
+    {
+      "month": "2023-08",
+      "count": 1410
+    },
+    {
+      "month": "2023-09",
+      "count": 855
+    },
+    {
+      "month": "2023-10",
+      "count": 975
+    },
+    {
+      "month": "2023-11",
+      "count": 920
+    },
+    {
+      "month": "2023-12",
+      "count": 1225
+    },
+    {
+      "month": "2024-01",
+      "count": 1605
+    },
+    {
+      "month": "2024-02",
+      "count": 1070
+    },
+    {
+      "month": "2024-03",
+      "count": 970
+    },
+    {
+      "month": "2024-04",
+      "count": 1080
+    },
+    {
+      "month": "2024-05",
+      "count": 1215
+    },
+    {
+      "month": "2024-06",
+      "count": 605
+    },
+    {
+      "month": "2024-07",
+      "count": 765
+    },
+    {
+      "month": "2024-08",
+      "count": 780
+    },
+    {
+      "month": "2024-09",
+      "count": 635
+    },
+    {
+      "month": "2024-10",
+      "count": 605
+    },
+    {
+      "month": "2024-11",
+      "count": 710
+    },
+    {
+      "month": "2024-12",
+      "count": 435
+    },
+    {
+      "month": "2025-01",
+      "count": 585
+    },
+    {
+      "month": "2025-02",
+      "count": 600
+    },
+    {
+      "month": "2025-03",
+      "count": 420
+    },
+    {
+      "month": "2025-04",
+      "count": 390
+    },
+    {
+      "month": "2025-05",
+      "count": 525
+    },
+    {
+      "month": "2025-06",
+      "count": 590
+    },
+    {
+      "month": "2025-07",
+      "count": 785
+    },
+    {
+      "month": "2025-08",
+      "count": 715
+    },
+    {
+      "month": "2025-09",
+      "count": 650
+    },
+    {
+      "month": "2025-10",
+      "count": 925
+    },
+    {
+      "month": "2025-11",
+      "count": 520
+    },
+    {
+      "month": "2025-12",
+      "count": 430
+    },
+    {
+      "month": "2026-01",
+      "count": 500
+    },
+    {
+      "month": "2026-02",
+      "count": 520
+    },
+    {
+      "month": "2026-03",
+      "count": 510
+    },
+    {
+      "month": "2026-04",
+      "count": 525
+    },
+    {
+      "month": "2026-05",
+      "count": 715
+    },
+    {
+      "month": "2026-06",
+      "count": 1185
+    },
+    {
+      "month": "2026-07",
+      "count": 1310
+    },
+    {
+      "month": "2026-08",
+      "count": 1770
+    },
+    {
+      "month": "2026-09",
+      "count": 1480
+    }
+  ]
+}

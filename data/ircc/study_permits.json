@@ -6,7 +6,7 @@
   "dataset_page": "https://open.canada.ca/data/en/dataset/90115b00-f9b8-49e8-afa3-b4cff8facaee",
   "licence": "Open Government Licence - Canada",
   "note": "IRCC rounds these figures to the nearest 5 and hides values from 0 to 5, so totals are approximate.",
-  "fetched_at": "2026-12-02T20:45:38+00:00",
+  "fetched_at": "2026-12-02T21:09:10+00:00",
   "columns_used": {
     "country": "EN_COUNTRY_OF_CITIZENSHIP",
     "year": "EN_YEAR",
