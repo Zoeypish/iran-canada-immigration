@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 
 const str = (f: FormData, k: string, max: number) => String(f.get(k) ?? "").trim().slice(0, max);
@@ -11,25 +12,29 @@ async function adminClient() {
   return isAdmin ? supabase : null;
 }
 
-export async function reviewProfile(form: FormData) {
+// The status comes from .bind() on each button's formAction, not from the clicked
+// button's name/value: React does not send the submitter's value with server actions.
+const back = (locale: string, error?: string) =>
+  redirect(`/${locale === "en" ? "en" : "fa"}/admin/${error ? `?error=${encodeURIComponent(error.slice(0, 200))}` : ""}`);
+
+export async function reviewProfile(locale: string, status: string, form: FormData) {
   const supabase = await adminClient();
-  if (!supabase) return;
-  const status = str(form, "status", 20);
-  if (!["approved", "rejected", "suspended", "pending"].includes(status)) return;
-  await supabase
+  if (!supabase) return back(locale, "not admin");
+  if (!["approved", "rejected", "suspended", "pending"].includes(status)) return back(locale, "bad status");
+  const { error } = await supabase
     .from("profiles")
     .update({ status, admin_note: str(form, "note", 500) || null })
     .eq("id", str(form, "id", 64));
   revalidatePath("/[locale]/admin", "page");
   revalidatePath("/[locale]/professionals", "page");
+  back(locale, error?.message);
 }
 
-export async function reviewCase(form: FormData) {
+export async function reviewCase(locale: string, status: string, form: FormData) {
   const supabase = await adminClient();
-  if (!supabase) return;
+  if (!supabase) return back(locale, "not admin");
   const id = str(form, "id", 64);
-  const status = str(form, "status", 20);
-  if (status !== "verified" && status !== "rejected") return;
+  if (status !== "verified" && status !== "rejected") return back(locale, "bad status");
   const { data: row } = await supabase.from("cases").select("evidence_path").eq("id", id).single();
   const { error } = await supabase
     .from("cases")
@@ -44,4 +49,5 @@ export async function reviewCase(form: FormData) {
   }
   revalidatePath("/[locale]/admin", "page");
   revalidatePath("/[locale]/professionals", "page");
+  back(locale, error?.message);
 }

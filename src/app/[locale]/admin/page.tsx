@@ -38,8 +38,15 @@ type Case = {
 
 const btn = "rounded-md border px-3 py-1 text-sm";
 
-export default async function Admin({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function Admin({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ error?: string }>;
+}) {
   const { locale: l } = await params;
+  const { error: actionError } = await searchParams;
   const p = pro(l);
   const supabase = await supabaseServer();
   if (!supabase) return <Notice>{p.notConfigured}</Notice>;
@@ -101,12 +108,12 @@ export default async function Admin({ params }: { params: Promise<{ locale: Loca
           </span>
         ))}
       </p>
-      <form action={reviewProfile} className="mt-3 flex flex-wrap items-center gap-2">
+      <form className="mt-3 flex flex-wrap items-center gap-2">
         <input type="hidden" name="id" value={x.id} />
         <input name="note" placeholder={p.note} defaultValue={x.admin_note ?? ""} className="min-w-0 flex-1 rounded-md border border-border bg-background px-2 py-1" />
-        <button name="status" value="approved" className={`${btn} border-accent text-accent`}>{p.approve}</button>
-        <button name="status" value="rejected" className={`${btn} border-warn text-warn`}>{p.reject}</button>
-        {x.status === "approved" && <button name="status" value="suspended" className={btn}>{p.suspend}</button>}
+        <button formAction={reviewProfile.bind(null, l, "approved")} className={`${btn} border-accent text-accent`}>{p.approve}</button>
+        <button formAction={reviewProfile.bind(null, l, "rejected")} className={`${btn} border-warn text-warn`}>{p.reject}</button>
+        {x.status === "approved" && <button formAction={reviewProfile.bind(null, l, "suspended")} className={btn}>{p.suspend}</button>}
       </form>
     </li>
   );
@@ -114,6 +121,7 @@ export default async function Admin({ params }: { params: Promise<{ locale: Loca
   return (
     <div className="space-y-8">
       <PageTitle title={p.adminTitle} />
+      {actionError && <Notice tone="warn">{actionError}</Notice>}
       <section>
         <h2 className="mb-3 text-lg font-semibold">{p.pendingCases} ({cases?.length ?? 0})</h2>
         {!cases?.length ? (
@@ -133,11 +141,11 @@ export default async function Admin({ params }: { params: Promise<{ locale: Loca
                     {p.viewEvidence}
                   </a>
                 )}
-                <form action={reviewCase} className="mt-3 flex flex-wrap items-center gap-2">
+                <form className="mt-3 flex flex-wrap items-center gap-2">
                   <input type="hidden" name="id" value={c.id} />
                   <input name="note" placeholder={p.note} className="min-w-0 flex-1 rounded-md border border-border bg-background px-2 py-1" />
-                  <button name="status" value="verified" className={`${btn} border-accent text-accent`}>{p.verify}</button>
-                  <button name="status" value="rejected" className={`${btn} border-warn text-warn`}>{p.reject}</button>
+                  <button formAction={reviewCase.bind(null, l, "verified")} className={`${btn} border-accent text-accent`}>{p.verify}</button>
+                  <button formAction={reviewCase.bind(null, l, "rejected")} className={`${btn} border-warn text-warn`}>{p.reject}</button>
                 </form>
               </li>
             ))}
