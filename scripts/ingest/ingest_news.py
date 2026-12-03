@@ -72,7 +72,7 @@ def fetch_feed() -> bytes | None:
     for attempt, wait in enumerate((*RETRY_WAITS, None), 1):
         try:
             return fetch(FEED, timeout=60)
-        except Exception as exc:  # timeouts and 5xx from api.io.canada.ca are common
+        except Exception as exc:  # noqa: BLE001  (timeouts and 5xx from api.io.canada.ca are common)
             print(f"news: attempt {attempt} failed: {exc}")
             if wait is None:
                 return None
