@@ -1,3 +1,4 @@
+import { EligibilityCta } from "@/components/eligibility/EligibilityCta";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { MonthlyLines, StackedYears, type Row } from "@/components/Charts";
@@ -105,6 +106,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-6">
       <PageTitle title={d.dashboard.title} intro={d.dashboard.intro} />
+      <EligibilityCta l={l} />
       {!hasAny && <Notice>{d.noData}</Notice>}
 
       {hasAny && (

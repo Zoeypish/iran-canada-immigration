@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EligibilityCta } from "@/components/eligibility/EligibilityCta";
 import { Breadcrumbs, LeadStory, newsLabels, SectionHead, StoryCard, StoryImage, storyPath, TopicLabel, TopicStrip, topicPath } from "@/components/news";
 import { Notice } from "@/components/ui";
 import { locales, t, type Locale } from "@/lib/i18n";
@@ -252,6 +253,7 @@ function StoryPage({ l, s }: { l: Locale; s: Story }) {
           )}
         </div>
         <aside className="grid content-start gap-5">
+          {(s.topic === "express-entry" || s.provinces.length > 0) && <EligibilityCta l={l} topic={s.topic} province={s.provinces[0]} />}
           {rel.length > 0 && (
             <section aria-labelledby="related-heading">
               <SectionHead id="related-heading" title={L.related} l={l} />

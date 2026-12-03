@@ -1,0 +1,117 @@
+{
+  "note": "Imagined example people, scored by src/lib/eligibility/engine.ts. 'expected' is checked by tests/engine.test.ts so a rule change that moves a score is noticed. Names are invented.",
+  "personas": [
+    {
+      "slug": "35-masters-canadian-experience-job-offer",
+      "name": { "fa": "سارا", "en": "Sara" },
+      "title": { "fa": "۳۵ ساله، فوق‌لیسانس، ۲ سال سابقه کار در کانادا و پیشنهاد شغلی", "en": "35, master's degree, 2 years Canadian experience, job offer" },
+      "story": { "fa": "سارا برنامه‌نویس است. بعد از فوق‌لیسانس در تهران سه سال در ایران کار کرد، با مجوز کار به ونکوور آمد و دو سال است آنجا کار می‌کند. کارفرمایش به او پیشنهاد شغلی دائمی داده است. آیلتس او در هر چهار مهارت معادل CLB 9 است.", "en": "Sara is a software developer. After a master's in Tehran she worked three years in Iran, then moved to Vancouver on a work permit and has worked there for two years. Her employer has offered her a permanent job. Her IELTS is CLB 9 in all four skills." },
+      "profile": { "age": 35, "edu": "mast", "eca": true, "eng": [9, 9, 9, 9], "teer": 1, "group": "stem", "tier": "1.5x", "cew": 2, "foreign": 3, "cewProv": "bc", "workPermit": true, "offer": true, "offerProv": "bc", "offerHourly": 52 },
+      "expected": { "crs": 529, "fsw": 92 }
+    },
+    {
+      "slug": "35-masters-canadian-experience-occupation-not-high-wage",
+      "name": { "fa": "سارا (شغل خارج از فهرست پردرآمد)", "en": "Sara, occupation not on the high-wage list" },
+      "title": { "fa": "همان سارا، اما شغلش در فهرست مشاغل پردرآمد نیست", "en": "Same as Sara, but her occupation is not on the high-wage list" },
+      "story": { "fa": "همه چیز مثل سارا است، جز اینکه شغل او (مثلاً کارشناس بازاریابی) در فهرست مشاغل پردرآمد IRCC نیست. این نشان می‌دهد قانون جدید ۳ نوامبر ۲۰۲۶ چقدر روی نتیجه اثر دارد.", "en": "Everything is as for Sara, except that her occupation (say, marketing specialist) is not on IRCC's high-wage list. This shows how much the 3 Nov 2026 rule change matters." },
+      "profile": { "age": 35, "edu": "mast", "eca": true, "eng": [9, 9, 9, 9], "teer": 1, "group": "other", "tier": "", "cew": 2, "foreign": 3, "cewProv": "on", "workPermit": true },
+      "expected": { "crs": 489, "fsw": 82 }
+    },
+    {
+      "slug": "30-masters-software-developer-in-iran",
+      "name": { "fa": "آرش", "en": "Arash" },
+      "title": { "fa": "۳۰ ساله، فوق‌لیسانس، ۵ سال برنامه‌نویسی در ایران، بدون ارتباط با کانادا", "en": "30, master's, 5 years as a software developer in Iran, no Canada ties" },
+      "story": { "fa": "آرش مجرد است و پنج سال در یک شرکت فناوری در تهران کار کرده است. آیلتس او CLB 9 است و هنوز به کانادا سفر نکرده است.", "en": "Arash is single and has worked five years at a tech company in Tehran. His IELTS is CLB 9 and he has never been to Canada." },
+      "profile": { "age": 30, "edu": "mast", "eca": true, "eng": [9, 9, 9, 9], "teer": 1, "group": "stem", "tier": "1.5x", "foreign": 5 },
+      "expected": { "crs": 464, "fsw": 72 }
+    },
+    {
+      "slug": "32-couple-civil-engineer-bachelors",
+      "name": { "fa": "رضا و مریم", "en": "Reza and Maryam" },
+      "title": { "fa": "زوج ۳۲ ساله، هر دو لیسانس، ۴ سال سابقه مهندسی عمران در ایران", "en": "Couple aged 32, both bachelor's, 4 years as a civil engineer in Iran" },
+      "story": { "fa": "رضا مهندس عمران با ۴ سال سابقه است و زبانش CLB 8. همسرش مریم لیسانس دارد و زبانش CLB 7 است. رضا متقاضی اصلی است.", "en": "Reza is a civil engineer with 4 years of experience at CLB 8. His wife Maryam has a bachelor's at CLB 7. Reza is the main applicant." },
+      "profile": { "age": 32, "edu": "bach", "eca": true, "eng": [8, 8, 8, 8], "teer": 1, "group": "stem", "tier": "1.5x", "foreign": 4, "spouse": { "edu": "bach", "clb": 7, "cew": 0 }, "funds": 25000 },
+      "expected": { "crs": 343, "fsw": 71 }
+    },
+    {
+      "slug": "29-nurse-from-iran",
+      "name": { "fa": "نیلوفر", "en": "Niloofar" },
+      "title": { "fa": "۲۹ ساله، پرستار با لیسانس پرستاری و ۳ سال سابقه در ایران", "en": "29, nurse with a nursing bachelor's and 3 years of experience in Iran" },
+      "story": { "fa": "نیلوفر در یک بیمارستان در اصفهان پرستار است. زبانش CLB 7 است. حرفه او در دسته سلامت اکسپرس انتری قرار می‌گیرد، اما زبانش هنوز برای جدول ۶۷ امتیازی کافی نیست.", "en": "Niloofar is a nurse at a hospital in Isfahan. Her English is CLB 7. Her occupation is in Express Entry's healthcare category, but her language score is not yet enough for the 67-point test." },
+      "profile": { "age": 29, "edu": "bach", "eca": true, "eng": [7, 7, 7, 7], "teer": 1, "group": "health", "tier": "1.5x", "foreign": 3 },
+      "expected": { "crs": 336, "fsw": 60 }
+    },
+    {
+      "slug": "38-masters-french-speaker",
+      "name": { "fa": "کاوه", "en": "Kaveh" },
+      "title": { "fa": "۳۸ ساله، فوق‌لیسانس، فرانسوی NCLC 7 و انگلیسی CLB 6", "en": "38, master's, French NCLC 7 and English CLB 6" },
+      "story": { "fa": "کاوه شش سال در ایران و ترکیه مدیر پروژه بوده و در کلاس‌های آلیانس فرانسه درس خوانده است. با فرانسوی به‌عنوان زبان اول، دقیقاً ۶۷ امتیاز می‌گیرد.", "en": "Kaveh has been a project manager in Iran and Turkey for six years and studied French at the Alliance Française. Using French as his first language, he scores exactly 67." },
+      "profile": { "age": 38, "edu": "mast", "eca": true, "eng": [6, 6, 6, 6], "fre": [7, 7, 7, 7], "teer": 1, "group": "other", "foreign": 6 },
+      "expected": { "crs": 368, "fsw": 67 }
+    },
+    {
+      "slug": "27-canadian-phd-bilingual",
+      "name": { "fa": "سیما", "en": "Sima" },
+      "title": { "fa": "۲۷ ساله، دکترا از دانشگاه کانادایی، انگلیسی و فرانسوی هر دو در سطح ۹", "en": "27, PhD from a Canadian university, English and French both at level 9" },
+      "story": { "fa": "سیما دکترای مهندسی مواد را در مونترال گرفت و یک سال است در یک شرکت در کانادا کار می‌کند. به هر دو زبان رسمی مسلط است.", "en": "Sima earned a materials engineering PhD in Montreal and has worked for a Canadian company for a year. She is fluent in both official languages." },
+      "profile": { "age": 27, "edu": "phd", "eduWhere": "canada", "cdnStudy": "long", "eng": [9, 9, 9, 9], "fre": [9, 9, 9, 9], "teer": 1, "group": "stem", "cew": 1, "cewProv": "other", "workPermit": true },
+      "expected": { "crs": 578, "fsw": 84 }
+    },
+    {
+      "slug": "31-toronto-masters-graduate-couple",
+      "name": { "fa": "ندا و امیر", "en": "Neda and Amir" },
+      "title": { "fa": "۳۱ ساله، فوق‌لیسانس از تورنتو، ۳ سال کار در کانادا، همسر با یک سال کار در کانادا", "en": "31, master's from Toronto, 3 years Canadian work, spouse with 1 year Canadian work" },
+      "story": { "fa": "ندا تحلیلگر منابع انسانی در تورنتو است (شغل ۱.۳ برابر میانه دستمزد). همسرش امیر هم فوق‌لیسانس دارد، زبانش CLB 8 است و یک سال در کانادا کار کرده است.", "en": "Neda is an HR professional in Toronto (a 1.3x median-wage occupation). Her husband Amir also has a master's, is at CLB 8 and has one year of Canadian work." },
+      "profile": { "age": 31, "edu": "mast", "eduWhere": "canada", "cdnStudy": "long", "eng": [10, 10, 10, 10], "teer": 1, "group": "other", "tier": "1.3x", "cew": 3, "cewProv": "on", "workPermit": true, "spouse": { "edu": "mast", "clb": 8, "cew": 1 } },
+      "expected": { "crs": 527, "fsw": 80 }
+    },
+    {
+      "slug": "41-family-doctor-job-offer",
+      "name": { "fa": "دکتر شیرین", "en": "Dr Shirin" },
+      "title": { "fa": "۴۱ ساله، پزشک خانواده، یک سال کار در کانادا و پیشنهاد شغلی", "en": "41, family physician, 1 year of Canadian work, job offer" },
+      "story": { "fa": "شیرین هشت سال در ایران پزشک عمومی بود، مجوز طبابت در آلبرتا گرفت و یک سال است در کلگری کار می‌کند. پزشک خانواده در بالاترین سطح فهرست مشاغل پردرآمد (۲ برابر) است.", "en": "Shirin practised as a GP in Iran for eight years, got licensed in Alberta and has worked in Calgary for a year. Family physicians are in the top (2x) tier of the high-wage list." },
+      "profile": { "age": 41, "edu": "mast", "eca": true, "eng": [9, 9, 9, 9], "teer": 1, "group": "health", "tier": "2x", "cew": 1, "foreign": 8, "cewProv": "ab", "workPermit": true, "offer": true, "offerProv": "ab", "regulatedCert": true },
+      "expected": { "crs": 508, "fsw": 88 }
+    },
+    {
+      "slug": "45-phd-financial-manager-job-offer",
+      "name": { "fa": "مهدی", "en": "Mehdi" },
+      "title": { "fa": "۴۵ ساله، دکترا، مدیر مالی با پیشنهاد شغلی", "en": "45, PhD, financial manager with a job offer" },
+      "story": { "fa": "مهدی پانزده سال مدیر مالی بوده است. در ۴۵ سالگی امتیاز سن او صفر است، اما پیشنهاد شغلی در یک شغل ۲ برابر میانه دستمزد ۱۰۰ امتیاز به او می‌دهد.", "en": "Mehdi has been a financial manager for fifteen years. At 45 he earns no age points, but a job offer in a 2x median-wage occupation gives him 100 points." },
+      "profile": { "age": 45, "edu": "phd", "eca": true, "eng": [9, 9, 9, 9], "teer": 0, "group": "other", "tier": "2x", "foreign": 15, "offer": true, "offerProv": "on" },
+      "expected": { "crs": 474, "fsw": 81 }
+    },
+    {
+      "slug": "26-bc-college-graduate",
+      "name": { "fa": "علی", "en": "Ali" },
+      "title": { "fa": "۲۶ ساله، دیپلم دوساله از کالج بریتیش کلمبیا، یک سال کار در ونکوور", "en": "26, 2-year diploma from a B.C. college, 1 year of work in Vancouver" },
+      "story": { "fa": "علی بعد از کالج در ونکوور تکنسین شبکه شد و کارفرمایش پیشنهاد دائمی داده است. زبانش CLB 7 است.", "en": "After college Ali became a network technician in Vancouver, and his employer has offered him a permanent job. His English is CLB 7." },
+      "profile": { "age": 26, "edu": "2y", "eduWhere": "bc", "cdnStudy": "short", "eng": [7, 7, 7, 7], "teer": 2, "group": "stem", "cew": 1, "cewProv": "bc", "workPermit": true, "offer": true, "offerProv": "bc", "offerHourly": 31 },
+      "expected": { "crs": 357, "fsw": 76 }
+    },
+    {
+      "slug": "30-alberta-diploma-red-deer-job",
+      "name": { "fa": "پریسا", "en": "Parisa" },
+      "title": { "fa": "۳۰ ساله، دیپلم کالج آلبرتا، یک سال کار و پیشنهاد شغلی در ردیر", "en": "30, Alberta college diploma, 1 year of work and a job offer in Red Deer" },
+      "story": { "fa": "پریسا در یک کالج دولتی آلبرتا حسابداری خواند و حالا با مجوز کار پس از تحصیل در ردیر کار می‌کند. زبانش CLB 6 است.", "en": "Parisa studied accounting at a public Alberta college and now works in Red Deer on a post-graduation work permit. Her English is CLB 6." },
+      "profile": { "age": 30, "edu": "2y", "eduWhere": "ab", "cdnStudy": "short", "eng": [6, 6, 6, 6], "teer": 2, "group": "other", "cew": 1, "cewProv": "ab", "workPermit": true, "offer": true, "offerProv": "ab", "offerAbRural": true },
+      "expected": { "crs": 307, "fsw": null }
+    },
+    {
+      "slug": "33-electrician-from-iran",
+      "name": { "fa": "حمید", "en": "Hamid" },
+      "title": { "fa": "۳۳ ساله، برق‌کار صنعتی با ۵ سال سابقه در ایران، CLB 5", "en": "33, industrial electrician with 5 years in Iran, CLB 5" },
+      "story": { "fa": "حمید دیپلم فنی یک‌ساله دارد و پنج سال برق‌کار صنعتی بوده است. هنوز پیشنهاد شغلی یا گواهی حرفه‌ای کانادا ندارد.", "en": "Hamid has a one-year technical diploma and five years as an industrial electrician. He has no Canadian job offer or trade certificate yet." },
+      "profile": { "age": 33, "edu": "1y", "eca": true, "eng": [5, 5, 5, 5], "teer": 2, "group": "trades", "foreign": 5 },
+      "expected": { "crs": 202, "fsw": null }
+    },
+    {
+      "slug": "40-bachelors-clb6",
+      "name": { "fa": "بابک", "en": "Babak" },
+      "title": { "fa": "۴۰ ساله، لیسانس، CLB 6، ده سال سابقه در ایران", "en": "40, bachelor's, CLB 6, 10 years of experience in Iran" },
+      "story": { "fa": "بابک ده سال کارشناس فروش بوده است. با زبان CLB 6 هنوز شرایط هیچ برنامه‌ای را ندارد، اما نتیجه به او نشان می‌دهد از کجا شروع کند.", "en": "Babak has been a sales specialist for ten years. At CLB 6 he does not yet qualify for any program, but the result shows him where to start." },
+      "profile": { "age": 40, "edu": "bach", "eca": true, "eng": [6, 6, 6, 6], "teer": 2, "group": "other", "foreign": 10 },
+      "expected": { "crs": 206, "fsw": null }
+    }
+  ]
+}

@@ -94,8 +94,10 @@ def parse_int(text: str) -> int | None:
     return int(digits) if digits else None
 
 
-def _col(header: list[str], words: tuple[str, ...]) -> int | None:
+def _col(header: list[str], words: tuple[str, ...], skip: tuple[int | None, ...] = ()) -> int | None:
     for i, h in enumerate(header):
+        if i in skip:
+            continue
         if any(w in h.lower() for w in words):
             return i
     return None
@@ -109,9 +111,11 @@ def draws_from_html(html: str) -> list[dict]:
             continue
         header = table[0]
         c_date = _col(header, ("date",))
-        c_inv = _col(header, ("invitation", "invited", "number of", "itas", "issued"))
-        c_score = _col(header, ("score", "minimum", "points", "crs", "ranking"))
-        c_stream = _col(header, ("stream", "category", "program", "occupation", "sector"))
+        # A header such as "Date issued" must not also be read as the invitations column
+        # (Ontario's table did this, so "December 1, 2026" became 12026 invitations).
+        c_inv = _col(header, ("invitation", "invited", "number of", "itas", "issued"), (c_date,))
+        c_score = _col(header, ("score", "minimum", "points", "crs", "ranking"), (c_date, c_inv))
+        c_stream = _col(header, ("stream", "category", "program", "occupation", "sector"), (c_date, c_inv, c_score))
         if c_date is None or (c_inv is None and c_score is None):
             continue
         for row in table[1:]:

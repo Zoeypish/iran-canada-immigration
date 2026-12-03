@@ -3,12 +3,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { t, type Locale } from "@/lib/i18n";
 import { pro } from "@/lib/i18n-pro";
+import { el } from "@/lib/eligibility/labels";
 
 export function Nav({ locale }: { locale: Locale }) {
   const pathname = usePathname() || `/${locale}/`;
   const d = t(locale);
   const items = [
     ["", d.nav.dashboard],
+    ["eligibility/", el(locale).nav],
     ["directory/", d.nav.directory],
     ["professionals/", pro(locale).nav],
     ["screening/", d.nav.screening],

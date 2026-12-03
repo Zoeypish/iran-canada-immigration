@@ -87,3 +87,12 @@ def test_news_merge_keeps_persian_fields():
     existing = [{**incoming[0], "title_fa": "x", "summary_fa": "y", "reviewed": True, "tags": ["study"]}]
     merged = ingest_news.merge(existing, incoming)
     assert merged[0]["title_fa"] == "x" and merged[0]["reviewed"] is True
+
+
+def test_province_draws_date_issued_header_is_not_invitations():
+    import ingest_provinces
+
+    html = """<table><tr><th>Date issued</th><th>Stream</th><th>Number of invitations issued</th><th>Score range</th></tr>
+    <tr><td>December 1, 2026</td><td>Foreign Worker</td><td>1,021</td><td>57 and above</td></tr></table>"""
+    draws = ingest_provinces.draws_from_html(html)
+    assert draws == [{"date": "2026-12-01", "stream": "Foreign Worker", "invited": 1021, "min_score": 57}]

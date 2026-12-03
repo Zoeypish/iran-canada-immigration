@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, SectionHead, StoryCard } from "@/components/news";
 import { Notice } from "@/components/ui";
+import { EligibilityCta } from "@/components/eligibility/EligibilityCta";
 import { locales, t, type Locale } from "@/lib/i18n";
 import { newsDate, photoUrl, UTM } from "@/lib/news";
 import { drawStatus, programByKey, programs, provinceName, provinceNews, provincePhoto } from "@/lib/provinces";
@@ -175,7 +176,9 @@ export default async function ProvincePage({ params }: Params) {
             )}
           </section>
         </div>
-        <aside>
+        <aside className="grid content-start gap-5">
+          <EligibilityCta l={l} province={p.key} />
+          <div>
           <SectionHead title={L.others} l={l} />
           <ul className="grid gap-1.5 text-sm">
             {programs()
@@ -189,6 +192,7 @@ export default async function ProvincePage({ params }: Params) {
                 </li>
               ))}
           </ul>
+          </div>
         </aside>
       </div>
     </div>
