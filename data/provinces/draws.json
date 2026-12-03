@@ -1,9 +1,9 @@
 {
-  "built_at": "2026-12-03T18:32:23+00:00",
+  "built_at": "2026-12-03T18:36:18+00:00",
   "provinces": {
     "ontario": {
       "source": "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp-invitations-apply",
-      "checked_at": "2026-12-03T18:32:20+00:00",
+      "checked_at": "2026-12-03T18:36:16+00:00",
       "status": "ok",
       "draws": [
         {
@@ -187,17 +187,193 @@
           "min_score": 55
         }
       ],
-      "updated_at": "2026-12-03T18:32:21+00:00"
+      "updated_at": "2026-12-03T18:36:16+00:00"
     },
     "british-columbia": {
-      "source": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-pnp/invitations-to-apply",
-      "checked_at": "2026-12-03T18:32:21+00:00",
-      "status": "error",
-      "draws": []
+      "source": "https://www.welcomebc.ca/immigrate-to-b-c/invitations-to-apply",
+      "checked_at": "2026-12-03T18:36:16+00:00",
+      "status": "ok",
+      "draws": [
+        {
+          "date": "2026-11-26",
+          "stream": "",
+          "invited": 365,
+          "min_score": null
+        },
+        {
+          "date": "2026-11-17",
+          "stream": "Base",
+          "invited": 12,
+          "min_score": 117
+        },
+        {
+          "date": "2026-11-13",
+          "stream": "",
+          "invited": 153,
+          "min_score": 95
+        },
+        {
+          "date": "2026-10-29",
+          "stream": "",
+          "invited": 524,
+          "min_score": null
+        },
+        {
+          "date": "2026-10-20",
+          "stream": "Base",
+          "invited": 10,
+          "min_score": 118
+        },
+        {
+          "date": "2026-10-15",
+          "stream": "",
+          "invited": 16,
+          "min_score": 54
+        },
+        {
+          "date": "2026-10-08",
+          "stream": "",
+          "invited": 86,
+          "min_score": 99
+        },
+        {
+          "date": "2026-09-24",
+          "stream": "",
+          "invited": 426,
+          "min_score": null
+        },
+        {
+          "date": "2026-09-22",
+          "stream": "Base",
+          "invited": 10,
+          "min_score": 119
+        },
+        {
+          "date": "2026-09-17",
+          "stream": "",
+          "invited": 33,
+          "min_score": 60
+        },
+        {
+          "date": "2026-09-10",
+          "stream": "",
+          "invited": 182,
+          "min_score": 99
+        },
+        {
+          "date": "2026-08-25",
+          "stream": "Base",
+          "invited": 11,
+          "min_score": 116
+        },
+        {
+          "date": "2026-08-20",
+          "stream": "",
+          "invited": 337,
+          "min_score": null
+        },
+        {
+          "date": "2026-08-06",
+          "stream": "",
+          "invited": 183,
+          "min_score": 102
+        },
+        {
+          "date": "2026-07-28",
+          "stream": "Base",
+          "invited": 10,
+          "min_score": 117
+        },
+        {
+          "date": "2026-07-23",
+          "stream": "",
+          "invited": 60,
+          "min_score": 50
+        },
+        {
+          "date": "2026-07-16",
+          "stream": "",
+          "invited": 223,
+          "min_score": null
+        },
+        {
+          "date": "2026-07-09",
+          "stream": "",
+          "invited": 91,
+          "min_score": 108
+        },
+        {
+          "date": "2026-06-30",
+          "stream": "Base",
+          "invited": 14,
+          "min_score": 118
+        },
+        {
+          "date": "2026-06-18",
+          "stream": "",
+          "invited": 130,
+          "min_score": null
+        },
+        {
+          "date": "2026-06-02",
+          "stream": "",
+          "invited": 91,
+          "min_score": 111
+        },
+        {
+          "date": "2026-06-02",
+          "stream": "Base",
+          "invited": 15,
+          "min_score": 117
+        },
+        {
+          "date": "2026-05-14",
+          "stream": "",
+          "invited": 225,
+          "min_score": null
+        },
+        {
+          "date": "2026-05-06",
+          "stream": "",
+          "invited": 86,
+          "min_score": 115
+        },
+        {
+          "date": "2026-05-05",
+          "stream": "Base",
+          "invited": 8,
+          "min_score": 115
+        },
+        {
+          "date": "2026-04-14",
+          "stream": "Base",
+          "invited": 14,
+          "min_score": 115
+        },
+        {
+          "date": "2026-03-10",
+          "stream": "Base",
+          "invited": 7,
+          "min_score": 117
+        },
+        {
+          "date": "2026-02-10",
+          "stream": "Base",
+          "invited": 13,
+          "min_score": 121
+        },
+        {
+          "date": "2026-01-13",
+          "stream": "Base",
+          "invited": 7,
+          "min_score": 115
+        }
+      ],
+      "updated_at": "2026-12-03T18:36:17+00:00"
     },
     "alberta": {
       "source": "https://www.alberta.ca/aaip-processing-information",
-      "checked_at": "2026-12-03T18:32:21+00:00",
+      "checked_at": "2026-12-03T18:36:17+00:00",
       "status": "ok",
       "draws": [
         {
@@ -381,65 +557,65 @@
           "min_score": 60
         }
       ],
-      "updated_at": "2026-12-03T18:32:21+00:00"
+      "updated_at": "2026-12-03T18:36:17+00:00"
     },
     "saskatchewan": {
-      "source": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/maintaining-your-application/sinp-invitations-to-apply",
-      "checked_at": "2026-12-03T18:32:21+00:00",
-      "status": "error",
+      "source": "https://www.saskatchewan.ca/worker-eoi",
+      "checked_at": "2026-12-03T18:36:17+00:00",
+      "status": "no_table",
       "draws": []
     },
     "manitoba": {
-      "source": "https://immigratemanitoba.com/notices/",
-      "checked_at": "2026-12-03T18:32:21+00:00",
-      "status": "error",
+      "source": "https://immigratemanitoba.com/draws/",
+      "checked_at": "2026-12-03T18:36:17+00:00",
+      "status": "no_table",
       "draws": []
     },
     "quebec": {
       "source": "",
-      "checked_at": "2026-12-03T18:32:23+00:00",
+      "checked_at": "2026-12-03T18:36:18+00:00",
       "status": "no_source",
       "draws": []
     },
     "nova-scotia": {
       "source": "",
-      "checked_at": "2026-12-03T18:32:23+00:00",
+      "checked_at": "2026-12-03T18:36:18+00:00",
       "status": "no_source",
       "draws": []
     },
     "new-brunswick": {
       "source": "",
-      "checked_at": "2026-12-03T18:32:23+00:00",
+      "checked_at": "2026-12-03T18:36:18+00:00",
       "status": "no_source",
       "draws": []
     },
     "prince-edward-island": {
       "source": "",
-      "checked_at": "2026-12-03T18:32:23+00:00",
+      "checked_at": "2026-12-03T18:36:18+00:00",
       "status": "no_source",
       "draws": []
     },
     "newfoundland-and-labrador": {
       "source": "",
-      "checked_at": "2026-12-03T18:32:23+00:00",
+      "checked_at": "2026-12-03T18:36:18+00:00",
       "status": "no_source",
       "draws": []
     },
     "yukon": {
       "source": "",
-      "checked_at": "2026-12-03T18:32:23+00:00",
+      "checked_at": "2026-12-03T18:36:18+00:00",
       "status": "no_source",
       "draws": []
     },
     "northwest-territories": {
       "source": "",
-      "checked_at": "2026-12-03T18:32:23+00:00",
+      "checked_at": "2026-12-03T18:36:18+00:00",
       "status": "no_source",
       "draws": []
     },
     "nunavut": {
       "source": "",
-      "checked_at": "2026-12-03T18:32:23+00:00",
+      "checked_at": "2026-12-03T18:36:18+00:00",
       "status": "no_source",
       "draws": []
     }
