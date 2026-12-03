@@ -92,7 +92,7 @@ export function CaseForm({ locale, userId }: { locale: Locale; userId: string })
       <p className="text-xs text-muted">{p.retentionNote}</p>
       {error && <p className="text-sm text-warn">{error}</p>}
       {done && <p className="text-sm text-accent">{p.submitted}</p>}
-      <button disabled={busy} className="rounded-lg bg-accent px-4 py-2 font-medium text-white disabled:opacity-60">
+      <button disabled={busy} className="rounded-lg bg-accent px-4 py-2 font-medium text-background disabled:opacity-60">
         {busy ? p.submitting : p.submit}
       </button>
     </form>

@@ -70,7 +70,7 @@ export function ProfileForm({ locale, profile }: { locale: Locale; profile: Prof
       {profile?.status === "approved" && <p className="text-xs text-muted">{p.identityChangeNote}</p>}
       {state.error && <p className="text-sm text-warn">{state.error}</p>}
       {state.ok && <p className="text-sm text-accent">{p.saved}</p>}
-      <button disabled={pending} className="rounded-lg bg-accent px-4 py-2 font-medium text-white disabled:opacity-60">
+      <button disabled={pending} className="rounded-lg bg-accent px-4 py-2 font-medium text-background disabled:opacity-60">
         {p.save}
       </button>
     </form>
