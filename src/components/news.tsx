@@ -238,6 +238,11 @@ export function TopicStrip({ l, active }: { l: Locale; active?: string }) {
             </Link>
           </li>
         ))}
+        <li>
+          <Link href={`/${l}/provinces/`} className="inline-block border-b-[3px] border-transparent py-2.5 hover:text-accent">
+            {l === "fa" ? "استان‌ها" : "Provinces"}
+          </Link>
+        </li>
       </ul>
     </nav>
   );

@@ -239,7 +239,15 @@ function StoryPage({ l, s }: { l: Locale; s: Story }) {
           </div>
           {s.provinces.length > 0 && (
             <p className="text-sm text-muted">
-              {L.provinces}: {s.provinces.map((p) => PROVINCE_NAMES[p]?.[l] ?? p).join(l === "fa" ? "، " : ", ")}
+              {L.provinces}:{" "}
+              {s.provinces.map((p, i) => (
+                <span key={p}>
+                  {i > 0 && (l === "fa" ? "، " : ", ")}
+                  <Link href={`/${l}/provinces/${p}/`} className="text-accent underline">
+                    {PROVINCE_NAMES[p]?.[l] ?? p}
+                  </Link>
+                </span>
+              ))}
             </p>
           )}
         </div>

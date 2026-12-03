@@ -30,6 +30,11 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         continue-on-error: true
+      - name: Provincial draws and monthly summaries
+        run: python scripts/ingest/ingest_provinces.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        continue-on-error: true
       - name: Photo library
         run: python scripts/ingest/fetch_photos.py
         env:

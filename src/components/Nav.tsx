@@ -13,6 +13,7 @@ export function Nav({ locale }: { locale: Locale }) {
     ["professionals/", pro(locale).nav],
     ["screening/", d.nav.screening],
     ["news/", d.nav.news],
+    ["provinces/", d.nav.provinces],
     ["about/", d.nav.about],
   ] as const;
   const other = locale === "fa" ? "en" : "fa";

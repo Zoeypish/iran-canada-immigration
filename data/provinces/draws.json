@@ -1,0 +1,83 @@
+{
+  "built_at": "2026-12-03T16:46:18+00:00",
+  "provinces": {
+    "ontario": {
+      "source": "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp-invitations-apply",
+      "checked_at": "2026-12-03T16:46:17+00:00",
+      "status": "error",
+      "draws": []
+    },
+    "british-columbia": {
+      "source": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-pnp/invitations-to-apply",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "error",
+      "draws": []
+    },
+    "alberta": {
+      "source": "https://www.alberta.ca/aaip-processing-information",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "error",
+      "draws": []
+    },
+    "saskatchewan": {
+      "source": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/maintaining-your-application/sinp-invitations-to-apply",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "error",
+      "draws": []
+    },
+    "manitoba": {
+      "source": "https://immigratemanitoba.com/notices/",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "error",
+      "draws": []
+    },
+    "quebec": {
+      "source": "",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "no_source",
+      "draws": []
+    },
+    "nova-scotia": {
+      "source": "",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "no_source",
+      "draws": []
+    },
+    "new-brunswick": {
+      "source": "",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "no_source",
+      "draws": []
+    },
+    "prince-edward-island": {
+      "source": "",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "no_source",
+      "draws": []
+    },
+    "newfoundland-and-labrador": {
+      "source": "",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "no_source",
+      "draws": []
+    },
+    "yukon": {
+      "source": "",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "no_source",
+      "draws": []
+    },
+    "northwest-territories": {
+      "source": "",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "no_source",
+      "draws": []
+    },
+    "nunavut": {
+      "source": "",
+      "checked_at": "2026-12-03T16:46:18+00:00",
+      "status": "no_source",
+      "draws": []
+    }
+  }
+}

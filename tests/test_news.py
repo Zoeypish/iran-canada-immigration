@@ -66,3 +66,29 @@ def test_quality_check():
     assert "title_fa has no Persian text" in check({**good, "title_fa": "Express Entry changes"})
     assert "points_fa does not match points_en" in check({**good, "points_fa": ["الف"]})
     assert normalise_fa("كانادا يك") == "کانادا یک"
+
+
+# ---- Provincial draws ----------------------------------------------------------
+
+from ingest_provinces import draws_from_html, parse_date  # noqa: E402
+
+
+def test_draw_tables_are_read():
+    html = """
+    <table><tr><th>Menu</th></tr><tr><td>Home</td></tr></table>
+    <table>
+      <tr><th>Date</th><th>Stream</th><th>Number of invitations</th><th>Minimum score</th></tr>
+      <tr><td>November 25, 2026</td><td>Tech</td><td>1,200</td><td>480</td></tr>
+      <tr><td>2026-11-02</td><td>Health<br>care</td><td>85</td><td>115 points</td></tr>
+      <tr><td>not a date</td><td>x</td><td>1</td><td>1</td></tr>
+    </table>"""
+    assert draws_from_html(html) == [
+        {"date": "2026-11-25", "stream": "Tech", "invited": 1200, "min_score": 480},
+        {"date": "2026-11-02", "stream": "Health care", "invited": 85, "min_score": 115},
+    ]
+
+
+def test_dates():
+    assert parse_date("Nov. 3, 2026") == "2026-11-03"
+    assert parse_date("3 November 2026") == "2026-11-03"
+    assert parse_date("2026-02-30") is None
