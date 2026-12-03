@@ -21,7 +21,7 @@ export default async function About({ params }: { params: Promise<{ locale: Loca
           <li>اخبار: اطلاعیه‌های رسمی دولت کانادا، با خلاصه فارسی بازبینی‌شده.</li>
         </ul>
         <h2>چه چیزهایی نشان نمی‌دهیم؟</h2>
-        <p>نرخ قبولی برای مشاوران یا وکلا منتشر نمی‌شود و ما آن را حدس نمی‌زنیم. ما اطلاعات پرونده شخصی کاربران را جمع‌آوری نمی‌کنیم.</p>
+        <p>دولت کانادا نرخ قبولی مشاوران یا وکلا را منتشر نمی‌کند و ما آن را حدس نمی‌زنیم. ارقام صفحه «مشاوران عضو» را خود مشاوران ثبت می‌کنند و هر پرونده پس از بررسی نامه تصمیم (با اطلاعات شخصی پوشانده‌شده) شمرده می‌شود. فایل‌ها پس از بررسی حذف می‌شوند و فقط نوع برنامه، تصمیم و ماه نگه داشته می‌شود.</p>
         <h2>مشاوره</h2>
         <p>این سایت مشاوره حقوقی یا مهاجرتی نمی‌دهد.</p>
       </div>
@@ -37,7 +37,7 @@ export default async function About({ params }: { params: Promise<{ locale: Loca
         <li>News: official Government of Canada announcements, with reviewed Persian summaries.</li>
       </ul>
       <h2>What we do not show</h2>
-      <p>Approval rates for individual consultants or lawyers are not published, and we do not estimate them. We do not collect anyone&apos;s personal case data.</p>
+      <p>The Government of Canada does not publish approval rates for individual consultants or lawyers, and we do not estimate them. Figures on the Member professionals page are submitted by the professionals themselves, and a case counts only after its decision letter (with personal details blacked out) has been reviewed. Files are deleted after review; only the program, decision and month are kept.</p>
       <h2>Advice</h2>
       <p>This site does not give legal or immigration advice.</p>
     </div>

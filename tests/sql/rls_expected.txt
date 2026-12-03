@@ -1,0 +1,20 @@
+T1 pro status after insert (expect pending)|pending
+T2 after self-approve attempt (expect pending)|pending
+line 11: ERROR:  new row violates row-level security policy for table "cases"
+T3 cases visible to pending pro (expect 0)|0
+T4 evil sees profiles (expect 0)|0
+T5 admin approved|approved|t|sara-test-222222
+line 23: ERROR:  new row violates row-level security policy for table "cases"
+T6 pro cases (expect 2 pending, null code)|pending|
+T6 pro cases (expect 2 pending, null code)|pending|
+line 30: ERROR:  new row violates row-level security policy for table "objects"
+T7 anon public pros (expect 1, 0 cases)|Sara Test|0
+T7b anon cannot read profiles|0
+T8 admin view|express_entry|rejected||t
+T8 admin view|study_permit|verified|t|t
+T8b admin sees evil-folder object? (expect 1 own pro obj)|1
+T9 anon stats|Sara Test|1|1|0
+T9b anon programs|study_permit|1|0
+T9c anon code lookup|study_permit|approved
+T10 after identity change (expect pending)|pending
+T10b anon pros (expect 0)|0

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { t, type Locale } from "@/lib/i18n";
+import { pro } from "@/lib/i18n-pro";
 
 export function Nav({ locale }: { locale: Locale }) {
   const pathname = usePathname() || `/${locale}/`;
@@ -9,6 +10,7 @@ export function Nav({ locale }: { locale: Locale }) {
   const items = [
     ["", d.nav.dashboard],
     ["directory/", d.nav.directory],
+    ["professionals/", pro(locale).nav],
     ["screening/", d.nav.screening],
     ["news/", d.nav.news],
     ["about/", d.nav.about],
@@ -26,7 +28,10 @@ export function Nav({ locale }: { locale: Locale }) {
           </Link>
         );
       })}
-      <Link href={switched} className="ms-auto rounded-md border border-border px-3 py-1 text-foreground hover:bg-accent-soft" lang={other}>
+      <Link href={`/${locale}/pro/login/`} className="ms-auto text-muted hover:text-foreground">
+        {locale === "fa" ? "ورود مشاوران" : "Professional sign-in"}
+      </Link>
+      <Link href={switched} className="rounded-md border border-border px-3 py-1 text-foreground hover:bg-accent-soft" lang={other}>
         {d.switchLang}
       </Link>
     </nav>
