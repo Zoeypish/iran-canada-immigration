@@ -200,6 +200,18 @@ where c.status = 'verified' and c.verification_code is not null;
 grant select on public.public_professionals, public.public_professional_programs,
   public.public_verified_cases to anon, authenticated;
 
+-- ---------------------------------------------------------------- table privileges
+-- Newer Supabase projects do not grant table access to the API roles automatically.
+-- These grants only open the door; the row-level security policies above still decide
+-- which rows each person can see or change. The public (anon) gets no table access at
+-- all, only the views above. The admins table is reached only through is_admin().
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.cases to authenticated;
+revoke all on public.admins from anon, authenticated;
+revoke all on public.profiles, public.cases from anon;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- ---------------------------------------------------------------- evidence storage
 -- Private bucket, 10 MB per file, PDF or images only. Files live under <user id>/.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
