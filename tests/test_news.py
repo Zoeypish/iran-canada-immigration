@@ -1,4 +1,5 @@
 """Tests for news tagging and the brief quality check (no network)."""
+import json
 import sys
 from pathlib import Path
 
@@ -109,3 +110,44 @@ def test_news_feed_down_keeps_existing(monkeypatch):
     monkeypatch.setattr(ingest_news.sys, "argv", ["ingest_news.py"])
     assert ingest_news.main() == 0
     assert len(calls) == 3
+
+
+def test_photos_stop_at_rate_limit_and_resume(monkeypatch, tmp_path):
+    import fetch_photos as fp
+
+    class Resp:
+        def __init__(self, status=200, body=None, left=40):
+            self.status_code, self._body = status, body or {}
+            self.headers = {"X-Ratelimit-Remaining": str(left), "X-Ratelimit-Limit": "50"}
+
+        def json(self):
+            return self._body
+
+        def raise_for_status(self):
+            pass
+
+    n = {"calls": 0}
+
+    def photo(i):
+        return {"id": f"p{i}", "urls": {"raw": "r"}, "user": {"name": "a", "links": {"html": "h"}}, "links": {"html": "h", "download_location": "d"}}
+
+    def fake_get(self, url, params=None, timeout=30):
+        n["calls"] += 1
+        if n["calls"] > 20:
+            return Resp(status=403)
+        if "search" in url:
+            return Resp(body={"results": [photo(n["calls"] * 100 + i) for i in range(10)]})
+        return Resp()
+
+    monkeypatch.setattr(fp, "OUT", tmp_path / "photos.json")
+    monkeypatch.setattr(fp.requests.Session, "get", fake_get)
+    monkeypatch.setenv("UNSPLASH_ACCESS_KEY", "k")
+    monkeypatch.setattr(fp.sys, "argv", ["fetch_photos.py"])
+    assert fp.main() == 0
+    lib = json.loads((tmp_path / "photos.json").read_text())
+    first = set(lib["groups"])
+    assert 0 < len(first) < len(fp.QUERIES)
+    n["calls"] = 0
+    assert fp.main() == 0
+    lib = json.loads((tmp_path / "photos.json").read_text())
+    assert first < set(lib["groups"])
