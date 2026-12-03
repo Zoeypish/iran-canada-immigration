@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { MonthlyLines, StackedYears, type Row } from "@/components/Charts";
 import { Card, Notice, PageTitle, SourceLine, Stat } from "@/components/ui";
 import { lastN, loadCsv, loadOps, type OpsDataset } from "@/lib/data";
@@ -72,6 +74,12 @@ function OpsCard({ title, series, l, rate }: { title: string; series: Series[]; 
       <SourceLine locale={l} url={first.source_url} page={first.dataset_page} fetchedAt={first.fetched_at} note={d.roundingNote} />
     </Card>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const d = t(locale);
+  return { ...pageMeta({ locale, rest: "", title: d.dashboard.title, description: d.dashboard.intro }), title: { absolute: `${d.dashboard.title} · ${d.siteShort}` } };
 }
 
 export default async function Dashboard({ params }: { params: Promise<{ locale: Locale }> }) {

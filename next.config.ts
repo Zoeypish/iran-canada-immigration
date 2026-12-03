@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   async redirects() {
-    return [{ source: "/", destination: "/fa/", permanent: false }];
+    return [{ source: "/", destination: "/fa/", permanent: true }];
   },
 };
 

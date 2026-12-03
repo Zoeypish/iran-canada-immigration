@@ -1,3 +1,4 @@
+import { privatePage } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/pro/AuthForm";
 import { Notice } from "@/components/ui";
@@ -6,6 +7,7 @@ import { pro } from "@/lib/i18n-pro";
 import { supabaseServer } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+export const metadata = privatePage;
 
 export default async function Login({
   params,

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { DirectoryList } from "@/components/DirectoryList";
 import { Notice, PageTitle } from "@/components/ui";
@@ -7,7 +8,7 @@ import { REGISTERS } from "@/lib/registers";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: t(locale).nav.directory };
+  return pageMeta({ locale, rest: "directory/", title: t(locale).nav.directory });
 }
 
 export default async function Directory({ params }: { params: Promise<{ locale: Locale }> }) {

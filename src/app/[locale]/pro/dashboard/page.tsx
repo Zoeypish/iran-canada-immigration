@@ -1,3 +1,4 @@
+import { privatePage } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import { CaseForm } from "@/components/pro/CaseForm";
 import { ProfileForm, type ProfileRow } from "@/components/pro/ProfileForm";
@@ -8,6 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { signOut, withdrawCase } from "../actions";
 
 export const dynamic = "force-dynamic";
+export const metadata = privatePage;
 
 type CaseRow = {
   id: string;

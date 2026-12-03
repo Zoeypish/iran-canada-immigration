@@ -1,3 +1,4 @@
+import { privatePage } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import { Notice, PageTitle } from "@/components/ui";
 import { formatDate, formatMonth, type Locale } from "@/lib/i18n";
@@ -7,6 +8,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { reviewCase, reviewProfile } from "./actions";
 
 export const dynamic = "force-dynamic";
+export const metadata = privatePage;
 
 type Profile = {
   id: string;
