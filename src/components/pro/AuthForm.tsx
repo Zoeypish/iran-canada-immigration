@@ -7,14 +7,14 @@ import { supabaseBrowser } from "@/lib/supabase/browser";
 
 const input = "w-full rounded-lg border border-border bg-surface px-3 py-2";
 
-export function AuthForm({ locale, initialError }: { locale: Locale; initialError?: string }) {
+export function AuthForm({ locale, initialError, initialMessage }: { locale: Locale; initialError?: string; initialMessage?: string }) {
   const p = pro(locale);
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(initialMessage ?? null);
   const [error, setError] = useState<string | null>(initialError ?? null);
 
   async function submit(e: React.FormEvent) {
