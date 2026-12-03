@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -64,11 +65,34 @@ def merge(existing: list[dict], incoming: list[dict]) -> list[dict]:
     return enrich(items)
 
 
+RETRY_WAITS = (30, 90)
+
+
+def fetch_feed() -> bytes | None:
+    for attempt, wait in enumerate((*RETRY_WAITS, None), 1):
+        try:
+            return fetch(FEED, timeout=60)
+        except Exception as exc:  # noqa: BLE001  (timeouts and 5xx from api.io.canada.ca are common)
+            print(f"news: attempt {attempt} failed: {exc}")
+            if wait is None:
+                return None
+            time.sleep(wait)
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-file", type=Path)
     args = ap.parse_args()
-    raw = args.from_file.read_bytes() if args.from_file else fetch(FEED)
+    if args.from_file:
+        raw = args.from_file.read_bytes()
+    else:
+        raw = fetch_feed()
+        if raw is None:
+            # The feed is down or slow. Keep what we have so the photo and
+            # province steps still run; the next daily run picks up the news.
+            print(f"::warning::IRCC news feed unreachable after {len(RETRY_WAITS) + 1} tries; keeping existing stories")
+            return 0
     incoming = parse_atom(raw)
     existing = json.loads(OUT.read_text(encoding="utf-8"))["items"] if OUT.exists() else []
     items = merge(existing, incoming)

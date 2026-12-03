@@ -92,3 +92,20 @@ def test_dates():
     assert parse_date("Nov. 3, 2026") == "2026-11-03"
     assert parse_date("3 November 2026") == "2026-11-03"
     assert parse_date("2026-02-30") is None
+
+
+def test_news_feed_down_keeps_existing(monkeypatch):
+    import ingest_news
+
+    calls = []
+
+    def boom(url, timeout=120):
+        calls.append(url)
+        raise TimeoutError("read timed out")
+
+    monkeypatch.setattr(ingest_news, "fetch", boom)
+    monkeypatch.setattr(ingest_news.time, "sleep", lambda s: None)
+    monkeypatch.setattr(ingest_news, "write_json", lambda *a, **k: (_ for _ in ()).throw(AssertionError("should not write")))
+    monkeypatch.setattr(ingest_news.sys, "argv", ["ingest_news.py"])
+    assert ingest_news.main() == 0
+    assert len(calls) == 3
