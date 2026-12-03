@@ -20,6 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run test:engine
+      - run: npm run lint
       - run: npm run build
 
   database-rules:

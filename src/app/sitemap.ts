@@ -3,6 +3,7 @@ import { locales } from "@/lib/i18n";
 import { hasPersian, photoFor, photoUrl, stories, TOPIC_KEYS } from "@/lib/news";
 import { programs } from "@/lib/provinces";
 import { abs } from "@/lib/seo";
+import { personas, PROGRAM_PAGES } from "@/lib/eligibility/data";
 
 // Every public page in both languages, each listing its twin (hreflang) so search
 // engines pair the Persian and English versions.
@@ -20,6 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...STATIC_PAGES.flatMap((rest) => entry(rest, rest === "news/" ? { lastModified: newest, changeFrequency: "daily", priority: 0.9 } : { changeFrequency: "weekly" })),
     ...TOPIC_KEYS.flatMap((k) => entry(`news/${k}/`, { lastModified: all.find((s) => s.topic === k)?.published, changeFrequency: "daily", priority: 0.8 })),
+    ...["eligibility/", "eligibility/crs/", "eligibility/fsw-67-points/", "eligibility/examples/"].flatMap((rest) => entry(rest, { changeFrequency: "weekly", priority: rest === "eligibility/" ? 0.9 : 0.8 })),
+    ...PROGRAM_PAGES.flatMap((k) => entry(`eligibility/programs/${k}/`, { changeFrequency: "weekly", priority: 0.7 })),
+    ...personas.flatMap((p) => entry(`eligibility/examples/${p.slug}/`, { changeFrequency: "monthly", priority: 0.6 })),
     ...programs().flatMap((p) => entry(`provinces/${p.key}/`, { changeFrequency: "weekly", priority: 0.8 })),
     ...all.flatMap((s) => {
       const photo = photoFor(s);

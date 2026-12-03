@@ -1,0 +1,38 @@
+{
+  "note": "Score of the last person invited in the most recent draw of each kind. 'rules' says whether the draw used the CRS in force since 3 Nov 2026 ('new') or the earlier grid ('old'); old-rule cutoffs are shown as a rough guide only. Update by hand or from the refresh job.",
+  "checked_at": "2026-12-03",
+  "express_entry": {
+    "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html",
+    "draws": {
+      "pnp": { "date": "2026-11-23", "round": 454, "invited": 1999, "cutoff": 673, "rules": "new" },
+      "french": { "date": "2026-11-25", "round": 455, "invited": 6000, "cutoff": 401, "rules": "new" },
+      "stem": { "date": "2026-11-26", "round": 456, "invited": 600, "cutoff": 547, "rules": "new" },
+      "cec": { "date": "2026-10-15", "round": 449, "invited": 2500, "cutoff": 519, "rules": "old" },
+      "health": { "date": "2026-09-04", "round": 441, "invited": 3500, "cutoff": 475, "rules": "old" },
+      "trades": { "date": "2026-10-01", "round": 447, "invited": 3500, "cutoff": 476, "rules": "old" },
+      "transport": { "date": "2026-10-28", "round": 453, "invited": 150, "cutoff": 477, "rules": "old" },
+      "physicians": { "date": "2026-09-03", "round": 440, "invited": 229, "cutoff": 198, "rules": "old" },
+      "managers": { "date": "2026-09-16", "round": 444, "invited": 250, "cutoff": 389, "rules": "old" }
+    }
+  },
+  "bc": {
+    "source": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply",
+    "draws": {
+      "innovate_points": { "date": "2026-11-26", "invited": 419, "cutoff": 128 },
+      "innovate_wage": { "date": "2026-11-26", "invited": 365, "hourly": 48, "annual": 98000 },
+      "health": { "date": "2026-11-13", "invited": 103, "cutoff": 72 },
+      "childcare": { "date": "2026-11-13", "invited": 153, "cutoff": 95 },
+      "build": { "date": "2026-11-13", "invited": 128, "cutoff": 94 }
+    }
+  },
+  "alberta": {
+    "source": "https://www.alberta.ca/aaip-processing-information",
+    "draws": {
+      "opportunity": { "date": "2026-11-13", "invited": 241, "cutoff": 55 },
+      "rural": { "date": "2026-11-06", "invited": 113, "cutoff": 51 },
+      "tourism": { "date": "2026-11-09", "invited": 20, "cutoff": 72 },
+      "ee_priority": { "date": "2026-10-20", "invited": 386, "cutoff": 60 },
+      "health_ee": { "date": "2026-10-27", "invited": 19, "cutoff": 60 }
+    }
+  }
+}
