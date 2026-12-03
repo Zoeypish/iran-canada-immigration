@@ -1,6 +1,6 @@
 {
   "source": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom",
-  "fetched_at": "2026-12-03T18:36:15+00:00",
+  "fetched_at": "2026-12-03T19:43:22+00:00",
   "items": [
     {
       "id": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html",
