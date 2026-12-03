@@ -19,12 +19,15 @@ accounts, the database and private file storage.
 
 1. Open **Authentication** > **URL Configuration**.
 2. Set **Site URL** to `https://iran-canada-immigration.vercel.app`.
-3. Under **Redirect URLs** add `https://iran-canada-immigration.vercel.app/auth/confirm`.
-4. Open **Authentication** > **Emails** > **Confirm signup** and replace the link in the template with:
-   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/fa/pro/dashboard/`
+3. Under **Redirect URLs** click **Add URL** and add `https://iran-canada-immigration.vercel.app/**`
+   (with the two stars at the end, so the confirmation link can come back to any page of the site).
 
-The free plan sends only a few emails per hour. Before launch, add your own email sender under
-**Authentication** > **Emails** > **SMTP settings**.
+You do **not** need to change the email templates. The site works with Supabase's default
+"Confirm your email address" email.
+
+The free plan sends only a few emails per hour, from a Supabase address. Before launch, add your
+own email sender under **Authentication** > **Emails** > **SMTP settings** (this also lets you
+edit the email text).
 
 ## 4. Connect the website
 

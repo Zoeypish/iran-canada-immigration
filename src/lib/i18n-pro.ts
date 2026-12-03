@@ -50,6 +50,9 @@ const fa = {
   haveAccount: "حساب دارید؟ وارد شوید",
   noAccount: "حساب ندارید؟ ثبت‌نام کنید",
   checkEmail: "ایمیلی برای تأیید نشانی شما فرستادیم. روی لینک آن کلیک کنید و سپس وارد شوید.",
+  confirmedSignIn: "ایمیل شما تأیید شد. لطفاً وارد شوید.",
+  confirmFailed: "تأیید ایمیل ناموفق بود. دوباره تلاش کنید.",
+  confirmExpired: "لینک تأیید منقضی شده یا قبلاً استفاده شده است. اگر قبلاً تأیید کرده‌اید وارد شوید، وگرنه دوباره ثبت‌نام کنید تا لینک تازه بفرستیم.",
   logout: "خروج",
   // dashboard
   dashTitle: "حساب من",
@@ -154,6 +157,9 @@ const en: Dict = {
   haveAccount: "Have an account? Sign in",
   noAccount: "No account yet? Sign up",
   checkEmail: "We sent you an email to confirm your address. Click the link in it, then sign in.",
+  confirmedSignIn: "Your email is confirmed. Please sign in.",
+  confirmFailed: "Email confirmation failed. Please try again.",
+  confirmExpired: "This confirmation link has expired or was already used. If you already confirmed, sign in; otherwise sign up again to get a new link.",
   logout: "Sign out",
   dashTitle: "My account",
   statusPending:
