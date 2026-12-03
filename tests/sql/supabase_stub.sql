@@ -8,7 +8,8 @@ create table storage.objects (id serial primary key, bucket_id text, name text);
 alter table storage.objects enable row level security;
 create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'),1)-1] $$;
 grant usage on schema public, storage, auth to anon, authenticated;
-alter default privileges in schema public grant all on tables to anon, authenticated;
-alter default privileges in schema public grant all on functions to anon, authenticated;
+-- Like newer Supabase projects: no automatic table or function access for the API roles,
+-- so schema.sql must grant what it needs.
+alter default privileges in schema public revoke execute on functions from public;
 grant all on storage.objects to authenticated; grant usage on sequence storage.objects_id_seq to authenticated;
 grant execute on function auth.uid() to anon, authenticated;

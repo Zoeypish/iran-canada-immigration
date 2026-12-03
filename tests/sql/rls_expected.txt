@@ -9,7 +9,7 @@ T6 pro cases (expect 2 pending, null code)|pending|
 T6 pro cases (expect 2 pending, null code)|pending|
 line 30: ERROR:  new row violates row-level security policy for table "objects"
 T7 anon public pros (expect 1, 0 cases)|Sara Test|0
-T7b anon cannot read profiles|0
+line 34: ERROR:  permission denied for table profiles
 T8 admin view|express_entry|rejected||t
 T8 admin view|study_permit|verified|t|t
 T8b admin sees evil-folder object? (expect 1 own pro obj)|1
