@@ -11,7 +11,7 @@ const fa = {
   siteName: "وضعیت مهاجرت ایرانیان به کانادا",
   siteShort: "ایرانیان و کانادا",
   tagline: "آمار رسمی، نمایندگان مجاز و اخبار مهاجرت کانادا، فقط برای اتباع ایران",
-  nav: { dashboard: "آمار", directory: "مشاوران و وکلا", screening: "بررسی امنیتی", news: "اخبار", about: "درباره" },
+  nav: { dashboard: "آمار", directory: "مشاوران و وکلا", screening: "بررسی امنیتی", news: "اخبار", provinces: "استان‌ها", about: "درباره" },
   switchLang: "English",
   disclaimer:
     "این سایت فقط اطلاع‌رسانی است و مشاوره حقوقی یا مهاجرتی نمی‌دهد. برای پرونده خود با مشاور دارای مجوز (RCIC) یا وکیل مشورت کنید.",
@@ -75,7 +75,7 @@ const en: Dict = {
   siteName: "Iranian Immigration Status in Canada",
   siteShort: "Iranians & Canada",
   tagline: "Official figures, licensed representatives and Canadian immigration news, for Iranian nationals only",
-  nav: { dashboard: "Statistics", directory: "Consultants & lawyers", screening: "Security screening", news: "News", about: "About" },
+  nav: { dashboard: "Statistics", directory: "Consultants & lawyers", screening: "Security screening", news: "News", provinces: "Provinces", about: "About" },
   switchLang: "فارسی",
   disclaimer:
     "This site provides information only, not legal or immigration advice. For your case, consult a licensed consultant (RCIC) or a lawyer.",

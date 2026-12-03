@@ -20,7 +20,9 @@ Official data lives as JSON in `data/` and is pre-rendered. Professional account
 - **Monthly refresh:** `.github/workflows/refresh-data.yml` runs on the 20th of each month (or from the Actions tab with "Run workflow"). It downloads IRCC files, keeps only Iran rows and commits the result.
 - **Parsers:** `scripts/ingest/`. They find columns by name and fail loudly if IRCC changes a layout. Tests: `python -m pytest tests`.
 - **Directory:** add rows to `data/directory/sources/representatives.csv` (column guide at the top of `scripts/ingest/import_directory.py`), then run `python scripts/ingest/import_directory.py`. Only copy facts from the official registers, and get permission from the CICC and law societies before bulk reuse.
-- **Persian news summaries:** in `data/news/ircc.json`, fill `title_fa` and `summary_fa` and set `reviewed: true`. Unreviewed items show in English.
+- **Daily news:** `.github/workflows/news-refresh.yml` pulls IRCC releases, drops off-topic ones and media advisories, tags each story with a topic and provinces (`scripts/ingest/news_enrich.py`), writes an English brief and Persian translation with Claude (`translate_news.py`, needs the `ANTHROPIC_API_KEY` secret) and keeps an Unsplash photo library (`fetch_photos.py`, needs the `UNSPLASH_ACCESS_KEY` secret). Without the secrets the site still works: stories show the official summary and topic panels instead of photos.
+- **Provinces:** overviews live in `data/provinces/programs.json` (edit by hand). `ingest_provinces.py` (daily, same workflow) reads invitation-round tables from each `draws_url` into `data/provinces/draws.json` and, with `ANTHROPIC_API_KEY`, writes a monthly summary per province. If a page moves or changes layout, that province keeps its last numbers and shows a notice; fix the `draws_url` or the parser.
+- **Correcting a Persian story:** in `data/news/ircc.json`, edit `title_fa`, `summary_fa`, `brief_fa` or `points_fa` and set `reviewed: true`. Reviewed text is never overwritten, and the page drops the "machine translation" label.
 
 ## Run locally
 
@@ -34,6 +36,8 @@ python scripts/ingest/ingest_csv.py   # needs internet access to ircc.canada.ca
 ## Deploy
 
 Deployed on Vercel from `main`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel for the professional accounts (see `supabase/SETUP.md`). Without them the rest of the site still works.
+
+Set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) once a custom domain is connected. Canonical links, language links, the sitemaps (`/sitemap.xml`, `/news-sitemap.xml`), RSS feeds (`/fa/news/rss.xml`, `/en/news/rss.xml`) and share previews all use it.
 
 ## Ground rules
 

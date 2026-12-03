@@ -1,3 +1,4 @@
+import { privatePage } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Notice, PageTitle } from "@/components/ui";
 import { formatDate, formatMonth, type Locale } from "@/lib/i18n";
@@ -20,7 +21,7 @@ type Row = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: pro(locale).verifyTitle };
+  return { title: pro(locale).verifyTitle, ...privatePage };
 }
 
 export default async function Verify({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<{ code?: string }> }) {

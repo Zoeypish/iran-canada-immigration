@@ -1,0 +1,51 @@
+name: Refresh news
+
+# Daily: pull new IRCC releases, tag and filter them, write the English and
+# Persian briefs, and keep the photo library current. Each commit redeploys the site.
+on:
+  schedule:
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: IRCC news
+        run: python scripts/ingest/ingest_news.py
+      - name: Briefs and Persian translation
+        run: python scripts/ingest/translate_news.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        continue-on-error: true
+      - name: Provincial draws and monthly summaries
+        run: python scripts/ingest/ingest_provinces.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        continue-on-error: true
+      - name: Photo library
+        run: python scripts/ingest/fetch_photos.py
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        continue-on-error: true
+      - name: Commit changes
+        run: |
+          git config user.name "data-refresh-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Refresh news $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

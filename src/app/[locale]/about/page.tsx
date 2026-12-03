@@ -1,10 +1,11 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/ui";
 import { t, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: t(locale).about.title };
+  return pageMeta({ locale, rest: "about/", title: t(locale).about.title });
 }
 
 export default async function About({ params }: { params: Promise<{ locale: Locale }> }) {

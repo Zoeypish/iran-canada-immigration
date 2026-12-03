@@ -2,8 +2,9 @@
 news API and merge them into data/news/ircc.json.
 
 Existing entries keep their editor-written Persian title and summary
-(title_fa, summary_fa, reviewed). New entries arrive with reviewed=false and are
-shown in English until an editor fills in the Persian fields.
+(title_fa, summary_fa, reviewed) and their address (slug). Every entry is then
+tagged by news_enrich.py (relevant, topic, provinces, slug); translate_news.py
+adds the Persian text and the site's own brief.
 """
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from common import DATA, fetch, now_iso, write_json
+from news_enrich import enrich
 
 FEED = (
     "https://api.io.canada.ca/io-server/gc/news/en/v2"
@@ -49,14 +51,17 @@ def merge(existing: list[dict], incoming: list[dict]) -> list[dict]:
     by_id = {i["id"]: i for i in existing}
     for item in incoming:
         old = by_id.get(item["id"], {})
+        # Keep everything we added to an item (slug, Persian text, briefs); refresh only the feed fields.
         by_id[item["id"]] = {
+            **old,
             **item,
             "title_fa": old.get("title_fa", ""),
             "summary_fa": old.get("summary_fa", ""),
             "tags": old.get("tags", []),
             "reviewed": old.get("reviewed", False),
         }
-    return sorted(by_id.values(), key=lambda i: i["published"], reverse=True)[:200]
+    items = sorted(by_id.values(), key=lambda i: i["published"], reverse=True)[:200]
+    return enrich(items)
 
 
 def main() -> int:

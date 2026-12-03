@@ -1,7 +1,7 @@
 name: Refresh data
 
-# Pulls IRCC open data and news, keeps only Iran rows, and commits the JSON in data/.
-# IRCC publishes its monthly files mid-month, so this runs on the 20th and on demand.
+# Pulls IRCC open data, keeps only Iran rows, and commits the JSON in data/.
+# News refreshes daily in news-refresh.yml. IRCC publishes its monthly files mid-month, so this runs on the 20th and on demand.
 on:
   schedule:
     - cron: "0 12 20 * *"
@@ -9,6 +9,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -24,9 +28,6 @@ jobs:
         continue-on-error: true
       - name: IRCC operational processing workbooks
         run: python scripts/ingest/ingest_xlsx.py
-        continue-on-error: true
-      - name: IRCC news
-        run: python scripts/ingest/ingest_news.py
         continue-on-error: true
       - name: Directory
         run: python scripts/ingest/import_directory.py

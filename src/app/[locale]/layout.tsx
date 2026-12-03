@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { dir, isLocale, locales, t, type Locale } from "@/lib/i18n";
 import { Nav } from "@/components/Nav";
+import { JsonLd, organizationJsonLd, SITE_URL } from "@/lib/seo";
 
 const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-vazirmatn", display: "swap" });
 
@@ -15,7 +16,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: { default: t(locale).siteName, template: `%s · ${t(locale).siteShort}` }, description: t(locale).tagline };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t(locale).siteName, template: `%s · ${t(locale).siteShort}` },
+    description: t(locale).tagline,
+    applicationName: t(locale).siteName,
+    alternates: { types: { "application/rss+xml": `${SITE_URL}/${locale}/news/rss.xml` } },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
@@ -26,6 +33,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={l} dir={dir(l)} className={vazirmatn.variable}>
       <body className="min-h-screen antialiased">
+        <JsonLd data={organizationJsonLd(l)} />
         <header className="border-b border-border bg-surface">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4">
             <Link href={`/${l}/`} className="w-full text-lg font-bold text-foreground md:w-auto">

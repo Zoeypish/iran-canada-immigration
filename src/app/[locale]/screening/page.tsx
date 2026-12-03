@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Notice, PageTitle } from "@/components/ui";
 import { t, type Locale } from "@/lib/i18n";
@@ -7,7 +8,7 @@ const LAST_CHECKED = "2026-12-02";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: t(locale).nav.screening };
+  return pageMeta({ locale, rest: "screening/", title: t(locale).nav.screening });
 }
 
 function Fa() {

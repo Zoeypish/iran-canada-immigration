@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Notice, PageTitle } from "@/components/ui";
@@ -29,7 +30,7 @@ type ProgramRow = { professional_id: string; program: Program; approved: number;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: pro(locale).nav };
+  return pageMeta({ locale, rest: "professionals/", title: pro(locale).nav });
 }
 
 export default async function Professionals({ params }: { params: Promise<{ locale: Locale }> }) {
