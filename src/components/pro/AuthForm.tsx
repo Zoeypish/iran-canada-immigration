@@ -64,7 +64,7 @@ export function AuthForm({ locale, initialError, initialMessage }: { locale: Loc
       </label>
       {error && <p className="text-sm text-warn">{error}</p>}
       {message && <p className="rounded-lg bg-accent-soft p-3 text-sm">{message}</p>}
-      <button disabled={busy} className="w-full rounded-lg bg-accent px-4 py-2 font-medium text-white disabled:opacity-60">
+      <button disabled={busy} className="w-full rounded-lg bg-accent px-4 py-2 font-medium text-background disabled:opacity-60">
         {mode === "login" ? p.login : p.signup}
       </button>
       <button type="button" onClick={() => setMode(mode === "login" ? "signup" : "login")} className="text-sm text-accent underline">

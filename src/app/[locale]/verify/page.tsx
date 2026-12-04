@@ -47,7 +47,7 @@ export default async function Verify({ params, searchParams }: { params: Promise
           required
           className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2 font-mono uppercase"
         />
-        <button className="rounded-lg bg-accent px-4 py-2 font-medium text-white">{p.verifyButton}</button>
+        <button className="rounded-lg bg-accent px-4 py-2 font-medium text-background">{p.verifyButton}</button>
       </form>
       {code && !row && <Notice tone="warn">{p.verifyNotFound}</Notice>}
       {row && (
