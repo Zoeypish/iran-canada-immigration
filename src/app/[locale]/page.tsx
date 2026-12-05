@@ -1,185 +1,138 @@
-import { EligibilityCta } from "@/components/eligibility/EligibilityCta";
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
-import { MonthlyLines, StackedYears, type Row } from "@/components/Charts";
-import { Card, Notice, PageTitle, SourceLine, Stat } from "@/components/ui";
-import { lastN, loadCsv, loadOps, type OpsDataset } from "@/lib/data";
-import { formatMonth, formatNumber, t, type Locale } from "@/lib/i18n";
+import Link from "next/link";
+import { Notice } from "@/components/ui";
+import { LatestList, LeadStory, newsLabels, SectionHead, StoryCard, TopicStrip, topicPath } from "@/components/news";
+import { t, type Locale } from "@/lib/i18n";
+import { stories, storiesInTopic, TOPIC_KEYS, TOPICS } from "@/lib/news";
+import { abs, breadcrumbJsonLd, JsonLd, pageMeta } from "@/lib/seo";
+import { storyPath } from "@/components/news";
+import { programs, provinceName } from "@/lib/provinces";
 
-const CATEGORY_FA: [RegExp, string][] = [
-  [/econom/i, "اقتصادی"],
-  [/famil/i, "خانوادگی"],
-  [/refug|protected/i, "پناهندگی"],
-  [/other|humanitarian/i, "سایر و بشردوستانه"],
-];
-
-function categoryLabel(raw: string, l: Locale) {
-  if (l === "en") return raw;
-  return CATEGORY_FA.find(([re]) => re.test(raw))?.[1] ?? raw;
-}
-
-function categoryRows(by: { year: number; category: string; count: number }[], l: Locale) {
-  const totals = new Map<string, number>();
-  by.forEach((r) => totals.set(r.category, (totals.get(r.category) ?? 0) + r.count));
-  const top = [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c]) => c);
-  const otherKey = l === "fa" ? "سایر" : "Other";
-  const years = new Map<number, Row>();
-  by.forEach((r) => {
-    const row = years.get(r.year) ?? { year: r.year };
-    const key = top.includes(r.category) ? categoryLabel(r.category, l) : otherKey;
-    row[key] = Number(row[key] ?? 0) + r.count;
-    years.set(r.year, row);
-  });
-  const keys = [...new Set([...top.map((c) => categoryLabel(c, l)), ...(totals.size > 4 ? [otherKey] : [])])];
-  return { rows: [...years.values()].sort((a, b) => Number(a.year) - Number(b.year)), series: keys.map((k) => ({ key: k, label: k })) };
-}
-
-type Series = { key: string; ds: OpsDataset | null; en: string; fa: string };
-
-/** Join several monthly datasets into one row per month, keeping the last `months`. */
-function joinMonthly(series: Series[], months = 36) {
-  const byMonth = new Map<string, Row>();
-  series.forEach(({ key, ds }) =>
-    ds?.points.forEach((p) => {
-      const row = byMonth.get(p.month) ?? { month: p.month };
-      row[key] = p.count;
-      byMonth.set(p.month, row);
-    }),
-  );
-  return [...byMonth.values()].sort((a, b) => String(a.month).localeCompare(String(b.month))).slice(-months);
-}
-
-function OpsCard({ title, series, l, rate }: { title: string; series: Series[]; l: Locale; rate?: { num: string; den: string } }) {
-  const present = series.filter((s) => s.ds);
-  if (!present.length) return null;
-  const d = t(l);
-  const rows = joinMonthly(present);
-  const first = present[0].ds!;
-  const rateRows = rate
-    ? rows.map((r) => {
-        const n = Number(r[rate.num]), dd = Number(r[rate.den]);
-        return { month: r.month, rate: r[rate.num] != null && r[rate.den] != null && dd > 0 ? Math.min(n / dd, 1) : null };
-      })
-    : null;
-  return (
-    <Card>
-      <h3 className="mb-4 font-semibold">{title}</h3>
-      <MonthlyLines data={rows} series={present.map((s) => ({ key: s.key, label: l === "fa" ? s.fa : s.en }))} locale={l} />
-      {rateRows && (
-        <>
-          <h4 className="mb-2 mt-6 text-sm font-semibold">{d.dashboard.approvalRate}</h4>
-          <MonthlyLines data={rateRows} series={[{ key: "rate", label: d.dashboard.approvalRate }]} locale={l} percent />
-          <p className="text-xs leading-6 text-muted">{d.dashboard.approvalNote}</p>
-        </>
-      )}
-      <SourceLine locale={l} url={first.source_url} page={first.dataset_page} fetchedAt={first.fetched_at} note={d.roundingNote} />
-    </Card>
-  );
-}
+const COPY = {
+  fa: {
+    title: "اخبار مهاجرت کانادا",
+    h1: "اخبار مهاجرت کانادا به فارسی",
+    description: "تازه‌ترین اخبار رسمی مهاجرت کانادا به فارسی: اکسپرس انتری، ویزای تحصیلی، پناهندگی، شهروندی و هشدار مشاوران، با پیوند به متن رسمی دولت کانادا.",
+  },
+  en: {
+    title: "Canada immigration news",
+    h1: "Canada immigration news",
+    description: "The latest official Canadian immigration news: Express Entry, study permits, asylum, citizenship and consultant alerts, each linked to the Government of Canada release.",
+  },
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const d = t(locale);
-  return { ...pageMeta({ locale, rest: "", title: d.dashboard.title, description: d.dashboard.intro }), title: { absolute: `${d.dashboard.title} · ${d.siteShort}` } };
+  const { locale: l } = await params;
+  return { ...pageMeta({ locale: l, rest: "", title: COPY[l].title, description: COPY[l].description }), title: { absolute: `${COPY[l].title} · ${t(l).siteShort}` } };
 }
 
-export default async function Dashboard({ params }: { params: Promise<{ locale: Locale }> }) {
+const MORE = {
+  fa: {
+    provinces: "استان‌ها",
+    provincesIntro: "برنامه‌های نامزدی استانی (PNP)، آخرین دعوت‌ها و اخبار هر استان و قلمرو.",
+    allProvinces: "همه استان‌ها",
+    screening: "بررسی امنیتی",
+    screeningIntro: "چرا پرونده‌های ایرانیان ممکن است طولانی‌تر شود، و وضعیت فعلی اقدامات ویژه دولت کانادا برای اتباع ایران.",
+    readScreening: "درباره بررسی امنیتی بخوانید",
+  },
+  en: {
+    provinces: "Provinces",
+    provincesIntro: "Provincial Nominee Programs (PNP), the latest invitation rounds and news for each province and territory.",
+    allProvinces: "All provinces",
+    screening: "Security screening",
+    screeningIntro: "Why files from Iranian nationals can take longer, and where Canada's special measures for Iranian nationals stand now.",
+    readScreening: "Read about security screening",
+  },
+};
+
+export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale: l } = await params;
-  const d = t(l);
-  const prCat = loadCsv("pr_by_category");
-  const prTotal = loadCsv("pr_total");
-  const study = loadCsv("study_permits");
-  const ops = {
-    prIntake: loadOps("pr_intake"),
-    prIssued: loadOps("pr_issued"),
-    spFinalized: loadOps("sp_finalized"),
-    trIntake: loadOps("tr_intake"),
-    trFinalized: loadOps("tr_finalized"),
-    trApproved: loadOps("tr_approved"),
-    visitor: loadOps("visitor_visas"),
-  };
-  const hasOps = Object.values(ops).some(Boolean);
-  const pr = prTotal?.monthly.length ? prTotal : prCat;
-  const hasAny = Boolean(pr || study || hasOps);
-  const latest = pr?.monthly.at(-1)?.month;
+  const L = newsLabels[l];
+  const all = stories();
+  const [lead, ...rest] = all;
+  const secondary = rest.slice(0, 2);
+  const latest = rest.slice(2, 7);
+  const rows = TOPIC_KEYS.map((key) => ({ key, items: storiesInTopic(key).slice(0, 4) })).filter((r) => r.items.length);
 
   return (
-    <div className="space-y-6">
-      <PageTitle title={d.dashboard.title} intro={d.dashboard.intro} />
-      <EligibilityCta l={l} />
-      {!hasAny && <Notice>{d.noData}</Notice>}
-
-      {hasAny && (
-        <div className="grid gap-4 sm:grid-cols-3">
-          {pr && <Stat label={d.dashboard.prLast12} value={formatNumber(lastN(pr.monthly, 12), l)} hint={d.dashboard.people} />}
-          {study && <Stat label={d.dashboard.studyLast12} value={formatNumber(lastN(study.monthly, 12), l)} hint={d.dashboard.people} />}
-          {latest && <Stat label={d.dashboard.latestMonth} value={formatMonth(latest, l)} />}
-        </div>
+    <div>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: t(l).siteShort, path: `/${l}/` }]),
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: COPY[l].title,
+            description: COPY[l].description,
+            inLanguage: l,
+            url: abs(`/${l}/`),
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: all.slice(0, 20).map((s, i) => ({ "@type": "ListItem", position: i + 1, url: abs(storyPath(l, s)) })),
+            },
+          },
+        ]}
+      />
+      <TopicStrip l={l} />
+      <h1 className="sr-only">{COPY[l].h1}</h1>
+      {!lead && <Notice>{L.empty}</Notice>}
+      {lead && (
+        <section className="grid gap-6 md:grid-cols-4" aria-label={L.latest}>
+          <div className="md:col-span-2 md:row-span-2">
+            <LeadStory story={lead} l={l} />
+          </div>
+          {secondary.map((s) => (
+            <StoryCard key={s.slug} story={s} l={l} headingLevel={2} />
+          ))}
+          <div className="md:col-span-2">
+            <LatestList items={latest} l={l} />
+          </div>
+        </section>
       )}
-
-      {pr && (
-        <Card>
-          <h2 className="mb-4 font-semibold">{d.dashboard.prMonthly}</h2>
-          <MonthlyLines data={pr.monthly as unknown as Row[]} series={[{ key: "count", label: d.dashboard.people }]} locale={l} />
-          <SourceLine locale={l} url={pr.source_url} page={pr.dataset_page} fetchedAt={pr.fetched_at} note={d.roundingNote} />
-        </Card>
-      )}
-
-      {prCat?.by_category && (
-        <Card>
-          <h2 className="mb-4 font-semibold">{d.dashboard.prByCategory}</h2>
-          {(() => {
-            const { rows, series } = categoryRows(prCat.by_category!, l);
-            return <StackedYears data={rows} series={series} locale={l} />;
-          })()}
-          {latest && !latest.endsWith("-12") && (
-            <p className="mt-2 text-xs text-muted">
-              {l === "fa" ? `سال آخر ناقص است و تا ${formatMonth(latest, l)} را شامل می‌شود.` : `The latest year is partial, up to ${formatMonth(latest, l)}.`}
-            </p>
-          )}
-          <SourceLine locale={l} url={prCat.source_url} page={prCat.dataset_page} fetchedAt={prCat.fetched_at} note={d.roundingNote} />
-        </Card>
-      )}
-
-      {study && (
-        <Card>
-          <h2 className="mb-4 font-semibold">{d.dashboard.studyMonthly}</h2>
-          <MonthlyLines data={study.monthly as unknown as Row[]} series={[{ key: "count", label: d.dashboard.people }]} locale={l} />
-          <SourceLine locale={l} url={study.source_url} page={study.dataset_page} fetchedAt={study.fetched_at} note={d.roundingNote} />
-        </Card>
-      )}
-
-      {hasOps && <h2 className="pt-4 text-xl font-bold">{d.dashboard.processing}</h2>}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <OpsCard
-          l={l}
-          title={l === "fa" ? "اقامت موقت: دریافت، رسیدگی و تأیید (درخواست جدید و تمدید)" : "Temporary residence: received, processed and approved (new and extensions)"}
-          series={[
-            { key: "received", ds: ops.trIntake, en: "Received", fa: "دریافت‌شده" },
-            { key: "processed", ds: ops.trFinalized, en: "Processed", fa: "رسیدگی‌شده" },
-            { key: "approved", ds: ops.trApproved, en: "Approved", fa: "تأییدشده" },
-          ]}
-          rate={{ num: "approved", den: "processed" }}
-        />
-        <OpsCard
-          l={l}
-          title={l === "fa" ? "اقامت دائم: درخواست‌های دریافت‌شده و ویزاهای صادرشده" : "Permanent residence: applications received and visas issued"}
-          series={[
-            { key: "received", ds: ops.prIntake, en: "Applications received", fa: "درخواست دریافت‌شده" },
-            { key: "issued", ds: ops.prIssued, en: "Visas and confirmations issued", fa: "ویزا و تأییدیه صادرشده" },
-          ]}
-        />
-        <OpsCard
-          l={l}
-          title={l === "fa" ? "درخواست‌های جدید مجوز تحصیل رسیدگی‌شده" : "New study permit applications processed"}
-          series={[{ key: "processed", ds: ops.spFinalized, en: "Processed", fa: "رسیدگی‌شده" }]}
-        />
-        <OpsCard
-          l={l}
-          title={l === "fa" ? "ویزای توریستی تأییدشده" : "Visitor visas approved"}
-          series={[{ key: "approved", ds: ops.visitor, en: "Approved", fa: "تأییدشده" }]}
-        />
+      <div className="mt-10 grid gap-10">
+        {rows.map((r) => (
+          <section key={r.key} aria-labelledby={`row-${r.key}`}>
+            <SectionHead id={`row-${r.key}`} title={TOPICS[r.key][l].name} href={topicPath(l, r.key)} l={l} />
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {r.items.map((s) => (
+                <StoryCard key={s.slug} story={s} l={l} />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
+      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <section aria-labelledby="home-provinces" className="rounded-xl border border-border bg-surface p-5 lg:col-span-2">
+          <SectionHead id="home-provinces" title={MORE[l].provinces} l={l} />
+          <p className="mb-4 text-sm leading-7 text-muted">{MORE[l].provincesIntro}</p>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3">
+            {programs().map((p) => (
+              <li key={p.key}>
+                <Link className="text-link underline hover:text-link-hover" href={`/${l}/provinces/${p.key}/`}>
+                  {provinceName(p.key, l)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm">
+            <Link className="font-semibold text-link hover:underline" href={`/${l}/provinces/`}>
+              {MORE[l].allProvinces}
+            </Link>
+          </p>
+        </section>
+        <section aria-labelledby="home-screening" className="rounded-xl border border-border bg-surface p-5">
+          <SectionHead id="home-screening" title={MORE[l].screening} l={l} />
+          <p className="mb-4 text-sm leading-7 text-muted">{MORE[l].screeningIntro}</p>
+          <Link className="inline-block rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-on-navy hover:opacity-90" href={`/${l}/screening/`}>
+            {MORE[l].readScreening}
+          </Link>
+        </section>
+      </div>
+      <p className="mt-10 text-xs text-muted">
+        <a className="underline" href={`/${l}/news/rss.xml`}>
+          {L.rss}
+        </a>
+      </p>
     </div>
   );
 }

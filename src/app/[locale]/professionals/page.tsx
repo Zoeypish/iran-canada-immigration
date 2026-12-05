@@ -1,7 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Notice, PageTitle } from "@/components/ui";
+import { DirectoryTabs, Notice, PageTitle } from "@/components/ui";
 import { formatDate, formatNumber, t, type Locale } from "@/lib/i18n";
 import { pro, type Program } from "@/lib/i18n-pro";
 import { supabasePublic } from "@/lib/supabase/server";
@@ -47,6 +47,7 @@ export default async function Professionals({ params }: { params: Promise<{ loca
 
   return (
     <div className="space-y-6">
+      <DirectoryTabs l={l} active="professionals" />
       <PageTitle title={p.listTitle} intro={p.listIntro} />
       <Notice tone="warn">{p.listCaveat}</Notice>
       <div className="flex flex-wrap gap-3 text-sm">

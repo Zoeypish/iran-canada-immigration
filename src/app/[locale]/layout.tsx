@@ -77,8 +77,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <div className="mx-auto max-w-6xl px-4 py-8">
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 {[
-                  ["", d.nav.dashboard],
-                  ["news/", d.nav.news],
+                  ["", d.nav.news],
+                  ["statistics/", d.nav.dashboard],
                   ["provinces/", d.nav.provinces],
                   ["directory/", d.nav.directory],
                   ["screening/", d.nav.screening],

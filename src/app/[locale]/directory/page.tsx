@@ -1,7 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { DirectoryList } from "@/components/DirectoryList";
-import { Notice, PageTitle } from "@/components/ui";
+import { DirectoryTabs, Notice, PageTitle } from "@/components/ui";
 import { loadPeople } from "@/lib/data";
 import { t, type Locale } from "@/lib/i18n";
 import { REGISTERS } from "@/lib/registers";
@@ -17,6 +17,7 @@ export default async function Directory({ params }: { params: Promise<{ locale: 
   const people = loadPeople();
   return (
     <div className="space-y-6">
+      <DirectoryTabs l={l} active="directory" />
       <PageTitle title={d.title} intro={d.intro} />
       <Notice tone="warn">
         <p>{d.noRatings}</p>

@@ -7,7 +7,7 @@ import { personas, PROGRAM_PAGES } from "@/lib/eligibility/data";
 
 // Every public page in both languages, each listing its twin (hreflang) so search
 // engines pair the Persian and English versions.
-const STATIC_PAGES = ["", "news/", "provinces/", "directory/", "professionals/", "screening/", "about/"];
+const STATIC_PAGES = ["", "statistics/", "provinces/", "directory/", "professionals/", "screening/", "about/"];
 
 function entry(rest: string, opts: Partial<MetadataRoute.Sitemap[number]> = {}, langs = locales as readonly string[]) {
   const languages = Object.fromEntries(langs.map((l) => [l, abs(`/${l}/${rest}`)]));
@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const all = stories();
   const newest = all[0]?.published;
   return [
-    ...STATIC_PAGES.flatMap((rest) => entry(rest, rest === "news/" ? { lastModified: newest, changeFrequency: "daily", priority: 0.9 } : { changeFrequency: "weekly" })),
+    ...STATIC_PAGES.flatMap((rest) => entry(rest, rest === "" ? { lastModified: newest, changeFrequency: "daily", priority: 1 } : { changeFrequency: "weekly" })),
     ...TOPIC_KEYS.flatMap((k) => entry(`news/${k}/`, { lastModified: all.find((s) => s.topic === k)?.published, changeFrequency: "daily", priority: 0.8 })),
     ...["eligibility/", "eligibility/crs/", "eligibility/fsw-67-points/", "eligibility/examples/"].flatMap((rest) => entry(rest, { changeFrequency: "weekly", priority: rest === "eligibility/" ? 0.9 : 0.8 })),
     ...PROGRAM_PAGES.flatMap((k) => entry(`eligibility/programs/${k}/`, { changeFrequency: "weekly", priority: 0.7 })),

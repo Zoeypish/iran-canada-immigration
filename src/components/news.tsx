@@ -223,7 +223,7 @@ export function TopicStrip({ l, active }: { l: Locale; active?: string }) {
     <nav aria-label={L.topics} className="-mx-4 mb-6 overflow-x-auto border-b border-border px-4">
       <ul className="flex gap-5 whitespace-nowrap text-sm font-semibold">
         <li>
-          <Link href={`/${l}/news/`} className={`inline-block border-b-[3px] py-2.5 ${!active ? "border-accent text-accent" : "border-transparent hover:text-accent"}`}>
+          <Link href={`/${l}/`} className={`inline-block border-b-[3px] py-2.5 ${!active ? "border-accent text-accent" : "border-transparent hover:text-accent"}`}>
             {L.news}
           </Link>
         </li>
