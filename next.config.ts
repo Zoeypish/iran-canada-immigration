@@ -6,7 +6,11 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   async redirects() {
-    return [{ source: "/", destination: "/fa/", permanent: true }];
+    return [
+      { source: "/", destination: "/fa/", permanent: true },
+      // News became the home page (Dec 2026); story, topic and RSS URLs under /news/ are unchanged.
+      { source: "/:locale(fa|en)/news", destination: "/:locale/", permanent: true },
+    ];
   },
 };
 

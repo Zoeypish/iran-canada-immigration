@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { t, type Locale } from "@/lib/i18n";
-import { pro } from "@/lib/i18n-pro";
 import { el } from "@/lib/eligibility/labels";
 
 function useSwitched(locale: Locale) {
@@ -31,13 +30,10 @@ export function Nav({ locale }: { locale: Locale }) {
   const { pathname } = useSwitched(locale);
   const d = t(locale);
   const items = [
-    ["", d.nav.dashboard],
+    ["", d.nav.news],
+    ["statistics/", d.nav.dashboard],
     ["eligibility/", el(locale).nav],
     ["directory/", d.nav.directory],
-    ["professionals/", pro(locale).nav],
-    ["screening/", d.nav.screening],
-    ["news/", d.nav.news],
-    ["provinces/", d.nav.provinces],
     ["about/", d.nav.about],
   ] as const;
   return (
@@ -45,7 +41,13 @@ export function Nav({ locale }: { locale: Locale }) {
       <ul className="-mx-1 flex gap-2 overflow-x-auto whitespace-nowrap px-1 pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
         {items.map(([href, label]) => {
           const full = `/${locale}/${href}`;
-          const active = href === "" ? pathname === full || pathname === `/${locale}` : pathname.startsWith(full.replace(/\/$/, ""));
+          const under = (rest: string) => pathname.startsWith(`/${locale}/${rest}`);
+          const active =
+            href === ""
+              ? pathname === full || pathname === `/${locale}` || under("news/") || under("provinces/") || under("screening/")
+              : href === "directory/"
+                ? under("directory/") || under("professionals/")
+                : pathname.startsWith(full.replace(/\/$/, ""));
           return (
             <li key={href}>
               <Link

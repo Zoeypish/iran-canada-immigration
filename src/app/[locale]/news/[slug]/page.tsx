@@ -78,7 +78,7 @@ function TopicHub({ l, topic }: { l: Locale; topic: TopicKey }) {
         data={[
           breadcrumbJsonLd([
             { name: t(l).siteShort, path: `/${l}/` },
-            { name: L.news, path: `/${l}/news/` },
+            { name: L.news, path: `/${l}/` },
             { name: T.name, path: topicPath(l, topic) },
           ]),
           {
@@ -96,7 +96,7 @@ function TopicHub({ l, topic }: { l: Locale; topic: TopicKey }) {
         ]}
       />
       <TopicStrip l={l} active={topic} />
-      <Breadcrumbs items={[{ name: L.news, href: `/${l}/news/` }, { name: T.name }]} />
+      <Breadcrumbs items={[{ name: L.news, href: `/${l}/` }, { name: T.name }]} />
       <header className="mb-8 max-w-3xl">
         <h1 className="text-2xl font-bold md:text-3xl">{T.seoTitle}</h1>
         <p className="mt-3 leading-8 text-muted">{T.intro}</p>
@@ -165,7 +165,7 @@ function StoryPage({ l, s }: { l: Locale; s: Story }) {
         data={[
           breadcrumbJsonLd([
             { name: t(l).siteShort, path: `/${l}/` },
-            { name: L.news, path: `/${l}/news/` },
+            { name: L.news, path: `/${l}/` },
             { name: TOPICS[s.topic][l].name, path: topicPath(l, s.topic) },
             { name: tx.title, path: storyPath(l, s) },
           ]),
@@ -190,7 +190,7 @@ function StoryPage({ l, s }: { l: Locale; s: Story }) {
       />
       <Breadcrumbs
         items={[
-          { name: L.news, href: `/${l}/news/` },
+          { name: L.news, href: `/${l}/` },
           { name: TOPICS[s.topic][l].name, href: topicPath(l, s.topic) },
         ]}
       />

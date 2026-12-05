@@ -48,3 +48,25 @@ export function Notice({ children, tone = "info" }: { children: React.ReactNode;
     </div>
   );
 }
+
+/** Tabs linking the licensed-register directory and the member professionals list (one menu item). */
+export function DirectoryTabs({ l, active }: { l: Locale; active: "directory" | "professionals" }) {
+  const tabs = [
+    ["directory", `/${l}/directory/`, t(l).nav.directory],
+    ["professionals", `/${l}/professionals/`, l === "fa" ? "مشاوران عضو" : "Member professionals"],
+  ] as const;
+  return (
+    <nav aria-label={t(l).nav.directory} className="flex gap-2 border-b border-border">
+      {tabs.map(([key, href, label]) => (
+        <a
+          key={key}
+          href={href}
+          aria-current={active === key ? "page" : undefined}
+          className={`-mb-px border-b-[3px] px-3 py-2 text-sm font-semibold ${active === key ? "border-navy text-foreground" : "border-transparent text-muted hover:text-foreground"}`}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}

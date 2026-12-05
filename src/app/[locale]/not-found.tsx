@@ -9,7 +9,7 @@ export default function NotFound() {
         <h1 className="text-2xl font-bold">این صفحه پیدا نشد</h1>
         <p className="mt-2 leading-8 text-muted">ممکن است نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد.</p>
         <ul className="mt-4 flex flex-wrap gap-2 text-sm">
-          <li><Link className="text-accent underline" href="/fa/news/">اخبار</Link></li>
+          <li><Link className="text-accent underline" href="/fa/">اخبار</Link></li>
           {TOPIC_KEYS.map((k) => (
             <li key={k}><Link className="text-accent underline" href={`/fa/news/${k}/`}>{TOPICS[k].fa.name}</Link></li>
           ))}
@@ -20,7 +20,7 @@ export default function NotFound() {
         <h2 className="text-2xl font-bold">Page not found</h2>
         <p className="mt-2 leading-8 text-muted">The address may be wrong, or the page has moved.</p>
         <ul className="mt-4 flex flex-wrap gap-2 text-sm">
-          <li><Link className="text-accent underline" href="/en/news/">News</Link></li>
+          <li><Link className="text-accent underline" href="/en/">News</Link></li>
           {TOPIC_KEYS.map((k) => (
             <li key={k}><Link className="text-accent underline" href={`/en/news/${k}/`}>{TOPICS[k].en.name}</Link></li>
           ))}
