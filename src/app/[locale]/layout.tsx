@@ -56,7 +56,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
               <Link href={`/${l}/`} className="flex items-center gap-3 font-heading text-lg font-bold leading-snug text-foreground">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/logo.png" alt="FLYNORTH" width={245} height={191} className="h-14 w-auto shrink-0 dark:invert" />
-                {d.siteDesc}
+                {d.slogan}
               </Link>
               <HeaderTools locale={l} />
             </div>
