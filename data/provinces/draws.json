@@ -1,199 +1,205 @@
 {
-  "built_at": "2026-12-03T19:43:25+00:00",
+  "built_at": "2026-12-05T19:26:54+00:00",
   "provinces": {
     "ontario": {
       "source": "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp-invitations-apply",
-      "checked_at": "2026-12-03T19:43:23+00:00",
+      "checked_at": "2026-12-05T19:26:52+00:00",
       "status": "ok",
       "draws": [
         {
           "date": "2026-12-01",
           "stream": "",
-          "invited": 12026,
+          "invited": 1019,
           "min_score": 89
         },
         {
           "date": "2026-12-01",
           "stream": "",
-          "invited": 12026,
+          "invited": 50,
           "min_score": 83
         },
         {
           "date": "2026-12-01",
           "stream": "",
-          "invited": 12026,
+          "invited": 96,
           "min_score": 92
         },
         {
           "date": "2026-12-01",
           "stream": "",
-          "invited": 12026,
+          "invited": 9,
           "min_score": 75
         },
         {
           "date": "2026-12-01",
           "stream": "",
-          "invited": 12026,
+          "invited": 1798,
           "min_score": 97
         },
         {
           "date": "2026-04-30",
           "stream": "",
-          "invited": 302026,
+          "invited": 786,
           "min_score": 57
         },
         {
           "date": "2026-04-30",
           "stream": "",
-          "invited": 302026,
+          "invited": 277,
           "min_score": 81
         },
         {
           "date": "2026-04-23",
           "stream": "",
-          "invited": 232026,
+          "invited": 318,
           "min_score": 63
         },
         {
           "date": "2026-04-23",
           "stream": "",
-          "invited": 232026,
+          "invited": 57,
           "min_score": 60
         },
         {
           "date": "2026-04-23",
           "stream": "",
-          "invited": 232026,
+          "invited": 194,
+          "min_score": 60
+        },
+        {
+          "date": "2026-04-23",
+          "stream": "",
+          "invited": 128,
+          "min_score": 60
+        },
+        {
+          "date": "2026-04-23",
+          "stream": "",
+          "invited": 173,
           "min_score": 87
         },
         {
           "date": "2026-04-23",
           "stream": "",
-          "invited": 232026,
+          "invited": 167,
+          "min_score": 87
+        },
+        {
+          "date": "2026-04-23",
+          "stream": "",
+          "invited": 173,
           "min_score": 84
         },
         {
           "date": "2026-04-23",
           "stream": "",
-          "invited": 232026,
+          "invited": 48,
+          "min_score": 34
+        },
+        {
+          "date": "2026-04-23",
+          "stream": "",
+          "invited": 79,
+          "min_score": 34
+        },
+        {
+          "date": "2026-04-23",
+          "stream": "",
+          "invited": 430,
+          "min_score": 34
+        },
+        {
+          "date": "2026-04-23",
+          "stream": "",
+          "invited": 162,
           "min_score": 34
         },
         {
           "date": "2026-04-22",
           "stream": "",
-          "invited": 222026,
+          "invited": 674,
           "min_score": 61
         },
         {
           "date": "2026-04-22",
           "stream": "",
-          "invited": 222026,
+          "invited": 244,
           "min_score": 56
         },
         {
           "date": "2026-04-15",
           "stream": "",
-          "invited": 152026,
+          "invited": 1024,
           "min_score": 36
         },
         {
           "date": "2026-04-08",
           "stream": "",
-          "invited": 82026,
+          "invited": 15,
           "min_score": 43
         },
         {
           "date": "2026-04-08",
           "stream": "",
-          "invited": 82026,
+          "invited": 81,
           "min_score": 35
         },
         {
           "date": "2026-04-08",
           "stream": "",
-          "invited": 82026,
+          "invited": 9,
           "min_score": 46
         },
         {
           "date": "2026-04-08",
           "stream": "",
-          "invited": 82026,
+          "invited": 512,
           "min_score": 20
         },
         {
           "date": "2026-04-08",
           "stream": "",
-          "invited": 82026,
+          "invited": 41,
           "min_score": 63
         },
         {
           "date": "2026-04-08",
           "stream": "",
-          "invited": 82026,
+          "invited": 16,
           "min_score": 57
         },
         {
           "date": "2026-04-08",
           "stream": "",
-          "invited": 82026,
+          "invited": 1123,
+          "min_score": 46
+        },
+        {
+          "date": "2026-04-08",
+          "stream": "",
+          "invited": 24,
           "min_score": 25
         },
         {
           "date": "2026-04-08",
           "stream": "",
-          "invited": 82026,
+          "invited": 7,
           "min_score": 33
-        },
-        {
-          "date": "2026-04-01",
-          "stream": "",
-          "invited": 12026,
-          "min_score": 56
-        },
-        {
-          "date": "2026-04-01",
-          "stream": "",
-          "invited": 12026,
-          "min_score": 85
-        },
-        {
-          "date": "2026-04-01",
-          "stream": "",
-          "invited": 12026,
-          "min_score": 34
-        },
-        {
-          "date": "2026-03-25",
-          "stream": "",
-          "invited": 252026,
-          "min_score": 57
-        },
-        {
-          "date": "2026-03-25",
-          "stream": "",
-          "invited": 252026,
-          "min_score": 54
-        },
-        {
-          "date": "2026-03-25",
-          "stream": "",
-          "invited": 252026,
-          "min_score": 53
-        },
-        {
-          "date": "2026-03-25",
-          "stream": "",
-          "invited": 252026,
-          "min_score": 55
         }
       ],
-      "updated_at": "2026-12-03T19:43:23+00:00"
+      "updated_at": "2026-12-05T19:26:52+00:00"
     },
     "british-columbia": {
       "source": "https://www.welcomebc.ca/immigrate-to-b-c/invitations-to-apply",
-      "checked_at": "2026-12-03T19:43:23+00:00",
+      "checked_at": "2026-12-05T19:26:52+00:00",
       "status": "ok",
       "draws": [
+        {
+          "date": "2026-12-03",
+          "stream": "",
+          "invited": 165,
+          "min_score": 90
+        },
         {
           "date": "2026-11-26",
           "stream": "",
@@ -369,253 +375,253 @@
           "min_score": 115
         }
       ],
-      "updated_at": "2026-12-03T19:43:23+00:00"
+      "updated_at": "2026-12-05T19:26:53+00:00"
     },
     "alberta": {
       "source": "https://www.alberta.ca/aaip-processing-information",
-      "checked_at": "2026-12-03T19:43:23+00:00",
+      "checked_at": "2026-12-05T19:26:53+00:00",
       "status": "ok",
       "draws": [
+        {
+          "date": "2026-12-01",
+          "stream": "Alberta Opportunity Stream",
+          "invited": 57,
+          "min_score": null
+        },
+        {
+          "date": "2026-11-24",
+          "stream": "Alberta Express Entry Stream – Priority Sectors (General)",
+          "invited": 60,
+          "min_score": null
+        },
         {
           "date": "2026-11-13",
           "stream": "Alberta Opportunity Stream",
           "invited": 55,
-          "min_score": 55
+          "min_score": null
         },
         {
           "date": "2026-11-09",
           "stream": "Tourism and Hospitality Stream",
           "invited": 72,
-          "min_score": 72
+          "min_score": null
         },
         {
           "date": "2026-11-06",
           "stream": "Rural Renewal Stream",
           "invited": 51,
-          "min_score": 51
+          "min_score": null
         },
         {
           "date": "2026-11-02",
           "stream": "Rural Renewal Stream",
           "invited": 51,
-          "min_score": 51
+          "min_score": null
         },
         {
           "date": "2026-10-30",
           "stream": "Alberta Opportunity Stream",
           "invited": 59,
-          "min_score": 59
+          "min_score": null
         },
         {
           "date": "2026-10-29",
           "stream": "Dedicated Health Care Pathway – non-Express Entry",
           "invited": 50,
-          "min_score": 50
+          "min_score": null
         },
         {
           "date": "2026-10-27",
           "stream": "Dedicated Health Care Pathway – Express Entry",
           "invited": 60,
-          "min_score": 60
+          "min_score": null
         },
         {
           "date": "2026-10-23",
           "stream": "Rural Renewal Stream",
           "invited": 51,
-          "min_score": 51
+          "min_score": null
         },
         {
           "date": "2026-10-22",
           "stream": "Alberta Opportunity Stream",
           "invited": 58,
-          "min_score": 58
+          "min_score": null
         },
         {
           "date": "2026-10-20",
           "stream": "Alberta Express Entry Stream – Priority Sectors (General)",
           "invited": 60,
-          "min_score": 60
+          "min_score": null
         },
         {
           "date": "2026-10-16",
           "stream": "Alberta Express Entry Stream – Law Enforcement Pathway",
           "invited": 49,
-          "min_score": 49
+          "min_score": null
         },
         {
           "date": "2026-10-14",
           "stream": "Tourism and Hospitality Stream",
           "invited": 73,
-          "min_score": 73
+          "min_score": null
         },
         {
           "date": "2026-10-13",
           "stream": "Dedicated Health Care Pathway – Express Entry",
           "invited": 57,
-          "min_score": 57
+          "min_score": null
         },
         {
           "date": "2026-10-09",
           "stream": "Alberta Express Entry Stream – Priority Sectors (Health care)",
           "invited": 60,
-          "min_score": 60
+          "min_score": null
         },
         {
           "date": "2026-10-07",
           "stream": "Alberta Express Entry Stream – Priority Sectors (Aviation)",
           "invited": 56,
-          "min_score": 56
+          "min_score": null
         },
         {
           "date": "2026-10-02",
           "stream": "Alberta Opportunity Stream",
           "invited": 54,
-          "min_score": 54
+          "min_score": null
         },
         {
           "date": "2026-09-29",
           "stream": "Alberta Express Entry Stream – Priority Sectors (General)",
           "invited": 64,
-          "min_score": 64
+          "min_score": null
         },
         {
           "date": "2026-09-24",
           "stream": "Rural Renewal Stream",
           "invited": 51,
-          "min_score": 51
+          "min_score": null
         },
         {
           "date": "2026-09-23",
           "stream": "Alberta Opportunity Stream",
           "invited": 58,
-          "min_score": 58
+          "min_score": null
         },
         {
           "date": "2026-09-22",
           "stream": "Alberta Express Entry Stream – Accelerated Tech Pathway",
           "invited": 59,
-          "min_score": 59
+          "min_score": null
         },
         {
           "date": "2026-09-21",
           "stream": "Alberta Express Entry Stream – Law Enforcement Pathway",
           "invited": 49,
-          "min_score": 49
+          "min_score": null
         },
         {
           "date": "2026-09-18",
           "stream": "Alberta Express Entry Stream – Priority Sectors (Health Care)",
           "invited": 62,
-          "min_score": 62
+          "min_score": null
         },
         {
           "date": "2026-09-15",
           "stream": "Alberta Express Entry Stream – Priority Sectors (Agriculture)",
           "invited": 60,
-          "min_score": 60
+          "min_score": null
         },
         {
           "date": "2026-09-10",
           "stream": "Alberta Express Entry Stream – Priority Sectors (Manufacturing)",
           "invited": 60,
-          "min_score": 60
+          "min_score": null
         },
         {
           "date": "2026-09-09",
           "stream": "Dedicated Health Care Pathway – Express Entry",
           "invited": 60,
-          "min_score": 60
+          "min_score": null
         },
         {
           "date": "2026-09-03",
           "stream": "Alberta Express Entry Stream – Accelerated Tech Pathway",
           "invited": 60,
-          "min_score": 60
+          "min_score": null
         },
         {
           "date": "2026-09-01",
           "stream": "Alberta Opportunity Stream",
           "invited": 56,
-          "min_score": 56
+          "min_score": null
         },
         {
           "date": "2026-08-19",
           "stream": "Dedicated Health Care Pathway – non-Express Entry",
           "invited": 60,
-          "min_score": 60
-        },
-        {
-          "date": "2026-08-14",
-          "stream": "Alberta Opportunity Stream",
-          "invited": 58,
-          "min_score": 58
-        },
-        {
-          "date": "2026-08-12",
-          "stream": "Dedicated Health Care Pathway – Express Entry",
-          "invited": 60,
-          "min_score": 60
+          "min_score": null
         }
       ],
-      "updated_at": "2026-12-03T19:43:24+00:00"
+      "updated_at": "2026-12-05T19:26:53+00:00"
     },
     "saskatchewan": {
       "source": "https://www.saskatchewan.ca/worker-eoi",
-      "checked_at": "2026-12-03T19:43:24+00:00",
+      "checked_at": "2026-12-05T19:26:53+00:00",
       "status": "no_table",
       "draws": []
     },
     "manitoba": {
       "source": "https://immigratemanitoba.com/draws/",
-      "checked_at": "2026-12-03T19:43:24+00:00",
+      "checked_at": "2026-12-05T19:26:53+00:00",
       "status": "no_table",
       "draws": []
     },
     "quebec": {
       "source": "",
-      "checked_at": "2026-12-03T19:43:25+00:00",
+      "checked_at": "2026-12-05T19:26:54+00:00",
       "status": "no_source",
       "draws": []
     },
     "nova-scotia": {
       "source": "",
-      "checked_at": "2026-12-03T19:43:25+00:00",
+      "checked_at": "2026-12-05T19:26:54+00:00",
       "status": "no_source",
       "draws": []
     },
     "new-brunswick": {
       "source": "",
-      "checked_at": "2026-12-03T19:43:25+00:00",
+      "checked_at": "2026-12-05T19:26:54+00:00",
       "status": "no_source",
       "draws": []
     },
     "prince-edward-island": {
       "source": "",
-      "checked_at": "2026-12-03T19:43:25+00:00",
+      "checked_at": "2026-12-05T19:26:54+00:00",
       "status": "no_source",
       "draws": []
     },
     "newfoundland-and-labrador": {
       "source": "",
-      "checked_at": "2026-12-03T19:43:25+00:00",
+      "checked_at": "2026-12-05T19:26:54+00:00",
       "status": "no_source",
       "draws": []
     },
     "yukon": {
       "source": "",
-      "checked_at": "2026-12-03T19:43:25+00:00",
+      "checked_at": "2026-12-05T19:26:54+00:00",
       "status": "no_source",
       "draws": []
     },
     "northwest-territories": {
       "source": "",
-      "checked_at": "2026-12-03T19:43:25+00:00",
+      "checked_at": "2026-12-05T19:26:54+00:00",
       "status": "no_source",
       "draws": []
     },
     "nunavut": {
       "source": "",
-      "checked_at": "2026-12-03T19:43:25+00:00",
+      "checked_at": "2026-12-05T19:26:54+00:00",
       "status": "no_source",
       "draws": []
     }
