@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: t(locale).siteName, template: `%s · ${t(locale).siteShort}` },
+    title: { default: `${t(locale).siteName} · ${t(locale).siteDesc}`, template: `%s · ${t(locale).siteShort}` },
     description: t(locale).tagline,
     applicationName: t(locale).siteName,
     alternates: { types: { "application/rss+xml": `${SITE_URL}/${locale}/news/rss.xml` } },
@@ -56,7 +56,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
               <Link href={`/${l}/`} className="flex items-center gap-3 font-heading text-lg font-bold leading-snug text-foreground">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/logo.png" alt="FLYNORTH" width={245} height={191} className="h-14 w-auto shrink-0 dark:invert" />
-                {d.siteName}
+                {d.siteDesc}
               </Link>
               <HeaderTools locale={l} />
             </div>
