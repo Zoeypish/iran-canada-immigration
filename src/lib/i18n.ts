@@ -8,8 +8,12 @@ export function isLocale(value: string): value is Locale {
 export const dir = (l: Locale) => (l === "fa" ? "rtl" : "ltr");
 
 const fa = {
-  siteName: "وضعیت مهاجرت ایرانیان به کانادا",
-  siteShort: "ایرانیان و کانادا",
+  siteName: "FLYNORTH",
+  siteShort: "FLYNORTH",
+  /** Former site name, kept as the descriptive line beside the logo and in titles. */
+  siteDesc: "وضعیت مهاجرت ایرانیان به کانادا",
+  /** Slogan shown beside the logo. */
+  slogan: "مسیر مهاجرت به کانادا از اینجا می‌گذرد",
   tagline: "آمار رسمی، نمایندگان مجاز و اخبار مهاجرت کانادا، فقط برای اتباع ایران",
   nav: { dashboard: "آمار", directory: "مشاوران و وکلا", screening: "بررسی امنیتی", news: "اخبار", provinces: "استان‌ها", about: "درباره" },
   switchLang: "English",
@@ -72,8 +76,10 @@ const fa = {
 type Dict = typeof fa;
 
 const en: Dict = {
-  siteName: "Iranian Immigration Status in Canada",
-  siteShort: "Iranians & Canada",
+  siteName: "FLYNORTH",
+  siteShort: "FLYNORTH",
+  siteDesc: "Iranian Immigration Status in Canada",
+  slogan: "Helping You Navigate Your Canadian Journey.",
   tagline: "Official figures, licensed representatives and Canadian immigration news, for Iranian nationals only",
   nav: { dashboard: "Statistics", directory: "Consultants & lawyers", screening: "Security screening", news: "News", provinces: "Provinces", about: "About" },
   switchLang: "فارسی",
