@@ -6,7 +6,7 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
 
 export function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <Card>
+    <Card className="border-s-[5px] border-s-coral [&:nth-child(2)]:border-s-mustard [&:nth-child(3)]:border-s-green">
       <div className="text-sm text-muted">{label}</div>
       <div className="mt-1 text-3xl font-bold tabular-nums">{value}</div>
       {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}

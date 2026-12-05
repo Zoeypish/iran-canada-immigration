@@ -1,54 +1,92 @@
 @import "tailwindcss";
 
+/* Palette: warm cream page, white cards, coral strip, deep green actions, mustard accent, ink headings.
+   White text only on green or ink; coral and mustard carry ink text or are accents. */
 :root {
-  --background: #fbfaf7;
+  --background: #f4eee5;
   --surface: #ffffff;
-  --foreground: #1c1b19;
-  --muted: #5f5b53;
-  --border: #e4e0d8;
-  --accent: #0f766e;
-  --accent-soft: #e6f2f0;
-  --warn: #b45309;
-  --warn-soft: #fdf3e6;
-  --chart-1: #0f766e;
-  --chart-2: #b45309;
-  --chart-3: #4f46e5;
-  --chart-4: #be185d;
-  --chart-5: #65a30d;
-  --chart-grid: #ebe7df;
+  --tint: #faf6f0;
+  --foreground: #0d1018;
+  --muted: #525255;
+  --border: #e5ded0;
+  --link: #406f69;
+  --link-hover: #2c4f4a;
+  --navy: #406f69;      /* buttons, active menu item */
+  --navy-2: #0d1018;    /* footer */
+  --on-navy: #ffffff;
+  --rule: #d9817f;
+  --notice: #d9817f;    /* top strip, ink text */
+  --coral: #d9817f;
+  --mustard: #b9a45e;
+  --green: #406f69;
+  --ink: #0d1018;
+  --accent: #406f69;
+  --accent-soft: #eef3f1;
+  --warn: #8a5a12;
+  --warn-soft: #fbf1df;
+  --chart-1: #406f69;
+  --chart-2: #d9817f;
+  --chart-3: #b9a45e;
+  --chart-4: #0d1018;
+  --chart-5: #8aa9a4;
+  --chart-grid: #e5ded0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #141412;
-    --surface: #1c1c1a;
-    --foreground: #ecebe7;
-    --muted: #a7a399;
-    --border: #34332f;
-    --accent: #2dd4bf;
-    --accent-soft: #10302c;
-    --warn: #f59e0b;
-    --warn-soft: #33260f;
-    --chart-1: #2dd4bf;
-    --chart-2: #f59e0b;
-    --chart-3: #a5b4fc;
-    --chart-4: #f9a8d4;
-    --chart-5: #a3e635;
-    --chart-grid: #2c2b28;
+    --background: #14161c;
+    --surface: #1c1f26;
+    --tint: #22262e;
+    --foreground: #f4eee5;
+    --muted: #c4bfb6;
+    --border: #343842;
+    --link: #8fc3b9;
+    --link-hover: #b8ddd5;
+    --navy: #406f69;
+    --navy-2: #0b0d12;
+    --on-navy: #ffffff;
+    --rule: #e39a98;
+    --notice: #d9817f;
+    --accent: #8fc3b9;
+    --accent-soft: #1f2e2c;
+    --warn: #e8b86a;
+    --warn-soft: #33280f;
+    --chart-1: #8fc3b9;
+    --chart-2: #e39a98;
+    --chart-3: #d4c07a;
+    --chart-4: #f4eee5;
+    --chart-5: #5f8f88;
+    --chart-grid: #343842;
+    color-scheme: dark;
   }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-tint: var(--tint);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-on-navy: var(--on-navy);
+  --color-rule: var(--rule);
+  --color-notice: var(--notice);
+  --color-coral: var(--coral);
+  --color-mustard: var(--mustard);
+  --color-green: var(--green);
+  --color-ink: var(--ink);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
-  --font-sans: var(--font-vazirmatn), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), var(--font-vazirmatn), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-serif), var(--font-vazirmatn), system-ui, sans-serif;
+  --radius-lg: 0.625rem;
+  --radius-xl: 1rem;
 }
 
 body {
@@ -57,7 +95,18 @@ body {
   font-family: var(--font-sans);
 }
 
-.prose-page h2 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: .5rem; }
+/* Persian: Vazirmatn first (Inter and Libre Baskerville have no Persian letters). */
+html[lang="fa"] body { font-family: var(--font-vazirmatn), system-ui, sans-serif; }
+
+h1, h2, h3 { font-family: var(--font-heading); }
+html[lang="fa"] :is(h1, h2, h3) { font-family: var(--font-vazirmatn), system-ui, sans-serif; }
+
+main a:not([class]) { color: var(--link); }
+main a:not([class]):hover { color: var(--link-hover); }
+:focus-visible { outline: 3px solid var(--link-hover); outline-offset: 2px; }
+
+.prose-page h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2rem; margin-bottom: .5rem; }
 .prose-page p, .prose-page li { line-height: 1.9; color: var(--foreground); }
 .prose-page ul { list-style: disc; padding-inline-start: 1.25rem; }
-.prose-page a { color: var(--accent); text-decoration: underline; }
+.prose-page a { color: var(--link); text-decoration: underline; }
+.prose-page a:hover { color: var(--link-hover); }

@@ -50,7 +50,7 @@ export default async function Professionals({ params }: { params: Promise<{ loca
       <PageTitle title={p.listTitle} intro={p.listIntro} />
       <Notice tone="warn">{p.listCaveat}</Notice>
       <div className="flex flex-wrap gap-3 text-sm">
-        <Link href={`/${l}/pro/login/`} className="rounded-lg bg-accent px-4 py-2 font-medium text-white">
+        <Link href={`/${l}/pro/login/`} className="rounded-lg bg-accent px-4 py-2 font-medium text-background">
           {p.joinCta}
         </Link>
         <Link href={`/${l}/verify/`} className="rounded-lg border border-border px-4 py-2">

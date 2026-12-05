@@ -5,8 +5,30 @@ import { t, type Locale } from "@/lib/i18n";
 import { pro } from "@/lib/i18n-pro";
 import { el } from "@/lib/eligibility/labels";
 
-export function Nav({ locale }: { locale: Locale }) {
+function useSwitched(locale: Locale) {
   const pathname = usePathname() || `/${locale}/`;
+  const other: Locale = locale === "fa" ? "en" : "fa";
+  return { pathname, other, switched: pathname.replace(/^\/(fa|en)/, `/${other}`) };
+}
+
+/** Sign-in and language links shown at the end of the white header row. */
+export function HeaderTools({ locale }: { locale: Locale }) {
+  const { other, switched } = useSwitched(locale);
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+      <Link href={`/${locale}/pro/login/`} className="text-link underline hover:text-link-hover">
+        {locale === "fa" ? "ورود مشاوران" : "Professional sign-in"}
+      </Link>
+      <Link href={switched} className="rounded-lg border border-border bg-surface px-3 py-1.5 font-semibold text-foreground hover:border-link" lang={other} hrefLang={other}>
+        {t(locale).switchLang}
+      </Link>
+    </div>
+  );
+}
+
+/** Menu of outlined tabs (a scrolling row on phones). */
+export function Nav({ locale }: { locale: Locale }) {
+  const { pathname } = useSwitched(locale);
   const d = t(locale);
   const items = [
     ["", d.nav.dashboard],
@@ -18,25 +40,25 @@ export function Nav({ locale }: { locale: Locale }) {
     ["provinces/", d.nav.provinces],
     ["about/", d.nav.about],
   ] as const;
-  const other = locale === "fa" ? "en" : "fa";
-  const switched = pathname.replace(/^\/(fa|en)/, `/${other}`);
   return (
-    <nav className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-      {items.map(([href, label]) => {
-        const full = `/${locale}/${href}`;
-        const active = pathname === full || pathname === full.replace(/\/$/, "");
-        return (
-          <Link key={href} href={full} className={active ? "font-semibold text-accent" : "text-muted hover:text-foreground"}>
-            {label}
-          </Link>
-        );
-      })}
-      <Link href={`/${locale}/pro/login/`} className="ms-auto text-muted hover:text-foreground">
-        {locale === "fa" ? "ورود مشاوران" : "Professional sign-in"}
-      </Link>
-      <Link href={switched} className="rounded-md border border-border px-3 py-1 text-foreground hover:bg-accent-soft" lang={other}>
-        {d.switchLang}
-      </Link>
+    <nav aria-label={locale === "fa" ? "منوی اصلی" : "Main menu"} >
+      <ul className="-mx-1 flex gap-2 overflow-x-auto whitespace-nowrap px-1 pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
+        {items.map(([href, label]) => {
+          const full = `/${locale}/${href}`;
+          const active = href === "" ? pathname === full || pathname === `/${locale}` : pathname.startsWith(full.replace(/\/$/, ""));
+          return (
+            <li key={href}>
+              <Link
+                href={full}
+                aria-current={active ? "page" : undefined}
+                className={`block rounded-lg border px-3 py-2 text-[0.92rem] font-medium ${active ? "border-transparent bg-navy text-on-navy" : "border-border bg-surface text-foreground hover:border-link"}`}
+              >
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }
