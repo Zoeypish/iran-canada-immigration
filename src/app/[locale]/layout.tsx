@@ -54,9 +54,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <div className="space-y-3 rounded-xl border border-border bg-surface px-4 py-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Link href={`/${l}/`} className="flex items-center gap-3 font-heading text-lg font-bold leading-snug text-foreground">
-                <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border-2 border-foreground text-sm">
-                  {l === "fa" ? "ا‌ک" : "IC"}
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.png" alt="FLYNORTH" width={245} height={191} className="h-14 w-auto shrink-0 dark:invert" />
                 {d.siteName}
               </Link>
               <HeaderTools locale={l} />
