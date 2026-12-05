@@ -16,17 +16,17 @@ export function HeaderTools({ locale }: { locale: Locale }) {
   const { other, switched } = useSwitched(locale);
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-      <Link href={`/${locale}/pro/login/`} className="text-on-navy underline hover:no-underline">
+      <Link href={`/${locale}/pro/login/`} className="text-link underline hover:text-link-hover">
         {locale === "fa" ? "ورود مشاوران" : "Professional sign-in"}
       </Link>
-      <Link href={switched} className="text-on-navy underline hover:no-underline" lang={other} hrefLang={other}>
+      <Link href={switched} className="rounded-lg border border-border bg-surface px-3 py-1.5 font-semibold text-foreground hover:border-link" lang={other} hrefLang={other}>
         {t(locale).switchLang}
       </Link>
     </div>
   );
 }
 
-/** Teal side menu (a scrolling row on phones). */
+/** Menu of outlined tabs (a scrolling row on phones). */
 export function Nav({ locale }: { locale: Locale }) {
   const { pathname } = useSwitched(locale);
   const d = t(locale);
@@ -41,8 +41,8 @@ export function Nav({ locale }: { locale: Locale }) {
     ["about/", d.nav.about],
   ] as const;
   return (
-    <nav aria-label={locale === "fa" ? "منوی اصلی" : "Main menu"} className="text-on-navy">
-      <ul className="-mx-1 flex gap-1 overflow-x-auto whitespace-nowrap pb-1 md:mx-0 md:flex-col md:overflow-visible md:whitespace-normal md:pb-0">
+    <nav aria-label={locale === "fa" ? "منوی اصلی" : "Main menu"} >
+      <ul className="-mx-1 flex gap-2 overflow-x-auto whitespace-nowrap px-1 pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
         {items.map(([href, label]) => {
           const full = `/${locale}/${href}`;
           const active = href === "" ? pathname === full || pathname === `/${locale}` : pathname.startsWith(full.replace(/\/$/, ""));
@@ -51,7 +51,7 @@ export function Nav({ locale }: { locale: Locale }) {
               <Link
                 href={full}
                 aria-current={active ? "page" : undefined}
-                className={`block rounded-lg px-3 py-2 text-[0.95rem] font-semibold ${active ? "bg-white text-[#0f766e]" : "text-[#e6fffa] hover:bg-white/15"}`}
+                className={`block rounded-lg border px-3 py-2 text-[0.92rem] font-medium ${active ? "border-transparent bg-navy text-on-navy" : "border-border bg-surface text-foreground hover:border-link"}`}
               >
                 {label}
               </Link>

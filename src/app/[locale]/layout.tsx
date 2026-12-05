@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
+import { Inter, Libre_Baskerville, Vazirmatn } from "next/font/google";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -8,7 +8,8 @@ import { HeaderTools, Nav } from "@/components/Nav";
 import { JsonLd, organizationJsonLd, SITE_URL } from "@/lib/seo";
 
 const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-vazirmatn", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-jakarta", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const serif = Libre_Baskerville({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-serif", display: "swap" });
 
 /** Build date, shown as "Date modified" (the site is rebuilt whenever data refreshes). */
 const BUILT = new Date().toISOString().slice(0, 10);
@@ -40,36 +41,38 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const l = locale as Locale;
   const d = t(l);
   return (
-    <html lang={l} dir={dir(l)} className={`${vazirmatn.variable} ${jakarta.variable}`}>
-      <body className="antialiased md:grid md:min-h-screen md:grid-cols-[15rem_minmax(0,1fr)]">
+    <html lang={l} dir={dir(l)} className={`${vazirmatn.variable} ${inter.variable} ${serif.variable}`}>
+      <body className="flex min-h-screen flex-col antialiased">
         <JsonLd data={organizationJsonLd(l)} />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:bg-surface focus:p-2">
           {l === "fa" ? "رفتن به محتوای اصلی" : "Skip to main content"}
         </a>
-        <header className="bg-navy text-on-navy md:sticky md:top-0 md:h-screen md:overflow-y-auto">
-          <div className="flex h-full flex-col gap-4 px-4 py-4 md:gap-5 md:px-3 md:py-5">
-            <Link href={`/${l}/`} className="flex items-center gap-3 font-heading text-base font-extrabold leading-snug text-on-navy">
-              <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-mint text-sm text-[#0f766e]">
-                {l === "fa" ? "ا‌ک" : "IC"}
-              </span>
-              {d.siteName}
-            </Link>
-            <Nav locale={l} />
-            <div className="space-y-3 md:mt-auto">
+        <p className="bg-notice text-center text-[0.85rem] text-[#0d1018]">
+          <span className="mx-auto block max-w-6xl px-4 py-2">{NOTICE[l]}</span>
+        </p>
+        <header className="mx-auto w-full max-w-6xl px-3 pt-4">
+          <div className="space-y-3 rounded-xl border border-border bg-surface px-4 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link href={`/${l}/`} className="flex items-center gap-3 font-heading text-lg font-bold leading-snug text-foreground">
+                <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border-2 border-foreground text-sm">
+                  {l === "fa" ? "ا‌ک" : "IC"}
+                </span>
+                {d.siteName}
+              </Link>
               <HeaderTools locale={l} />
-              <p className="rounded-lg bg-[#ccfbf1] px-3 py-2 text-[0.8rem] leading-6 text-[#1f2937]">{NOTICE[l]}</p>
             </div>
+            <Nav locale={l} />
           </div>
         </header>
-        <div className="flex min-h-screen min-w-0 flex-col">
-          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:px-8">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
             {children}
             <p className="mt-12 text-sm text-muted">
               {l === "fa" ? "تاریخ آخرین تغییر" : "Date modified"}: <time dateTime={BUILT} dir="ltr">{BUILT}</time>
             </p>
           </main>
           <footer className="bg-navy-2 text-on-navy">
-            <div className="mx-auto max-w-6xl px-4 py-6 md:px-8">
+            <div className="mx-auto max-w-6xl px-4 py-8">
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 {[
                   ["", d.nav.dashboard],
