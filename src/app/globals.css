@@ -1,58 +1,62 @@
 @import "tailwindcss";
 
-/* Palette and type follow the canada.ca (IRCC) look: white page, navy bars,
-   dark blue links, red rule under page titles. No Government of Canada marks. */
+/* Palette: teal #0F766E, bright aqua #14B8A6, sky blue #38BDF8, pale mint #CCFBF1, charcoal #1F2937.
+   White text only on teal or charcoal; aqua and sky carry charcoal text or are accents. */
 :root {
   --background: #ffffff;
   --surface: #ffffff;
-  --tint: #f5f5f5;
-  --foreground: #333333;
-  --muted: #5c5c5c;
-  --border: #dddddd;
-  --link: #284162;
-  --link-hover: #0535d2;
-  --navy: #26374a;
-  --navy-2: #33465c;
+  --tint: #f0fdfa;
+  --foreground: #1f2937;
+  --muted: #4b5563;
+  --border: #e2e8e7;
+  --link: #0f766e;
+  --link-hover: #115e59;
+  --navy: #0f766e;      /* side menu */
+  --navy-2: #1f2937;    /* footer */
   --on-navy: #ffffff;
-  --rule: #af3c43;
-  --notice: #eaebed;
-  --accent: #26374a;
-  --accent-soft: #eef2f6;
+  --rule: #14b8a6;
+  --notice: #ccfbf1;
+  --aqua: #14b8a6;
+  --sky: #38bdf8;
+  --mint: #ccfbf1;
+  --charcoal: #1f2937;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
   --warn: #a64d00;
   --warn-soft: #fdf1e6;
-  --chart-1: #26374a;
-  --chart-2: #af3c43;
-  --chart-3: #269abc;
-  --chart-4: #ee7100;
-  --chart-5: #278400;
-  --chart-grid: #e5e5e5;
+  --chart-1: #0f766e;
+  --chart-2: #38bdf8;
+  --chart-3: #14b8a6;
+  --chart-4: #1f2937;
+  --chart-5: #a64d00;
+  --chart-grid: #e5e7eb;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #14181d;
-    --surface: #1a1f25;
-    --tint: #1b2128;
-    --foreground: #e6e8eb;
-    --muted: #a8afb8;
-    --border: #2e3741;
-    --link: #9cc3ff;
-    --link-hover: #c7dcff;
-    --navy: #1b2735;
-    --navy-2: #243447;
+    --background: #1f2937;
+    --surface: #1f2937;
+    --tint: #16353a;
+    --foreground: #f3f4f6;
+    --muted: #c3cad3;
+    --border: #374151;
+    --link: #14b8a6;
+    --link-hover: #38bdf8;
+    --navy: #0f766e;
+    --navy-2: #111827;
     --on-navy: #ffffff;
-    --rule: #e0727a;
-    --notice: #1f2730;
-    --accent: #9cc3ff;
-    --accent-soft: #1c2a3a;
+    --rule: #14b8a6;
+    --notice: #16353a;
+    --accent: #14b8a6;
+    --accent-soft: #16353a;
     --warn: #f5a35c;
     --warn-soft: #33260f;
-    --chart-1: #9cc3ff;
-    --chart-2: #e0727a;
-    --chart-3: #5cc8e6;
+    --chart-1: #14b8a6;
+    --chart-2: #38bdf8;
+    --chart-3: #ccfbf1;
     --chart-4: #f5a35c;
-    --chart-5: #7fcf5a;
-    --chart-grid: #2c333b;
+    --chart-5: #a3e635;
+    --chart-grid: #374151;
     color-scheme: dark;
   }
 }
@@ -71,17 +75,18 @@
   --color-on-navy: var(--on-navy);
   --color-rule: var(--rule);
   --color-notice: var(--notice);
+  --color-aqua: var(--aqua);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-charcoal: var(--charcoal);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
-  --font-sans: var(--font-noto), var(--font-vazirmatn), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: var(--font-lato), var(--font-vazirmatn), system-ui, sans-serif;
-  /* canada.ca uses square-ish corners */
-  --radius-md: 0.25rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.375rem;
-  --radius-2xl: 0.375rem;
+  --font-sans: var(--font-jakarta), var(--font-vazirmatn), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-vazirmatn), system-ui, sans-serif;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
 }
 
 body {
@@ -90,27 +95,11 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Persian: Vazirmatn first (Lato and Noto Sans have no Persian letters). */
+/* Persian: Vazirmatn first (Plus Jakarta Sans has no Persian letters). */
 html[lang="fa"] body { font-family: var(--font-vazirmatn), system-ui, sans-serif; }
 
 h1, h2, h3 { font-family: var(--font-heading); }
 html[lang="fa"] :is(h1, h2, h3) { font-family: var(--font-vazirmatn), system-ui, sans-serif; }
-
-/* Red rule under each page title, as on canada.ca */
-main h1:not(.sr-only):not(.no-rule) {
-  position: relative;
-  padding-bottom: 0.5rem;
-  margin-bottom: 0.25rem;
-}
-main h1:not(.sr-only):not(.no-rule)::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  bottom: -0.2rem;
-  width: 72px;
-  height: 6px;
-  background: var(--rule);
-}
 
 main a:not([class]) { color: var(--link); }
 main a:not([class]):hover { color: var(--link-hover); }
