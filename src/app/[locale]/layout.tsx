@@ -82,7 +82,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                   ["provinces/", d.nav.provinces],
                   ["directory/", d.nav.directory],
                   ["screening/", d.nav.screening],
+                  ["score/", l === "fa" ? "ارزیابی امتیاز" : "Score check"],
                   ["about/", d.nav.about],
+                  ["privacy/", l === "fa" ? "حریم خصوصی" : "Privacy"],
                 ].map(([href, label]) => (
                   <li key={href}>
                     <Link className="text-on-navy hover:underline" href={`/${l}/${href}`}>{label}</Link>

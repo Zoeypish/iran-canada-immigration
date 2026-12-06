@@ -14,7 +14,10 @@ function useSwitched(locale: Locale) {
 export function HeaderTools({ locale }: { locale: Locale }) {
   const { other, switched } = useSwitched(locale);
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+      <Link href={`/${locale}/score/?from=header`} className="rounded-lg bg-navy px-3.5 py-1.5 font-bold text-on-navy hover:opacity-90">
+        {locale === "fa" ? "امتیازم را بسنج" : "Check my score"}
+      </Link>
       <Link href={`/${locale}/pro/login/`} className="text-link underline hover:text-link-hover">
         {locale === "fa" ? "ورود مشاوران" : "Professional sign-in"}
       </Link>

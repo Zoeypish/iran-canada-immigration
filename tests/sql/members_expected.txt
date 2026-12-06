@@ -1,0 +1,24 @@
+M1 own row|lead@x|new|t|t|t|t
+M2 consent log|marketing|t|Email me draw results|/fa/score/
+line 17: ERROR:  new row violates row-level security policy for table "members"
+line 19: ERROR:  new row violates row-level security policy for table "assessments"
+M3 after consent change|t|t|new|news/x
+M4 log rows|2
+M5 other sees members (own only)|1
+M5b other sees assessments|0
+M5c other sees consent log|0
+line 32: ERROR:  permission denied for table members
+M7 admin view|Ali|new|
+M7 admin view|Sara|contacted|called
+M7b admin assessments|458
+line 40: ERROR:  professional and admin accounts are deleted by the site owner
+CONTEXT:  PL/pgSQL function delete_my_account() line 5 at RAISE
+line 42: ERROR:  permission denied for function purge_inactive_members
+M8 purged by owner|1
+M8b users left|admin@x
+M8b users left|evil@x
+M8b users left|lead@x
+M8b users left|oldpro@x
+M8b users left|pro@x
+M9 delete|
+M9b left|0|0|0|0

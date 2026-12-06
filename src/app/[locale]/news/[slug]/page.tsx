@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EligibilityCta } from "@/components/eligibility/EligibilityCta";
+import { ScoreCta, ScoreStickyBar } from "@/components/score/ScoreCta";
 import { Breadcrumbs, LeadStory, newsLabels, SectionHead, StoryCard, StoryImage, storyPath, TopicLabel, TopicStrip, topicPath } from "@/components/news";
 import { Notice } from "@/components/ui";
 import { locales, t, type Locale } from "@/lib/i18n";
@@ -102,6 +103,11 @@ function TopicHub({ l, topic }: { l: Locale; topic: TopicKey }) {
         <p className="mt-3 leading-8 text-muted">{T.intro}</p>
         <p className="mt-2 text-xs text-muted">{L.count(items.length)}</p>
       </header>
+      {topic === "express-entry" && (
+        <div className="mb-8">
+          <ScoreCta l={l} from="news/express-entry" variant="banner" />
+        </div>
+      )}
       {!lead && <Notice>{L.empty}</Notice>}
       {lead && (
         <div className="grid gap-8">
@@ -229,8 +235,10 @@ function StoryPage({ l, s }: { l: Locale; s: Story }) {
                 </ul>
               </section>
             )}
+            {s.topic === "express-entry" && <ScoreCta l={l} from={`news/${s.slug}`} />}
             {tx.brief && <Paragraphs text={tx.brief} lang={tx.lang} />}
           </div>
+          {s.topic === "express-entry" && <ScoreStickyBar l={l} from={`news/${s.slug}`} />}
           <div className="max-w-prose rounded-lg bg-accent-soft p-4 text-sm leading-7">
             <div className="font-semibold">{L.source}</div>
             <a href={s.url} className="text-accent underline" lang="en">
