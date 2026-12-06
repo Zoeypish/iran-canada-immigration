@@ -51,3 +51,17 @@ export async function reviewCase(locale: string, status: string, form: FormData)
   revalidatePath("/[locale]/professionals", "page");
   back(locale, error?.message);
 }
+
+export async function updateLead(locale: string, form: FormData) {
+  const supabase = await adminClient();
+  const to = `/${locale === "en" ? "en" : "fa"}/admin/leads/`;
+  if (!supabase) redirect(`${to}?error=not%20admin`);
+  const status = str(form, "status", 20);
+  if (!["new", "contacted", "closed"].includes(status)) redirect(`${to}?error=bad%20status`);
+  const { error } = await supabase!
+    .from("members")
+    .update({ lead_status: status, admin_note: str(form, "note", 1000) || null })
+    .eq("id", str(form, "id", 64));
+  revalidatePath("/[locale]/admin/leads", "page");
+  redirect(`${to}${error ? `?error=${encodeURIComponent(error.message.slice(0, 200))}` : ""}${str(form, "qs", 300) && !error ? `?${str(form, "qs", 300)}` : ""}`);
+}

@@ -58,3 +58,53 @@ edit the email text).
   program, decision, month and a verification code are kept.
 - Professionals must confirm client consent and that names, UCI, application numbers, dates of
   birth, passport numbers and addresses are blacked out before uploading.
+
+# Score check sign-ups (one time, about 20 minutes)
+
+The score check at `/fa/score/` and `/en/score/` shows a score range to everyone and the exact
+score after a free, passwordless sign-up. Sign-ups appear in **Admin › Leads**. Until the steps
+below are done, the form still works and shows the range, but nobody can sign up.
+
+## A. Add the tables
+
+Supabase › **SQL Editor** › New query › paste the whole of `supabase/members.sql` › **Run**.
+It adds `members`, `assessments` and `members_consent_log`, each protected so a person sees only
+their own rows and only admins see everyone. Safe to run again.
+
+## B. Email sign-in (needs your own email sender)
+
+Supabase's built-in email only reaches addresses on your Supabase team, at most 2 an hour, so real
+visitors would never get their sign-in email. Use a free sender, for example Brevo (300 emails a day free):
+
+1. Create a Brevo account, add and verify your sender address (best: an address on your own domain,
+   once the domain is connected), then **SMTP & API › SMTP** › create an SMTP key.
+2. Supabase › **Authentication › Emails › SMTP Settings** › enable custom SMTP:
+   host `smtp-relay.brevo.com`, port `587`, username = your Brevo login, password = the SMTP key,
+   sender email = the verified address, sender name `FLYNORTH`.
+3. Supabase › **Authentication › Emails › Templates**: in both **Magic link** and **Confirm signup**,
+   add a line with the 6-digit code so people can type it instead of clicking:
+   `Your code: {{ .Token }}` (keep the existing link too).
+4. Supabase › **Authentication › Rate limits**: raise "emails sent per hour" to about 100.
+
+## C. Google sign-in (optional, recommended: one tap, no email needed)
+
+1. Google Cloud Console › APIs & Services › **Credentials** › Create credentials › OAuth client ID ›
+   Web application. Authorised redirect URI: `https://<your-project>.supabase.co/auth/v1/callback`
+   (Supabase shows the exact address on its Google provider page).
+2. Supabase › **Authentication › Sign In / Providers › Google** › enable, paste the client ID and secret.
+3. Vercel › Project › Settings › **Environment Variables**: add `NEXT_PUBLIC_AUTH_GOOGLE` = `on`, then redeploy.
+   (The Google button stays hidden until this is set.)
+
+## D. Delete inactive accounts after 2 years (the privacy page promises it)
+
+Supabase › SQL Editor, once:
+
+```sql
+create extension if not exists pg_cron;
+select cron.schedule('purge-inactive-members', '0 3 1 * *', 'select public.purge_inactive_members()');
+```
+
+## Keep Supabase awake
+
+The free plan pauses a project after 7 days without activity. While paused, sign-up and saved
+results stop working. Add the keep-alive job before you start marketing.

@@ -1,4 +1,5 @@
 import { privatePage } from "@/lib/seo";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Notice, PageTitle } from "@/components/ui";
 import { formatDate, formatMonth, type Locale } from "@/lib/i18n";
@@ -123,6 +124,9 @@ export default async function Admin({
   return (
     <div className="space-y-8">
       <PageTitle title={p.adminTitle} />
+      <Link href={`/${l}/admin/leads/`} className="inline-block rounded-lg bg-navy px-4 py-2 font-semibold text-on-navy">
+        {l === "fa" ? "سرنخ‌ها: ثبت‌نام‌های ارزیابی امتیاز" : "Leads: score check sign-ups"}
+      </Link>
       {actionError && <Notice tone="warn">{actionError}</Notice>}
       <section>
         <h2 className="mb-3 text-lg font-semibold">{p.pendingCases} ({cases?.length ?? 0})</h2>

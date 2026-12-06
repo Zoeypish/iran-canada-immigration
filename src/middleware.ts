@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Keeps the Supabase login session fresh on account and admin pages.
+// Keeps the Supabase login session fresh on account, results and admin pages.
 export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -21,4 +21,4 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/(fa|en)/pro/:path*", "/(fa|en)/admin/:path*", "/auth/:path*"] };
+export const config = { matcher: ["/(fa|en)/pro/:path*", "/(fa|en)/admin/:path*", "/(fa|en)/score/my-results/:path*", "/auth/:path*"] };

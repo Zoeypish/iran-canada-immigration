@@ -5,6 +5,11 @@ import { evaluate, toLevel, type Profile, type Skills, type Test } from "@/lib/e
 import { cutoffs, personas, personaProfile } from "@/lib/eligibility/data";
 import { EDU_LABELS, EDU_WHERE_LABELS, GROUP_LABELS, PROV_LABELS, STUDY_LABELS, TEST_LABELS, TIER_LABELS, el } from "@/lib/eligibility/labels";
 import { Results } from "./Results";
+import { Gate } from "@/components/score/Gate";
+import { resultsPath, savePending, useUnlocked } from "@/lib/score/pending";
+import { scoreRange } from "@/lib/score/quick";
+import { sl } from "@/lib/score/labels";
+import { supabaseConfigured } from "@/lib/supabase/config";
 
 type Lang = { test: Test; raw: [number, number, number, number] };
 type State = { p: Profile; eng: Lang; fre: Lang };
@@ -49,6 +54,9 @@ export function Calculator({ l }: { l: Locale }) {
 
   const profile: Profile = useMemo(() => ({ ...s.p, eng: levels(s.eng), fre: levels(s.fre) }), [s]);
   const result = useMemo(() => evaluate(profile, cutoffs), [profile]);
+  // Example profiles stay open to everyone; your own answers need a free account (soft gate).
+  const signedIn = useUnlocked();
+  const open = Boolean(example) || signedIn === true;
 
   useEffect(() => {
     if (example) return;
@@ -360,7 +368,25 @@ export function Calculator({ l }: { l: Locale }) {
       </form>
 
       <div id="results" aria-live="polite" className="min-w-0 scroll-mt-4">
-        <Results e={result} p={profile} l={l} />
+        {open ? (
+          <div className="grid gap-3">
+            {signedIn === true && supabaseConfigured && !example && (
+              <button
+                type="button"
+                onClick={() => {
+                  savePending({ kind: "detailed", profile, meta: { locale: l, source: `/${l}/eligibility/` } });
+                  window.location.href = resultsPath(l);
+                }}
+                className="w-fit rounded-lg border border-accent px-3 py-1.5 text-sm font-semibold text-accent"
+              >
+                {l === "fa" ? "ذخیره این نتیجه در «نتیجه‌های من»" : "Save this result to My results"}
+              </button>
+            )}
+            <Results e={result} p={profile} l={l} />
+          </div>
+        ) : signedIn === null ? null : (
+          <Gate l={l} base={{ kind: "detailed", profile, meta: { source: `/${l}/eligibility/` } }} title={sl(l).calcGateTitle} />
+        )}
       </div>
       <a
         href="#results"
@@ -368,7 +394,15 @@ export function Calculator({ l }: { l: Locale }) {
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
         <span>
-          {L.yourCrs}: <strong className="tabular-nums">{fmt(result.crs.total)}</strong> · FSW <strong className="tabular-nums">{fmt(result.fsw.score)}</strong>
+          {open ? (
+            <>
+              {L.yourCrs}: <strong className="tabular-nums">{fmt(result.crs.total)}</strong> · FSW <strong className="tabular-nums">{fmt(result.fsw.score)}</strong>
+            </>
+          ) : (
+            <>
+              {L.yourCrs}: <strong className="tabular-nums">{scoreRange(result.crs.total).map(fmt).join("–")}</strong>
+            </>
+          )}
         </span>
         <span className="font-semibold text-accent">{L.programs} ↓</span>
       </a>
