@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/news";
 import { Notice } from "@/components/ui";
 import { Calculator } from "@/components/eligibility/Calculator";
 import { Guides } from "@/components/eligibility/Guides";
+import { ScoreCta } from "@/components/score/ScoreCta";
 import { formatDate, t, type Locale } from "@/lib/i18n";
 import { cutoffs } from "@/lib/eligibility/data";
 import { el } from "@/lib/eligibility/labels";
@@ -48,6 +49,7 @@ export default async function EligibilityPage({ params }: { params: Promise<{ lo
         <strong>{l === "fa" ? "فقط برآورد. " : "Estimate only. "}</strong>
         {L.estimate} {L.checked}: {formatDate(cutoffs.checked_at, l)}.
       </Notice>
+      <ScoreCta l={l} from="eligibility" variant="banner" />
       <Calculator l={l} />
       <Guides l={l} current="" />
     </div>

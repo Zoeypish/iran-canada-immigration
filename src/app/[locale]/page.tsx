@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Notice } from "@/components/ui";
+import { ScoreCta } from "@/components/score/ScoreCta";
 import { LatestList, LeadStory, newsLabels, SectionHead, StoryCard, TopicStrip, topicPath } from "@/components/news";
 import { t, type Locale } from "@/lib/i18n";
 import { stories, storiesInTopic, TOPIC_KEYS, TOPICS } from "@/lib/news";
@@ -89,6 +90,9 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           </div>
         </section>
       )}
+      <div className="mt-8">
+        <ScoreCta l={l} from="home" variant="banner" />
+      </div>
       <div className="mt-10 grid gap-10">
         {rows.map((r) => (
           <section key={r.key} aria-labelledby={`row-${r.key}`}>

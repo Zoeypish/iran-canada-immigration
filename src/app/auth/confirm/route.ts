@@ -15,7 +15,13 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const nextParam = searchParams.get("next") ?? "/fa/pro/dashboard/";
   const next = /^\/(fa|en)\//.test(nextParam) ? nextParam : "/fa/pro/dashboard/";
-  const login = (flag: string) => NextResponse.redirect(new URL(`${next.slice(0, 3)}/pro/login/?${flag}`, origin));
+  // Score check sign-ins go back to their results page (which carries the saved answers) and
+  // offer the sign-in form again there; professional sign-ins go to the professional login.
+  const scoreFlow = /^\/(fa|en)\/score\//.test(next);
+  const login = (flag: string) =>
+    NextResponse.redirect(
+      new URL(scoreFlow ? `${next}${next.includes("?") ? "&" : "?"}signin=failed` : `${next.slice(0, 3)}/pro/login/?${flag}`, origin),
+    );
 
   // Supabase reports a bad or expired link with error params instead of a code.
   if (searchParams.get("error") || searchParams.get("error_code")) {

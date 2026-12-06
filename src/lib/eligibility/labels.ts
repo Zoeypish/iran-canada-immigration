@@ -8,7 +8,7 @@ export const EL = {
     description:
       "امتیاز اکسپرس انتری (CRS) و جدول ۶۷ امتیازی را با قوانین جدید ۳ نوامبر ۲۰۲۶ محاسبه کنید و ببینید با آخرین حد نصاب دعوت‌ها، کدام برنامه فدرال و استانی برای شما مناسب است.",
     intro:
-      "به چند سؤال جواب دهید. امتیاز شما را با جدول‌های رسمی اکسپرس انتری و استان‌ها محاسبه می‌کنیم و با امتیاز آخرین نفر دعوت‌شده در دعوت‌های اخیر مقایسه می‌کنیم. هیچ اطلاعاتی از مرورگر شما خارج نمی‌شود.",
+      "به چند سؤال جواب دهید. امتیاز شما را با جدول‌های رسمی اکسپرس انتری و استان‌ها محاسبه می‌کنیم و با امتیاز آخرین نفر دعوت‌شده در دعوت‌های اخیر مقایسه می‌کنیم. محاسبه در مرورگر شما انجام می‌شود؛ برای دیدن امتیاز دقیق، یک حساب رایگان می‌سازید و نتیجه ذخیره می‌شود. نمونه‌ها را بدون ثبت‌نام ببینید.",
     estimate:
       "این فقط یک برآورد بر اساس قوانین عمومی و دعوت‌های اخیر است، مشاوره حقوقی نیست و دعوت‌نامه را تضمین نمی‌کند. قوانین و حد نصاب‌ها مرتب تغییر می‌کنند.",
     tryExample: "یک نمونه را امتحان کنید",
@@ -82,7 +82,7 @@ export const EL = {
     description:
       "Calculate your Express Entry CRS score and FSW 67 points under the rules in force since 3 Nov 2026, and see which federal and provincial programs fit you against the latest draw cutoffs.",
     intro:
-      "Answer a few questions. We score you with the official Express Entry and provincial grids and compare you with the last person invited in recent draws. Nothing you enter leaves your browser.",
+      "Answer a few questions. We score you with the official Express Entry and provincial grids and compare you with the last person invited in recent draws. The scoring runs in your browser; to see your exact score you create a free account and your result is saved. Examples are open without signing up.",
     estimate:
       "This is an estimate based on public rules and recent draws. It is not legal advice and does not guarantee an invitation. Rules and cutoffs change often.",
     tryExample: "Try an example person",
