@@ -1,7 +1,7 @@
 {
   "source": "Unsplash",
   "licence": "https://unsplash.com/license",
-  "built_at": "2026-12-05T19:26:58+00:00",
+  "built_at": "2026-12-06T19:26:35+00:00",
   "group_built": {
     "express-entry": "2026-12-03T19:43:26+00:00",
     "study": "2026-12-03T19:43:27+00:00",
@@ -21,7 +21,9 @@
     "nova-scotia": "2026-12-05T19:26:56+00:00",
     "prince-edward-island": "2026-12-05T19:26:57+00:00",
     "newfoundland-and-labrador": "2026-12-05T19:26:57+00:00",
-    "yukon": "2026-12-05T19:26:58+00:00"
+    "yukon": "2026-12-05T19:26:58+00:00",
+    "northwest-territories": "2026-12-06T19:26:34+00:00",
+    "nunavut": "2026-12-06T19:26:35+00:00"
   },
   "groups": {
     "express-entry": [
@@ -1180,6 +1182,130 @@
         "page_url": "https://unsplash.com/photos/green-trees-near-lake-during-daytime-TWCOImJe0V4",
         "color": "#f3f3f3",
         "download_location": "https://api.unsplash.com/photos/TWCOImJe0V4/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Nnx8eXVrb24lMjBsYW5kc2NhcGV8ZW58MXwwfHx8MTc5NjQ5ODgxOHww"
+      }
+    ],
+    "northwest-territories": [
+      {
+        "id": "dQwijI66_Jw",
+        "src": "https://images.unsplash.com/photo-1525177089949-b1488a0ea5b6?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8MXx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww&ixlib=rb-4.1.0",
+        "alt": "lighted tipi tent under green Northern lights",
+        "photographer": "Emily Hon",
+        "photographer_url": "https://unsplash.com/@emily913",
+        "page_url": "https://unsplash.com/photos/lighted-tipi-tent-under-green-northern-lights-dQwijI66_Jw",
+        "color": "#262626",
+        "download_location": "https://api.unsplash.com/photos/dQwijI66_Jw/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8MXx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww"
+      },
+      {
+        "id": "ttYfKlbhr5U",
+        "src": "https://images.unsplash.com/photo-1576377984262-bbc69545fe29?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Mnx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww&ixlib=rb-4.1.0",
+        "alt": "man standing on snow field with trees under Aurora borealis",
+        "photographer": "kwan fung",
+        "photographer_url": "https://unsplash.com/@kwan_fvng",
+        "page_url": "https://unsplash.com/photos/man-standing-on-snow-field-with-trees-under-aurora-borealis-ttYfKlbhr5U",
+        "color": "#0c260c",
+        "download_location": "https://api.unsplash.com/photos/ttYfKlbhr5U/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Mnx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww"
+      },
+      {
+        "id": "nPpzM8fpz5U",
+        "src": "https://images.unsplash.com/photo-1634471822335-cefa9ba05277?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8M3x8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww&ixlib=rb-4.1.0",
+        "alt": "a couple of teepees that are sitting in the grass",
+        "photographer": "Ken Cheung",
+        "photographer_url": "https://unsplash.com/@kencheungphoto",
+        "page_url": "https://unsplash.com/photos/a-couple-of-teepees-that-are-sitting-in-the-grass-nPpzM8fpz5U",
+        "color": "#262626",
+        "download_location": "https://api.unsplash.com/photos/nPpzM8fpz5U/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8M3x8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww"
+      },
+      {
+        "id": "uH-xG9sqnSQ",
+        "src": "https://images.unsplash.com/photo-1695353638926-cc1a88257920?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8NHx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww&ixlib=rb-4.1.0",
+        "alt": "an aerial view of a lake surrounded by trees",
+        "photographer": "Luke Moore",
+        "photographer_url": "https://unsplash.com/@chasingluke",
+        "page_url": "https://unsplash.com/photos/an-aerial-view-of-a-lake-surrounded-by-trees-uH-xG9sqnSQ",
+        "color": "#262626",
+        "download_location": "https://api.unsplash.com/photos/uH-xG9sqnSQ/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8NHx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww"
+      },
+      {
+        "id": "VpTGCK6zsp4",
+        "src": "https://images.unsplash.com/photo-1579308900639-ef46ca852d4e?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8NXx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww&ixlib=rb-4.1.0",
+        "alt": "green aurora lights",
+        "photographer": "Lotus Raphael",
+        "photographer_url": "https://unsplash.com/@raphaelo",
+        "page_url": "https://unsplash.com/photos/green-aurora-lights-VpTGCK6zsp4",
+        "color": "#262640",
+        "download_location": "https://api.unsplash.com/photos/VpTGCK6zsp4/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8NXx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww"
+      },
+      {
+        "id": "s_GW8R4xEto",
+        "src": "https://images.unsplash.com/photo-1515467135277-8e8dcd900d44?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Nnx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww&ixlib=rb-4.1.0",
+        "alt": "pack of wolves sleighing on snowy ground",
+        "photographer": "Priscilla Du Preez 🇨🇦",
+        "photographer_url": "https://unsplash.com/@priscilladupreez",
+        "page_url": "https://unsplash.com/photos/pack-of-wolves-sleighing-on-snowy-ground-s_GW8R4xEto",
+        "color": "#f3f3f3",
+        "download_location": "https://api.unsplash.com/photos/s_GW8R4xEto/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Nnx8eWVsbG93a25pZmV8ZW58MXwwfHx8MTc5NjU4NTE5NHww"
+      }
+    ],
+    "nunavut": [
+      {
+        "id": "NDgzYDEx1aE",
+        "src": "https://images.unsplash.com/photo-1615508448383-a2a7d4a41522?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8MXx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA&ixlib=rb-4.1.0",
+        "alt": "snow covered mountain under blue sky during daytime",
+        "photographer": "Isaac Demeester",
+        "photographer_url": "https://unsplash.com/@demeester",
+        "page_url": "https://unsplash.com/photos/snow-covered-mountain-under-blue-sky-during-daytime-NDgzYDEx1aE",
+        "color": "#8ca6c0",
+        "download_location": "https://api.unsplash.com/photos/NDgzYDEx1aE/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8MXx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA"
+      },
+      {
+        "id": "ywhsLZhQOac",
+        "src": "https://images.unsplash.com/photo-1621435024129-f98175f9038a?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Mnx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA&ixlib=rb-4.1.0",
+        "alt": "brown rocky mountain beside blue sea under blue sky during daytime",
+        "photographer": "Isaac Demeester",
+        "photographer_url": "https://unsplash.com/@demeester",
+        "page_url": "https://unsplash.com/photos/brown-rocky-mountain-beside-blue-sea-under-blue-sky-during-daytime-ywhsLZhQOac",
+        "color": "#a6c0d9",
+        "download_location": "https://api.unsplash.com/photos/ywhsLZhQOac/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Mnx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA"
+      },
+      {
+        "id": "DPWOAzndmL4",
+        "src": "https://images.unsplash.com/photo-1570669405132-f4771bdf399a?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8M3x8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA&ixlib=rb-4.1.0",
+        "alt": "green grass field near body of water",
+        "photographer": "Isaac Demeester",
+        "photographer_url": "https://unsplash.com/@demeester",
+        "page_url": "https://unsplash.com/photos/green-grass-field-near-body-of-water-DPWOAzndmL4",
+        "color": "#d9f3f3",
+        "download_location": "https://api.unsplash.com/photos/DPWOAzndmL4/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8M3x8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA"
+      },
+      {
+        "id": "Fe7Q00S2h-A",
+        "src": "https://images.unsplash.com/photo-1570668714262-f99d22c10874?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8NHx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA&ixlib=rb-4.1.0",
+        "alt": "aerial photography of mountain during daytime",
+        "photographer": "Isaac Demeester",
+        "photographer_url": "https://unsplash.com/@demeester",
+        "page_url": "https://unsplash.com/photos/aerial-photography-of-mountain-during-daytime-Fe7Q00S2h-A",
+        "color": "#8cc0d9",
+        "download_location": "https://api.unsplash.com/photos/Fe7Q00S2h-A/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8NHx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA"
+      },
+      {
+        "id": "oSGDYuRVOwM",
+        "src": "https://images.unsplash.com/photo-1613238863684-d4490631ca54?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8NXx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA&ixlib=rb-4.1.0",
+        "alt": "gray and white mountain under white cloudy sky during daytime",
+        "photographer": "Isaac Demeester",
+        "photographer_url": "https://unsplash.com/@demeester",
+        "page_url": "https://unsplash.com/photos/gray-and-white-mountain-under-white-cloudy-sky-during-daytime-oSGDYuRVOwM",
+        "color": "#f3f3f3",
+        "download_location": "https://api.unsplash.com/photos/oSGDYuRVOwM/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8NXx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA"
+      },
+      {
+        "id": "KuODZUlkhM4",
+        "src": "https://images.unsplash.com/photo-1479819893311-9c362f79976e?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Nnx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA&ixlib=rb-4.1.0",
+        "alt": "gray cliff beside body of water covered by fog",
+        "photographer": "Jennifer Latuperisa-Andresen",
+        "photographer_url": "https://unsplash.com/@fraumuksch",
+        "page_url": "https://unsplash.com/photos/gray-cliff-beside-body-of-water-covered-by-fog-KuODZUlkhM4",
+        "color": "#737373",
+        "download_location": "https://api.unsplash.com/photos/KuODZUlkhM4/download?ixid=M3wxMTUyMjYxfDB8MXxzZWFyY2h8Nnx8bnVuYXZ1dCUyMGFyY3RpY3xlbnwxfDB8fHwxNzk2NTg1MTk1fDA"
       }
     ]
   }

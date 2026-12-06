@@ -1,9 +1,9 @@
 {
-  "built_at": "2026-12-05T19:26:54+00:00",
+  "built_at": "2026-12-06T19:26:34+00:00",
   "provinces": {
     "ontario": {
       "source": "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp-invitations-apply",
-      "checked_at": "2026-12-05T19:26:52+00:00",
+      "checked_at": "2026-12-06T19:26:31+00:00",
       "status": "ok",
       "draws": [
         {
@@ -187,11 +187,11 @@
           "min_score": 33
         }
       ],
-      "updated_at": "2026-12-05T19:26:52+00:00"
+      "updated_at": "2026-12-06T19:26:32+00:00"
     },
     "british-columbia": {
       "source": "https://www.welcomebc.ca/immigrate-to-b-c/invitations-to-apply",
-      "checked_at": "2026-12-05T19:26:52+00:00",
+      "checked_at": "2026-12-06T19:26:32+00:00",
       "status": "ok",
       "draws": [
         {
@@ -375,11 +375,11 @@
           "min_score": 115
         }
       ],
-      "updated_at": "2026-12-05T19:26:53+00:00"
+      "updated_at": "2026-12-06T19:26:33+00:00"
     },
     "alberta": {
       "source": "https://www.alberta.ca/aaip-processing-information",
-      "checked_at": "2026-12-05T19:26:53+00:00",
+      "checked_at": "2026-12-06T19:26:33+00:00",
       "status": "ok",
       "draws": [
         {
@@ -563,65 +563,65 @@
           "min_score": null
         }
       ],
-      "updated_at": "2026-12-05T19:26:53+00:00"
+      "updated_at": "2026-12-06T19:26:33+00:00"
     },
     "saskatchewan": {
       "source": "https://www.saskatchewan.ca/worker-eoi",
-      "checked_at": "2026-12-05T19:26:53+00:00",
+      "checked_at": "2026-12-06T19:26:33+00:00",
       "status": "no_table",
       "draws": []
     },
     "manitoba": {
       "source": "https://immigratemanitoba.com/draws/",
-      "checked_at": "2026-12-05T19:26:53+00:00",
+      "checked_at": "2026-12-06T19:26:33+00:00",
       "status": "no_table",
       "draws": []
     },
     "quebec": {
       "source": "",
-      "checked_at": "2026-12-05T19:26:54+00:00",
+      "checked_at": "2026-12-06T19:26:34+00:00",
       "status": "no_source",
       "draws": []
     },
     "nova-scotia": {
       "source": "",
-      "checked_at": "2026-12-05T19:26:54+00:00",
+      "checked_at": "2026-12-06T19:26:34+00:00",
       "status": "no_source",
       "draws": []
     },
     "new-brunswick": {
       "source": "",
-      "checked_at": "2026-12-05T19:26:54+00:00",
+      "checked_at": "2026-12-06T19:26:34+00:00",
       "status": "no_source",
       "draws": []
     },
     "prince-edward-island": {
       "source": "",
-      "checked_at": "2026-12-05T19:26:54+00:00",
+      "checked_at": "2026-12-06T19:26:34+00:00",
       "status": "no_source",
       "draws": []
     },
     "newfoundland-and-labrador": {
       "source": "",
-      "checked_at": "2026-12-05T19:26:54+00:00",
+      "checked_at": "2026-12-06T19:26:34+00:00",
       "status": "no_source",
       "draws": []
     },
     "yukon": {
       "source": "",
-      "checked_at": "2026-12-05T19:26:54+00:00",
+      "checked_at": "2026-12-06T19:26:34+00:00",
       "status": "no_source",
       "draws": []
     },
     "northwest-territories": {
       "source": "",
-      "checked_at": "2026-12-05T19:26:54+00:00",
+      "checked_at": "2026-12-06T19:26:34+00:00",
       "status": "no_source",
       "draws": []
     },
     "nunavut": {
       "source": "",
-      "checked_at": "2026-12-05T19:26:54+00:00",
+      "checked_at": "2026-12-06T19:26:34+00:00",
       "status": "no_source",
       "draws": []
     }
