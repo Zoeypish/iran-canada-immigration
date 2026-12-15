@@ -414,7 +414,7 @@ export default async function MedicalRoadmap({ params }: { params: Promise<{ loc
       />
 
       <header>
-        <Breadcrumbs items={[{ name: t(l).siteShort, href: `/${l}/` }, { name: l === "fa" ? "نقشه راه پزشکان" : "Roadmap for doctors" }]} />
+        <Breadcrumbs items={[{ name: t(l).siteShort, href: `/${l}/` }, { name: t(l).nav.doctors }]} />
         <h1 className="max-w-4xl text-2xl font-bold leading-snug md:text-3xl">{C.h1}</h1>
         <p className="mt-3 max-w-3xl leading-8 text-muted">{C.lead}</p>
         <p className="mt-2 text-sm text-muted">

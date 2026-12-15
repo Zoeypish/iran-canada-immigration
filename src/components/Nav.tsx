@@ -36,6 +36,7 @@ export function Nav({ locale }: { locale: Locale }) {
     ["", d.nav.news],
     ["statistics/", d.nav.dashboard],
     ["eligibility/", el(locale).nav],
+    ["medical-roadmap/", d.nav.doctors],
     ["directory/", d.nav.directory],
     ["about/", d.nav.about],
   ] as const;

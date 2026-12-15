@@ -83,7 +83,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                   ["directory/", d.nav.directory],
                   ["screening/", d.nav.screening],
                   ["score/", l === "fa" ? "ارزیابی امتیاز" : "Score check"],
-                  ["medical-roadmap/", l === "fa" ? "نقشه راه پزشکان" : "Roadmap for doctors"],
+                  ["medical-roadmap/", d.nav.doctors],
                   ["about/", d.nav.about],
                   ["privacy/", l === "fa" ? "حریم خصوصی" : "Privacy"],
                 ].map(([href, label]) => (
