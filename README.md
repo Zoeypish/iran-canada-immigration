@@ -37,7 +37,7 @@ python scripts/ingest/ingest_csv.py   # needs internet access to ircc.canada.ca
 
 Deployed on Vercel from `main`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel for the professional accounts (see `supabase/SETUP.md`). Without them the rest of the site still works.
 
-Set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) once a custom domain is connected. Canonical links, language links, the sitemaps (`/sitemap.xml`, `/news-sitemap.xml`), RSS feeds (`/fa/news/rss.xml`, `/en/news/rss.xml`) and share previews all use it.
+The public address is `https://www.iranflynorth.com` (the bare domain and the old `iran-canada-immigration.vercel.app` address redirect there permanently). `NEXT_PUBLIC_SITE_URL` in Vercel overrides it; leave it unset or set it to that address. Canonical links, language links, the sitemaps (`/sitemap.xml`, `/news-sitemap.xml`), RSS feeds (`/fa/news/rss.xml`, `/en/news/rss.xml`) and share previews all use it.
 
 ## Ground rules
 
