@@ -18,8 +18,8 @@ accounts, the database and private file storage.
 ## 3. Email links
 
 1. Open **Authentication** > **URL Configuration**.
-2. Set **Site URL** to `https://iran-canada-immigration.vercel.app`.
-3. Under **Redirect URLs** click **Add URL** and add `https://iran-canada-immigration.vercel.app/**`
+2. Set **Site URL** to `https://www.iranflynorth.com`.
+3. Under **Redirect URLs** click **Add URL** and add `https://www.iranflynorth.com/**`
    (with the two stars at the end, so the confirmation link can come back to any page of the site).
 
 You do **not** need to change the email templates. The site works with Supabase's default

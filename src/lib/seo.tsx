@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { locales, t, type Locale } from "@/lib/i18n";
 
-// The public address of the site. Set NEXT_PUBLIC_SITE_URL in Vercel once a custom
-// domain is connected; every canonical, sitemap and share link follows it.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://iran-canada-immigration.vercel.app").replace(/\/$/, "");
+// The public address of the site (custom domain since Dec 2026). NEXT_PUBLIC_SITE_URL in
+// Vercel can override it; every canonical, sitemap and share link follows it.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.iranflynorth.com").replace(/\/$/, "");
 
 export const abs = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
