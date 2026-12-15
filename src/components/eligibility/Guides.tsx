@@ -31,6 +31,11 @@ export function Guides({ l, current }: { l: Locale; current?: string }) {
           <li>{link("", L.nav)}</li>
           <li>{link("crs/", L.crsGuide)}</li>
           <li>{link("fsw-67-points/", L.fswGuide)}</li>
+          <li>
+            <Link href={`/${l}/medical-roadmap/`} className="text-accent hover:underline">
+              {l === "fa" ? "نقشه راه دانشجویان پزشکی ایرانی" : "Roadmap for Iranian medical students"}
+            </Link>
+          </li>
         </ul>
       </div>
       <div>
