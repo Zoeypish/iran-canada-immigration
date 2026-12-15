@@ -7,7 +7,7 @@ import { personas, PROGRAM_PAGES } from "@/lib/eligibility/data";
 
 // Every public page in both languages, each listing its twin (hreflang) so search
 // engines pair the Persian and English versions.
-const STATIC_PAGES = ["", "statistics/", "provinces/", "directory/", "professionals/", "screening/", "about/", "privacy/"];
+const STATIC_PAGES = ["", "statistics/", "provinces/", "directory/", "professionals/", "screening/", "about/", "privacy/", "medical-roadmap/"];
 
 function entry(rest: string, opts: Partial<MetadataRoute.Sitemap[number]> = {}, langs = locales as readonly string[]) {
   const languages = Object.fromEntries(langs.map((l) => [l, abs(`/${l}/${rest}`)]));
