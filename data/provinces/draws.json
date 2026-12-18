@@ -1,9 +1,9 @@
 {
-  "built_at": "2026-12-17T17:16:52+00:00",
+  "built_at": "2026-12-18T16:51:49+00:00",
   "provinces": {
     "ontario": {
       "source": "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp-invitations-apply",
-      "checked_at": "2026-12-17T17:16:50+00:00",
+      "checked_at": "2026-12-18T16:51:47+00:00",
       "status": "ok",
       "draws": [
         {
@@ -187,13 +187,19 @@
           "min_score": 33
         }
       ],
-      "updated_at": "2026-12-17T17:16:51+00:00"
+      "updated_at": "2026-12-18T16:51:47+00:00"
     },
     "british-columbia": {
       "source": "https://www.welcomebc.ca/immigrate-to-b-c/invitations-to-apply",
-      "checked_at": "2026-12-17T17:16:51+00:00",
+      "checked_at": "2026-12-18T16:51:47+00:00",
       "status": "ok",
       "draws": [
+        {
+          "date": "2026-12-17",
+          "stream": "",
+          "invited": 106,
+          "min_score": 87
+        },
         {
           "date": "2026-12-15",
           "stream": "Base",
@@ -367,21 +373,33 @@
           "stream": "Base",
           "invited": 14,
           "min_score": 115
-        },
-        {
-          "date": "2026-03-10",
-          "stream": "Base",
-          "invited": 7,
-          "min_score": 117
         }
       ],
-      "updated_at": "2026-12-17T17:16:51+00:00"
+      "updated_at": "2026-12-18T16:51:48+00:00"
     },
     "alberta": {
       "source": "https://www.alberta.ca/aaip-processing-information",
-      "checked_at": "2026-12-17T17:16:51+00:00",
+      "checked_at": "2026-12-18T16:51:48+00:00",
       "status": "ok",
       "draws": [
+        {
+          "date": "2026-12-17",
+          "stream": "Alberta Express Entry Stream – Priority Sectors (General)",
+          "invited": 58,
+          "min_score": null
+        },
+        {
+          "date": "2026-12-16",
+          "stream": "Rural Renewal Stream",
+          "invited": 52,
+          "min_score": null
+        },
+        {
+          "date": "2026-12-15",
+          "stream": "Alberta Opportunity Stream",
+          "invited": 55,
+          "min_score": null
+        },
         {
           "date": "2026-12-01",
           "stream": "Alberta Opportunity Stream",
@@ -543,85 +561,67 @@
           "stream": "Dedicated Health Care Pathway – Express Entry",
           "invited": 60,
           "min_score": null
-        },
-        {
-          "date": "2026-09-03",
-          "stream": "Alberta Express Entry Stream – Accelerated Tech Pathway",
-          "invited": 60,
-          "min_score": null
-        },
-        {
-          "date": "2026-09-01",
-          "stream": "Alberta Opportunity Stream",
-          "invited": 56,
-          "min_score": null
-        },
-        {
-          "date": "2026-08-19",
-          "stream": "Dedicated Health Care Pathway – non-Express Entry",
-          "invited": 60,
-          "min_score": null
         }
       ],
-      "updated_at": "2026-12-17T17:16:51+00:00"
+      "updated_at": "2026-12-18T16:51:48+00:00"
     },
     "saskatchewan": {
       "source": "https://www.saskatchewan.ca/worker-eoi",
-      "checked_at": "2026-12-17T17:16:51+00:00",
+      "checked_at": "2026-12-18T16:51:48+00:00",
       "status": "no_table",
       "draws": []
     },
     "manitoba": {
       "source": "https://immigratemanitoba.com/draws/",
-      "checked_at": "2026-12-17T17:16:51+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_table",
       "draws": []
     },
     "quebec": {
       "source": "",
-      "checked_at": "2026-12-17T17:16:52+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_source",
       "draws": []
     },
     "nova-scotia": {
       "source": "",
-      "checked_at": "2026-12-17T17:16:52+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_source",
       "draws": []
     },
     "new-brunswick": {
       "source": "",
-      "checked_at": "2026-12-17T17:16:52+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_source",
       "draws": []
     },
     "prince-edward-island": {
       "source": "",
-      "checked_at": "2026-12-17T17:16:52+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_source",
       "draws": []
     },
     "newfoundland-and-labrador": {
       "source": "",
-      "checked_at": "2026-12-17T17:16:52+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_source",
       "draws": []
     },
     "yukon": {
       "source": "",
-      "checked_at": "2026-12-17T17:16:52+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_source",
       "draws": []
     },
     "northwest-territories": {
       "source": "",
-      "checked_at": "2026-12-17T17:16:52+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_source",
       "draws": []
     },
     "nunavut": {
       "source": "",
-      "checked_at": "2026-12-17T17:16:52+00:00",
+      "checked_at": "2026-12-18T16:51:49+00:00",
       "status": "no_source",
       "draws": []
     }

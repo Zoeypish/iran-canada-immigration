@@ -1,7 +1,22 @@
 {
   "source": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom",
-  "fetched_at": "2026-12-17T17:16:50+00:00",
+  "fetched_at": "2026-12-18T16:51:47+00:00",
   "items": [
+    {
+      "id": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/12/statement-on-international-migrants-day.html",
+      "title_en": "Statement on International Migrants Day",
+      "summary_en": "“Here in Canada and around the world, migration shapes lives, families and communities in countless ways. For many people, leaving home isn’t a choice they make freely, but an imperative arising from conflict, persecution or crisis. For others, immigrating to another country offers a chance to reunite with loved ones, pursue new opportunities or build a better future. Whatever the motivation for their journey, migrants bring valuable skills, experience and perspectives to the countries where they settle and make valuable contributions to our economies and society.\"",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/12/statement-on-international-migrants-day.html",
+      "published": "2026-12-18",
+      "title_fa": "",
+      "summary_fa": "",
+      "tags": [],
+      "reviewed": false,
+      "relevant": true,
+      "topic": "policy",
+      "provinces": [],
+      "slug": "statement-on-international-migrants-day"
+    },
     {
       "id": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html",
       "title_en": "Building a stronger Canada through a well-managed, predictable immigration system",
