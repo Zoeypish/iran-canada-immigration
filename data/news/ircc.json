@@ -1,6 +1,6 @@
 {
   "source": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom",
-  "fetched_at": "2026-12-18T16:51:47+00:00",
+  "fetched_at": "2026-12-19T15:58:48+00:00",
   "items": [
     {
       "id": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/12/statement-on-international-migrants-day.html",
