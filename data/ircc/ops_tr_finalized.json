@@ -5,7 +5,7 @@
   "source_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/Open%20Data%20-%20OPS%20TR%20Processed%20en.xlsx",
   "dataset_page": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
   "licence": "Open Government Licence - Canada",
-  "fetched_at": "2026-12-02T21:09:13+00:00",
+  "fetched_at": "2026-12-20T16:25:08+00:00",
   "sheet": "Page",
   "row_label": "Iran",
   "points": [
@@ -107,15 +107,15 @@
     },
     {
       "month": "2025-01",
-      "count": 18290
+      "count": 18285
     },
     {
       "month": "2025-02",
-      "count": 14670
+      "count": 14665
     },
     {
       "month": "2025-03",
-      "count": 15415
+      "count": 15405
     },
     {
       "month": "2025-04",
@@ -127,11 +127,11 @@
     },
     {
       "month": "2025-06",
-      "count": 8245
+      "count": 8240
     },
     {
       "month": "2025-07",
-      "count": 8245
+      "count": 8240
     },
     {
       "month": "2025-08",
@@ -139,11 +139,11 @@
     },
     {
       "month": "2025-09",
-      "count": 8370
+      "count": 8365
     },
     {
       "month": "2025-10",
-      "count": 8630
+      "count": 8620
     },
     {
       "month": "2025-11",
@@ -151,43 +151,47 @@
     },
     {
       "month": "2025-12",
-      "count": 7395
+      "count": 7390
     },
     {
       "month": "2026-01",
-      "count": 6945
+      "count": 6930
     },
     {
       "month": "2026-02",
-      "count": 6990
+      "count": 6975
     },
     {
       "month": "2026-03",
-      "count": 5100
+      "count": 5090
     },
     {
       "month": "2026-04",
-      "count": 3585
+      "count": 3565
     },
     {
       "month": "2026-05",
-      "count": 4240
+      "count": 4235
     },
     {
       "month": "2026-06",
-      "count": 4790
+      "count": 4780
     },
     {
       "month": "2026-07",
-      "count": 5365
+      "count": 5355
     },
     {
       "month": "2026-08",
-      "count": 4880
+      "count": 4870
     },
     {
       "month": "2026-09",
-      "count": 4960
+      "count": 4940
+    },
+    {
+      "month": "2026-10",
+      "count": 5105
     }
   ]
 }

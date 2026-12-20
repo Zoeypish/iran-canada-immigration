@@ -5,7 +5,7 @@
   "source_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/Open%20Data%20-%20OPS%20TR%20Approved%20en.xlsx",
   "dataset_page": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
   "licence": "Open Government Licence - Canada",
-  "fetched_at": "2026-12-02T21:09:14+00:00",
+  "fetched_at": "2026-12-20T16:25:09+00:00",
   "sheet": "Page",
   "row_label": "Iran",
   "points": [
@@ -115,7 +115,7 @@
     },
     {
       "month": "2025-03",
-      "count": 9915
+      "count": 9910
     },
     {
       "month": "2025-04",
@@ -123,7 +123,7 @@
     },
     {
       "month": "2025-05",
-      "count": 6305
+      "count": 6300
     },
     {
       "month": "2025-06",
@@ -143,15 +143,15 @@
     },
     {
       "month": "2025-10",
-      "count": 5620
+      "count": 5610
     },
     {
       "month": "2025-11",
-      "count": 4960
+      "count": 4955
     },
     {
       "month": "2025-12",
-      "count": 4885
+      "count": 4880
     },
     {
       "month": "2026-01",
@@ -167,7 +167,7 @@
     },
     {
       "month": "2026-04",
-      "count": 1745
+      "count": 1740
     },
     {
       "month": "2026-05",
@@ -187,7 +187,11 @@
     },
     {
       "month": "2026-09",
-      "count": 2145
+      "count": 2135
+    },
+    {
+      "month": "2026-10",
+      "count": 2445
     }
   ]
 }

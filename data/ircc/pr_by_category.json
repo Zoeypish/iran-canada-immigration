@@ -6,7 +6,7 @@
   "dataset_page": "https://open.canada.ca/data/en/dataset/f7e5498e-0ad8-4417-85c9-9b8aff9b9eda",
   "licence": "Open Government Licence - Canada",
   "note": "IRCC rounds these figures to the nearest 5 and hides values from 0 to 5, so totals are approximate.",
-  "fetched_at": "2026-12-02T21:09:08+00:00",
+  "fetched_at": "2026-12-20T16:25:02+00:00",
   "columns_used": {
     "country": "EN_COUNTRY_OF_CITIZENSHIP",
     "year": "EN_YEAR",
@@ -578,6 +578,10 @@
     {
       "month": "2026-09",
       "count": 1420
+    },
+    {
+      "month": "2026-10",
+      "count": 1430
     }
   ],
   "by_category": [
@@ -794,17 +798,17 @@
     {
       "year": 2026,
       "category": "Economic",
-      "count": 1885
+      "count": 2255
     },
     {
       "year": 2026,
       "category": "Resettled Refugee & Protected Person in Canada",
-      "count": 5740
+      "count": 6705
     },
     {
       "year": 2026,
       "category": "Sponsored Family",
-      "count": 955
+      "count": 1050
     }
   ]
 }
