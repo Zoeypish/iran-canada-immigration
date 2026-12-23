@@ -106,5 +106,10 @@ select cron.schedule('purge-inactive-members', '0 3 1 * *', 'select public.purge
 
 ## Keep Supabase awake
 
-The free plan pauses a project after 7 days without activity. While paused, sign-up and saved
-results stop working. Add the keep-alive job before you start marketing.
+The free plan pauses a project that gets too little database activity for 7 days. While paused,
+sign-up and saved results stop working. The **Keep Supabase awake** GitHub Actions job prevents
+this: every 6 hours it opens `/api/keep-alive/` on the site, which reads the database. It needs no
+extra keys. If the job fails, the database is not answering.
+
+If the project does get paused: Supabase dashboard › the project › **Resume project** (possible for
+1 year, data is kept). Then GitHub › **Actions** › Keep Supabase awake › **Run workflow** to check it.
