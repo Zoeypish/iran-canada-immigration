@@ -34,7 +34,7 @@ edit the email text).
 1. In Supabase open **Project Settings** > **API**. Copy the **Project URL** and the
    **anon / publishable** key. (Never copy the `service_role` key anywhere.)
 2. In Vercel open the project > **Settings** > **Environment Variables** and add:
-   - `NEXT_PUBLIC_SUPABASE_URL` = the Project URL
+   - `NEXT_PUBLIC_SUPABASE_URL` = the Project URL, ending in `.supabase.co` (without `/rest/v1/`)
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the anon key
 3. In Vercel open **Deployments**, click the three dots on the latest one > **Redeploy**.
 
