@@ -1,7 +1,22 @@
 {
   "source": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom",
-  "fetched_at": "2026-12-31T18:55:09+00:00",
+  "fetched_at": "2027-01-01T18:57:22+00:00",
   "items": [
+    {
+      "id": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/12/celebrating-the-80th-anniversary-of-the-canadian-citizenship-act.html",
+      "title_en": "Celebrating the 80th Anniversary of the Canadian Citizenship Act",
+      "summary_en": "Canada made history by becoming the first Commonwealth country to establish its own citizenship. Eighty years later, Canadian citizenship remains a powerful symbol of belonging and common purpose. It brings together people from many backgrounds through our shared values of freedom, equality, inclusion and opportunity.",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/12/celebrating-the-80th-anniversary-of-the-canadian-citizenship-act.html",
+      "published": "2027-01-01",
+      "title_fa": "",
+      "summary_fa": "",
+      "tags": [],
+      "reviewed": false,
+      "relevant": true,
+      "topic": "citizenship",
+      "provinces": [],
+      "slug": "celebrating-the-80th-anniversary-of-the-canadian-citizenship-act"
+    },
     {
       "id": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/12/statement-on-international-migrants-day.html",
       "title_en": "Statement on International Migrants Day",
