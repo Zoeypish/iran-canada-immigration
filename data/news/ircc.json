@@ -1,6 +1,6 @@
 {
   "source": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom",
-  "fetched_at": "2027-01-01T18:57:22+00:00",
+  "fetched_at": "2027-01-02T17:29:00+00:00",
   "items": [
     {
       "id": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/12/celebrating-the-80th-anniversary-of-the-canadian-citizenship-act.html",
